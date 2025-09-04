@@ -71,3 +71,13 @@ Completed 200 OK in 243ms (Views: 235.2ms | ActiveRecord: 0.0ms | Allocations: 4
   [1m[36mActiveRecord::InternalMetadata Load (1.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
   [1m[35m (0.8ms)[0m  [1m[34mSELECT pg_advisory_unlock(6177648087344658120)[0m
   [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for 127.0.0.1 at 2025-09-04 12:08:07 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (1.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered home/index.html.erb within layouts/application (Duration: 175.7ms | Allocations: 24208)
+  Rendered layout layouts/application.html.erb (Duration: 199.9ms | Allocations: 45042)
+Completed 200 OK in 223ms (Views: 208.2ms | ActiveRecord: 0.0ms | Allocations: 49068)
+
+
