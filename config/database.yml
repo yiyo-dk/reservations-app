@@ -5,16 +5,19 @@ default: &default
 
 development:
   <<: *default
-  database: hello_app_development
+  database: iic2143_2025_2_grupo_5_development
+  username: iic2143
+  password: iic2143
+  host: localhost
 
 test:
   <<: *default
-  database: hello_app_test
+  database: iic2143_2025_2_grupo_5_test
+  username: iic2143
+  password: iic2143
+  host: localhost
 
 production:
   <<: *default
-  database: hello_app_production
-  username: <%= ENV["PGUSER"] %>
-  password: <%= ENV["PGPASSWORD"] %>
-  host: <%= ENV["PGHOST"] %>
-  port: <%= ENV["PGPORT"] %>
+  # Render proporciona DATABASE_URL automáticamente
+  url: <%= ENV['DATABASE_URL'] %>
