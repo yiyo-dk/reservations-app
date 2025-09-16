@@ -1,0 +1,63 @@
+.top-bar {
+  background-color: #e5e8ea;
+  border-bottom: 1px solid #c2c6c9;
+  padding: 50px 16px;
+  margin: 0cm;
+  display: flex;
+  justify-content: space-between;
+}
+.top-bar button {
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.button {
+  background-color: #4CAF50; /* Green */
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+}
+
+.modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+  z-index: -1;
+  background: rgba(0,0,0,0.6);
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.modal.show {
+  opacity: 1;
+  z-index: 1000;
+}   
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 400px;
+}
+
+.modal-content button {
+  background-color: #f44336;
+}
+

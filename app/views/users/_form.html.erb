@@ -1,0 +1,7 @@
+<h2>Registrarse</h2>
+<%= form_with model: User.new, url: users_path, local: true do |f| %>
+  <%= f.text_field :username, placeholder: "Nombre de usuario" %>
+  <%= f.email_field :email, placeholder: "Email" %>
+  <%= f.password_field :password, placeholder: "Contraseña" %>
+  <%= f.submit "Registrarse" %>
+<% end %>

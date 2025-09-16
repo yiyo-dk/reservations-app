@@ -1,2 +1,12 @@
-<h1>Hello World</h1>
-<%= image_tag 'ozuna.jpeg', alt: 'ozuna' %>
+<div class="top-bar">
+  <span>Welcome to Our Application</span>
+  <%= javascript_include_tag "modal", defer: true %>
+  <button id="openModalBtn">Inicia Sesión/Registrate</button>
+</div>
+
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    <%= render 'users/form' %>
+    <button id="closeModalBtn">Close</button>
+  </div>
+</div>
