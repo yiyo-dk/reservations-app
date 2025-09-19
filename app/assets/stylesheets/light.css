@@ -7,16 +7,9 @@
   justify-content: space-between;
 }
 .top-bar button {
-  background-color: #4CAF50;
-  border: none;
-  color: white;
-  padding: 15px 32px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  border-radius: 10px;
-  cursor: pointer;
+  padding: 8px 20px;
+  border-radius: 0;
+  overflow: hidden;
 }
 
 .button {
@@ -49,15 +42,47 @@
 .modal.show {
   opacity: 1;
   z-index: 1000;
-}   
+}
+
 .modal-content {
+  position: relative;
   background: white;
   padding: 2rem;
   border-radius: 10px;
   width: 400px;
 }
 
-.modal-content button {
-  background-color: #f44336;
+.input-form {
+  width: 100%;
+  padding: 5px 5px 10px 5px;
+  outline: 0;
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 10px;
+  margin-bottom: 10px;
 }
 
+.submit-form{
+  margin-left: 3px;
+  width: 100%;
+  outline: 0;
+  cursor: pointer;
+  background-color: rgba(40, 133, 226, 0.46);
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 10px;
+}
+
+.close-button{
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.close-button svg{
+  width: 48px;
+  height: 48px;
+  fill: #333;
+}

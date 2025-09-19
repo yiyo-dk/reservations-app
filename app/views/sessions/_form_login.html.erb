@@ -1,0 +1,15 @@
+<div>
+  <h2>Iniciar sesión</h2>
+  <%= form_with url: sessions_path, local: true do |f| %>
+    <div>
+      <%= f.label :email, "Correo electrónico", class: "form-label" %>
+      <%= f.email_field :email, placeholder: "Email", class: "input-form" %>
+    </div>
+    <div>
+      <%= f.label :password, "Contraseña", class: "form-label" %>
+      <%= f.password_field :password, placeholder: "Contraseña", class: "input-form" %>
+    </div>
+    <%= f.submit "Iniciar sesión", class:"submit-form" %>
+  <% end %>
+  <p>¿No tienes una cuenta? <a href="#" id="showRegisterForm">Regístrate aquí</a></p>
+</div>
