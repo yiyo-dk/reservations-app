@@ -8,4 +8,9 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
+
+  resources :users, only: [:new, :create, :destroy]
+
+  resources :sessions, only: [:new, :create]
+  delete 'logout', to: 'sessions#destroy', as: :logout
 end
