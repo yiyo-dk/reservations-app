@@ -1,6 +1,9 @@
 <div>
   <h2>Iniciar sesión</h2>
-  <%= form_with url: sessions_path, local: true do |f| %>
+  <div id= "loginError" class="login-error" style="display: none;">
+    <h3>Ocurrio un error</h3>
+  </div>
+  <%= form_with url: sessions_path, method: :post do |f| %>
     <div>
       <%= f.label :email, "Correo electrónico", class: "form-label" %>
       <%= f.email_field :email, placeholder: "Email", class: "input-form" %>
@@ -9,7 +12,11 @@
       <%= f.label :password, "Contraseña", class: "form-label" %>
       <%= f.password_field :password, placeholder: "Contraseña", class: "input-form" %>
     </div>
-    <%= f.submit "Iniciar sesión", class:"submit-form" %>
+    <div>
+      <%= f.check_box :remember_me, value: "1" %>
+      <%= f.label :remember_me, "Mantener sesión iniciada" %>
+    </div>
+    <%= f.submit "Iniciar sesión", class:"submit-form", id:"loginButton" %>
   <% end %>
   <p>¿No tienes una cuenta? <a href="#" id="showRegisterForm">Regístrate aquí</a></p>
 </div>

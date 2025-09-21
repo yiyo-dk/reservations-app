@@ -1,8 +1,17 @@
 <div class="top-bar">
   <span>Welcome to Our Application</span>
+  <%if current_user%>
+  <span>Bienvenido <%=current_user.username%></span>
+  <%= button_to "Cerrar sesión", logout_path, method: :delete %>
+  <%else%>
   <button id="openModalBtn">Inicia Sesión/Registrate</button>
+  <%end%>
 </div>
-
+<% if flash[:alert] %>
+  <div class="alert">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
 <div id="myModal" class="modal">
   <div class="modal-content">
     <button id="closeModalBtn" class="close-button">

@@ -1,22 +1,24 @@
 class SessionsController < ApplicationController
   def new
-    # Render the login form
   end
 
   def create
     user = User.find_by(email: params[:email])
-
     if user&.authenticate(params[:password])
       session[:user_id] = user.id
-      redirect_to root_path, notice: "Inicio de sesión exitoso."
+      flash[:alert] = "Inicio de sesión exitoso."
+      redirect_to root_path
     else
-      flash.now[:alert] = "Correo electrónico o contraseña inválidos."
-      render :new
+      flash[:alert] = "Hubo problemas para inicar sesión intentalo nuevamente"
+      redirect_to root_path
     end
   end
 
   def destroy
     session[:user_id] = nil
-    redirect_to root_path, notice: "Has cerrado sesión."
+    flash[:alert] = "Has cerrado sesión."
+
+    redirect_to root_path
   end
+
 end

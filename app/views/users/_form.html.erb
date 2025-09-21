@@ -1,5 +1,10 @@
 <div class="form">
   <h2>Registrarse</h2>
+  <% if flash[:alert] %>
+    <div class="alert">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
   <%= form_with model: User.new, url: users_path, local: true do |f| %>
     <div>
       <%= f.label :email, "Correo electrónico", class: "form-label" %>
@@ -13,7 +18,7 @@
       <%= f.label :password, "Contraseña", class: "form-label" %>
       <%= f.password_field :password, placeholder: "Contraseña", class: "input-form" %>
     </div>
-    <%= f.submit "Registrarse" , class: "submit-form"%>
+    <%= f.submit "Registrarse", class: "submit-form" %>
   <% end %>
   <p>¿Ya tienes una cuenta? <a href="#" id="showLoginForm">Inicia Sesión</a></p>
-<div/>
+</div>
