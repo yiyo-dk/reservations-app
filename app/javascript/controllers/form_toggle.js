@@ -1,5 +1,5 @@
 // Script para alternar entre formularios de registro y de inicio de sesión
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("turbo:load", () => {
   const showRegisterForm = document.getElementById("showRegisterForm");
   const loginForm = document.getElementById("loginForm");
   const registerForm = document.getElementById("registerForm");

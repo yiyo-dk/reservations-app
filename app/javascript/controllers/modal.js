@@ -4,7 +4,8 @@ document.addEventListener("turbo:load", () => {
   const closeModalBtn = document.getElementById('closeModalBtn');
   const modal = document.getElementById('myModal');
 
-  openModalBtn.addEventListener('click', () => {
+  openModalBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     modal.classList.add('show');
   });
 
