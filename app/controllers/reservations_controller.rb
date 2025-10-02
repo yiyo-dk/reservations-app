@@ -1,7 +1,10 @@
 class ReservationsController < ApplicationController
+  before_action :require_login, only: [:new, :create]
+  
   def index
-    # Muestra todas las reservas, o las del host actual si quieres
-    @reservations = Reservation.all
+    if host_logged_in?
+      @reservations = current_user.reservations
+    end
   end
 
   def new

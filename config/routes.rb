@@ -1,18 +1,20 @@
 Rails.application.routes.draw do
-  get 'home/index'
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  get "home/index"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Health check
   get "up" => "rails/health#show", as: :rails_health_check
-  get "my_reservations", to: "reservations#index", as: "my_reservations" 
-  resources :reservations, only: [:index, :new, :create]
 
-  # Defines the root path route ("/")
-  root "home#index"
+  # Reservations
+  get "my_reservations", to: "reservations#index", as: "my_reservations"
+  resources :reservations, only: [:index, :new, :create, :edit, :update, :destroy]
+  get "admin/reservations", to: "reservations#admin_index", as: "admin_reservations"
 
+  # Host login y registro
+  resources :host_sessions, only: [:new, :create, :destroy]
+  resources :hosts, only: [:new, :create]
+
+  # Usuarios y login de usuarios
   resources :users, only: [:new, :create, :destroy]
-
   resources :sessions, only: [:new, :create]
   delete 'logout', to: 'sessions#destroy', as: :logout
   
@@ -20,5 +22,7 @@ Rails.application.routes.draw do
     post "add_item", on: :collection
     delete "remove_item", on: :collection
     delete "clear", on: :collection
-  end
+
+  # Root
+  root "home#index"
 end
