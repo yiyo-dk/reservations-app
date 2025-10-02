@@ -4,7 +4,7 @@
   <span>Bienvenido <%=current_user.username%></span>
   <%= button_to "Cerrar sesión", logout_path, method: :delete %>
   <%else%>
-  <%= link_to "Mis reservas", my_reservations_path, class: "btn" %>
+  <%= link_to "Soy Host", my_reservations_path, class: "btn" %>
   <button id="openModalBtn">Inicia Sesión/Registrate</button>
   <%end%>
 </div>
