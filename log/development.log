@@ -1,83 +1,1100 @@
-  [1m[35m (14.5ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
-  [1m[35m (0.3ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
-  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
-Started GET "/" for 127.0.0.1 at 2025-09-04 11:09:19 -0400
-  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for ::1 at 2025-10-01 22:53:46 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (1.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
 Processing by HomeController#index as HTML
   Rendering layout layouts/application.html.erb
   Rendering home/index.html.erb within layouts/application
-  Rendered home/index.html.erb within layouts/application (Duration: 1.4ms | Allocations: 180)
-  Rendered layout layouts/application.html.erb (Duration: 483.6ms | Allocations: 102734)
-Completed 200 OK in 516ms (Views: 493.5ms | ActiveRecord: 0.0ms | Allocations: 110221)
+  Rendered sessions/_form_login.html.erb (Duration: 2.9ms | Allocations: 4423)
+  Rendered users/_form.html.erb (Duration: 80.9ms | Allocations: 14821)
+  Rendered home/index.html.erb within layouts/application (Duration: 87.3ms | Allocations: 21262)
+  Rendered layout layouts/application.html.erb (Duration: 184.4ms | Allocations: 101643)
+Completed 200 OK in 191ms (Views: 132.9ms | ActiveRecord: 53.6ms | Allocations: 105746)
 
 
-Started GET "/" for 127.0.0.1 at 2025-09-04 11:12:08 -0400
-  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for ::1 at 2025-10-01 23:02:03 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (2.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
 Processing by HomeController#index as HTML
   Rendering layout layouts/application.html.erb
   Rendering home/index.html.erb within layouts/application
-  Rendered home/index.html.erb within layouts/application (Duration: 0.5ms | Allocations: 180)
-  Rendered layout layouts/application.html.erb (Duration: 226.1ms | Allocations: 41140)
-Completed 200 OK in 236ms (Views: 229.6ms | ActiveRecord: 0.0ms | Allocations: 45234)
+  Rendered sessions/_form_login.html.erb (Duration: 9.7ms | Allocations: 5036)
+  Rendered users/_form.html.erb (Duration: 67.7ms | Allocations: 16718)
+  Rendered home/index.html.erb within layouts/application (Duration: 88.3ms | Allocations: 25223)
+  Rendered layout layouts/application.html.erb (Duration: 271.4ms | Allocations: 154656)
+Completed 200 OK in 309ms (Views: 241.8ms | ActiveRecord: 36.9ms | Allocations: 162147)
 
 
-Started GET "/" for 127.0.0.1 at 2025-09-04 11:12:09 -0400
+Started GET "/" for ::1 at 2025-10-01 23:02:17 -0300
 Processing by HomeController#index as HTML
   Rendering layout layouts/application.html.erb
   Rendering home/index.html.erb within layouts/application
-  Rendered home/index.html.erb within layouts/application (Duration: 0.1ms | Allocations: 7)
-  Rendered layout layouts/application.html.erb (Duration: 3.1ms | Allocations: 1260)
-Completed 200 OK in 5ms (Views: 4.1ms | ActiveRecord: 0.0ms | Allocations: 1501)
+  Rendered sessions/_form_login.html.erb (Duration: 2.4ms | Allocations: 3605)
+  Rendered users/_form.html.erb (Duration: 32.4ms | Allocations: 4504)
+  Rendered home/index.html.erb within layouts/application (Duration: 43.6ms | Allocations: 8842)
+  Rendered layout layouts/application.html.erb (Duration: 57.4ms | Allocations: 43855)
+Completed 200 OK in 62ms (Views: 43.8ms | ActiveRecord: 17.5ms | Allocations: 44762)
 
 
-Started GET "/" for 127.0.0.1 at 2025-09-04 11:13:13 -0400
-  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for ::1 at 2025-10-01 23:08:09 -0300
 Processing by HomeController#index as HTML
   Rendering layout layouts/application.html.erb
   Rendering home/index.html.erb within layouts/application
-  Rendered home/index.html.erb within layouts/application (Duration: 0.7ms | Allocations: 180)
-  Rendered layout layouts/application.html.erb (Duration: 230.1ms | Allocations: 39704)
-Completed 200 OK in 243ms (Views: 235.2ms | ActiveRecord: 0.0ms | Allocations: 43733)
+  Rendered home/index.html.erb within layouts/application (Duration: 5.4ms | Allocations: 2426)
+  Rendered layout layouts/application.html.erb (Duration: 5.5ms | Allocations: 2514)
+Completed 500 Internal Server Error in 8ms (ActiveRecord: 0.0ms | Allocations: 3427)
 
 
-  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
-  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
-  [1m[35m (51.9ms)[0m  [1m[35mCREATE DATABASE "hello_app_development" ENCODING = 'unicode'[0m
-  [1m[35m (53.4ms)[0m  [1m[35mCREATE DATABASE "hello_app_test" ENCODING = 'unicode'[0m
-  [1m[35m (13.8ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
-  [1m[35m (13.0ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
-  [1m[35m (0.4ms)[0m  [1m[34mSELECT pg_try_advisory_lock(7099467589995211095)[0m
-  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
-  [1m[36mActiveRecord::InternalMetadata Load (0.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
-  [1m[36mActiveRecord::InternalMetadata Create (2.4ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-09-04 15:31:38.348669', '2025-09-04 15:31:38.348676') RETURNING "key"[0m
-  [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_advisory_unlock(7099467589995211095)[0m
-  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
-  [1m[35m (97.9ms)[0m  [1m[35mCREATE DATABASE "iic2143_2025_2_grupo_5_development" ENCODING = 'unicode'[0m
-  [1m[35m (1.6ms)[0m  [1m[35mCREATE DATABASE "iic2143_2025_2_grupo_5_development" ENCODING = 'unicode'[0m
-  [1m[35m (1.6ms)[0m  [1m[35mCREATE DATABASE "iic2143_2025_2_grupo_5_development" ENCODING = 'unicode'[0m
-  [1m[35m (1.4ms)[0m  [1m[35mCREATE DATABASE "hello_app_test" ENCODING = 'unicode'[0m
-  [1m[35m (25.7ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
-  [1m[35m (15.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
-  [1m[35m (0.9ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6177648087344658120)[0m
-  [1m[36mActiveRecord::SchemaMigration Load (2.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
-  [1m[36mActiveRecord::InternalMetadata Load (1.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
-  [1m[36mActiveRecord::InternalMetadata Create (3.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-09-04 15:47:46.635236', '2025-09-04 15:47:46.635245') RETURNING "key"[0m
-  [1m[35m (0.8ms)[0m  [1m[34mSELECT pg_advisory_unlock(6177648087344658120)[0m
-  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
-  [1m[35m (1.4ms)[0m  [1m[35mCREATE DATABASE "iic2143_2025_2_grupo_5_development" ENCODING = 'unicode'[0m
-  [1m[35m (103.3ms)[0m  [1m[35mCREATE DATABASE "iic2143_2025_2_grupo_5_test" ENCODING = 'unicode'[0m
-  [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6177648087344658120)[0m
-  [1m[36mActiveRecord::SchemaMigration Load (1.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
-  [1m[36mActiveRecord::InternalMetadata Load (1.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
-  [1m[35m (0.8ms)[0m  [1m[34mSELECT pg_advisory_unlock(6177648087344658120)[0m
-  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
-Started GET "/" for 127.0.0.1 at 2025-09-04 12:08:07 -0400
-  [1m[36mActiveRecord::SchemaMigration Load (1.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  
+ActionView::Template::Error (undefined local variable or method `reservas_path' for an instance of #<Class:0x0000000154654898>):
+    4:   <span>Bienvenido <%=current_user.username%></span>
+    5:   <%= button_to "Cerrar sesión", logout_path, method: :delete %>
+    6:   <%else%>
+    7:   <%= link_to "Ir a Reservas", reservas_path, class: "btn" %>
+    8:   <button id="openModalBtn">Inicia Sesión/Registrate</button>
+    9:   <%end%>
+   10: </div>
+  
+app/views/home/index.html.erb:7
+Started GET "/" for ::1 at 2025-10-01 23:08:31 -0300
 Processing by HomeController#index as HTML
   Rendering layout layouts/application.html.erb
   Rendering home/index.html.erb within layouts/application
-  Rendered home/index.html.erb within layouts/application (Duration: 175.7ms | Allocations: 24208)
-  Rendered layout layouts/application.html.erb (Duration: 199.9ms | Allocations: 45042)
-Completed 200 OK in 223ms (Views: 208.2ms | ActiveRecord: 0.0ms | Allocations: 49068)
+  Rendered sessions/_form_login.html.erb (Duration: 10.2ms | Allocations: 3572)
+  Rendered users/_form.html.erb (Duration: 118.7ms | Allocations: 7443)
+  Rendered home/index.html.erb within layouts/application (Duration: 135.5ms | Allocations: 11804)
+  Rendered layout layouts/application.html.erb (Duration: 167.0ms | Allocations: 46971)
+Completed 200 OK in 186ms (Views: 141.2ms | ActiveRecord: 38.5ms | Allocations: 47874)
+
+
+Started GET "/logout" for ::1 at 2025-10-01 23:08:32 -0300
+  
+ActionController::RoutingError (No route matches [GET] "/logout"):
+  
+Started GET "/" for ::1 at 2025-10-01 23:08:34 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 2.0ms | Allocations: 3264)
+  Rendered users/_form.html.erb (Duration: 3.1ms | Allocations: 412)
+  Rendered home/index.html.erb within layouts/application (Duration: 7.3ms | Allocations: 4043)
+  Rendered layout layouts/application.html.erb (Duration: 11.1ms | Allocations: 5463)
+Completed 200 OK in 14ms (Views: 12.7ms | ActiveRecord: 0.0ms | Allocations: 5712)
+
+
+Started GET "/logout" for ::1 at 2025-10-01 23:08:35 -0300
+  
+ActionController::RoutingError (No route matches [GET] "/logout"):
+  
+Started GET "/" for ::1 at 2025-10-01 23:21:55 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (6.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered home/index.html.erb within layouts/application (Duration: 4.4ms | Allocations: 3102)
+  Rendered layout layouts/application.html.erb (Duration: 4.5ms | Allocations: 3224)
+Completed 500 Internal Server Error in 14ms (ActiveRecord: 0.0ms | Allocations: 7221)
+
+
+  
+ActionView::Template::Error (undefined local variable or method `my_reservations' for an instance of #<Class:0x000000011f67ece0>):
+    4:   <span>Bienvenido <%=current_user.username%></span>
+    5:   <%= button_to "Cerrar sesión", logout_path, method: :delete %>
+    6:   <%else%>
+    7:   <%= link_to "Mis reservas", my_reservations, class: "btn" %>
+    8:   <button id="openModalBtn">Inicia Sesión/Registrate</button>
+    9:   <%end%>
+   10: </div>
+  
+app/views/home/index.html.erb:7
+Started GET "/" for ::1 at 2025-10-01 23:23:45 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (2.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 3.8ms | Allocations: 4299)
+  Rendered users/_form.html.erb (Duration: 62.0ms | Allocations: 14751)
+  Rendered home/index.html.erb within layouts/application (Duration: 70.5ms | Allocations: 21296)
+  Rendered layout layouts/application.html.erb (Duration: 111.7ms | Allocations: 78170)
+Completed 200 OK in 121ms (Views: 91.2ms | ActiveRecord: 23.1ms | Allocations: 82205)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-01 23:23:47 -0300
+  
+ActionController::RoutingError (uninitialized constant ReservationController):
+  
+Started GET "/my_reservations" for ::1 at 2025-10-01 23:28:58 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (6.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (5.3ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:3
+  Rendered reservations/index.html.erb within layouts/application (Duration: 32.4ms | Allocations: 4196)
+  Rendered layout layouts/application.html.erb (Duration: 84.4ms | Allocations: 62414)
+Completed 200 OK in 158ms (Views: 82.4ms | ActiveRecord: 11.1ms | Allocations: 75527)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-01 23:32:28 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (22.7ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:3
+  Rendered reservations/index.html.erb within layouts/application (Duration: 25.8ms | Allocations: 708)
+  Rendered layout layouts/application.html.erb (Duration: 58.3ms | Allocations: 35985)
+Completed 200 OK in 63ms (Views: 37.3ms | ActiveRecord: 22.6ms | Allocations: 38344)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-01 23:32:44 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (12.3ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:3
+  Rendered reservations/index.html.erb within layouts/application (Duration: 13.7ms | Allocations: 699)
+  Rendered layout layouts/application.html.erb (Duration: 38.1ms | Allocations: 35884)
+Completed 200 OK in 43ms (Views: 27.7ms | ActiveRecord: 12.3ms | Allocations: 38242)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-01 23:33:13 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (1.3ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:3
+  Rendered reservations/index.html.erb within layouts/application (Duration: 2.5ms | Allocations: 686)
+  Rendered layout layouts/application.html.erb (Duration: 23.5ms | Allocations: 35907)
+Completed 200 OK in 28ms (Views: 23.6ms | ActiveRecord: 1.3ms | Allocations: 38262)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-01 23:41:59 -0300
+Started GET "/my_reservations" for ::1 at 2025-10-01 23:41:59 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (2.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by ReservationsController#index as HTML
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 1.2ms | Allocations: 1781)
+  Rendered reservations/index.html.erb within layouts/application (Duration: 0.1ms | Allocations: 993)
+  Rendered layout layouts/application.html.erb (Duration: 1.4ms | Allocations: 2922)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | Allocations: 1794)
+Completed 500 Internal Server Error in 18ms (ActiveRecord: 0.0ms | Allocations: 14425)
+
+
+Completed 500 Internal Server Error in 17ms (ActiveRecord: 0.0ms | Allocations: 14203)
+
+
+  
+ActionView::Template::Error (undefined local variable or method `new_reservation_path' for an instance of #<Class:0x000000011f3bdd58>):
+    1: <h1>Mis Reservas</h1>
+    2: <%= link_to "Nueva Reserva", new_reservation_path, class: "bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 mb-4 inline-block" %>
+    3: 
+    4: <% if @reservations.present? %>
+    5:   <ul>
+  
+app/views/reservations/index.html.erb:2
+  
+ActionView::Template::Error (undefined local variable or method `new_reservation_path' for an instance of #<Class:0x000000011f3bdd58>):
+    1: <h1>Mis Reservas</h1>
+    2: <%= link_to "Nueva Reserva", new_reservation_path, class: "bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 mb-4 inline-block" %>
+    3: 
+    4: <% if @reservations.present? %>
+    5:   <ul>
+  
+app/views/reservations/index.html.erb:2
+Started GET "/my_reservations" for ::1 at 2025-10-01 23:46:08 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (1.8ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:4
+  Rendered reservations/index.html.erb within layouts/application (Duration: 43.7ms | Allocations: 4279)
+  Rendered layout layouts/application.html.erb (Duration: 89.3ms | Allocations: 61424)
+Completed 200 OK in 92ms (Views: 72.2ms | ActiveRecord: 18.1ms | Allocations: 63827)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-01 23:46:10 -0300
+Processing by ReservationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (3.4ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 23.9ms | Allocations: 4850)
+  Rendered layout layouts/application.html.erb (Duration: 25.9ms | Allocations: 6271)
+Completed 200 OK in 73ms (Views: 23.1ms | ActiveRecord: 25.0ms | Allocations: 13809)
+
+
+Started POST "/reservations" for ::1 at 2025-10-01 23:46:22 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"aksdjaskd", "status"=>"disponible", "capacity"=>"10", "price"=>"10000", "host_id"=>""}, "commit"=>"Crear Reserva"}
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:13:in `create'
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[31mROLLBACK[0m
+  ↳ app/controllers/reservations_controller.rb:13:in `create'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.4ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 3.0ms | Allocations: 1146)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | Allocations: 2557)
+Completed 200 OK in 27ms (Views: 5.4ms | ActiveRecord: 5.5ms | Allocations: 7623)
+
+
+Started POST "/reservations" for ::1 at 2025-10-01 23:46:22 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"aksdjaskd", "status"=>"disponible", "capacity"=>"10", "price"=>"10000", "host_id"=>""}, "commit"=>"Crear Reserva"}
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.6ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 3.2ms | Allocations: 1139)
+  Rendered layout layouts/application.html.erb (Duration: 6.1ms | Allocations: 2550)
+Completed 200 OK in 13ms (Views: 6.8ms | ActiveRecord: 0.6ms | Allocations: 3664)
+
+
+Started POST "/reservations" for ::1 at 2025-10-01 23:46:23 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"aksdjaskd", "status"=>"disponible", "capacity"=>"10", "price"=>"10000", "host_id"=>""}, "commit"=>"Crear Reserva"}
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.6ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 4.5ms | Allocations: 1143)
+  Rendered layout layouts/application.html.erb (Duration: 9.2ms | Allocations: 2554)
+Completed 200 OK in 14ms (Views: 9.5ms | ActiveRecord: 0.6ms | Allocations: 3692)
+
+
+Started POST "/reservations" for ::1 at 2025-10-01 23:46:23 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"aksdjaskd", "status"=>"disponible", "capacity"=>"10", "price"=>"10000", "host_id"=>""}, "commit"=>"Crear Reserva"}
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.8ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 4.0ms | Allocations: 1139)
+  Rendered layout layouts/application.html.erb (Duration: 8.2ms | Allocations: 2550)
+Completed 200 OK in 12ms (Views: 8.4ms | ActiveRecord: 0.7ms | Allocations: 3654)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-01 23:46:24 -0300
+Processing by ReservationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.6ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 19.4ms | Allocations: 1325)
+  Rendered layout layouts/application.html.erb (Duration: 21.4ms | Allocations: 2754)
+Completed 200 OK in 23ms (Views: 21.4ms | ActiveRecord: 0.5ms | Allocations: 3019)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-01 23:52:18 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (2.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by ReservationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.7ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 23.1ms | Allocations: 6585)
+  Rendered layout layouts/application.html.erb (Duration: 69.6ms | Allocations: 63519)
+Completed 200 OK in 143ms (Views: 75.1ms | ActiveRecord: 18.3ms | Allocations: 84244)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 00:09:29 -0300
+Processing by ReservationsController#index as HTML
+Completed 500 Internal Server Error in 3ms (ActiveRecord: 0.0ms | Allocations: 736)
+
+
+  
+Zeitwerk::NameError (expected file /Users/felipeblasquezcontreras/Desktop/2025-2/Ingenieria de Software/Proyecto/2025-2-grupo-5/app/models/reservation.rb to define constant Reservation, but didn't):
+  
+app/controllers/reservations_controller.rb:4:in `index'
+Started GET "/my_reservations" for ::1 at 2025-10-02 00:09:32 -0300
+Processing by ReservationsController#index as HTML
+Completed 500 Internal Server Error in 2ms (ActiveRecord: 0.0ms | Allocations: 572)
+
+
+  
+NoMethodError (undefined method `authenticate_user!' for an instance of ReservationsController):
+  
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:403:in `block in make_lambda'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:202:in `block (2 levels) in halting'
+actionpack (7.1.5.2) lib/abstract_controller/callbacks.rb:34:in `block (2 levels) in <module:Callbacks>'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:203:in `block in halting'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:598:in `block in invoke_before'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:598:in `each'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:598:in `invoke_before'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:119:in `block in run_callbacks'
+turbo-rails (2.0.16) lib/turbo-rails.rb:24:in `with_request_id'
+turbo-rails (2.0.16) app/controllers/concerns/turbo/request_id_tracking.rb:10:in `turbo_tracking_request_id'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:130:in `block in run_callbacks'
+actiontext (7.1.5.2) lib/action_text/rendering.rb:23:in `with_renderer'
+actiontext (7.1.5.2) lib/action_text/engine.rb:69:in `block (4 levels) in <class:Engine>'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:130:in `instance_exec'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:130:in `block in run_callbacks'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:141:in `run_callbacks'
+actionpack (7.1.5.2) lib/abstract_controller/callbacks.rb:258:in `process_action'
+actionpack (7.1.5.2) lib/action_controller/metal/rescue.rb:25:in `process_action'
+actionpack (7.1.5.2) lib/action_controller/metal/instrumentation.rb:74:in `block in process_action'
+activesupport (7.1.5.2) lib/active_support/notifications.rb:206:in `block in instrument'
+activesupport (7.1.5.2) lib/active_support/notifications/instrumenter.rb:58:in `instrument'
+activesupport (7.1.5.2) lib/active_support/notifications.rb:206:in `instrument'
+actionpack (7.1.5.2) lib/action_controller/metal/instrumentation.rb:73:in `process_action'
+actionpack (7.1.5.2) lib/action_controller/metal/params_wrapper.rb:261:in `process_action'
+activerecord (7.1.5.2) lib/active_record/railties/controller_runtime.rb:32:in `process_action'
+actionpack (7.1.5.2) lib/abstract_controller/base.rb:160:in `process'
+actionview (7.1.5.2) lib/action_view/rendering.rb:40:in `process'
+actionpack (7.1.5.2) lib/action_controller/metal.rb:227:in `dispatch'
+actionpack (7.1.5.2) lib/action_controller/metal.rb:309:in `dispatch'
+actionpack (7.1.5.2) lib/action_dispatch/routing/route_set.rb:49:in `dispatch'
+actionpack (7.1.5.2) lib/action_dispatch/routing/route_set.rb:32:in `serve'
+actionpack (7.1.5.2) lib/action_dispatch/journey/router.rb:51:in `block in serve'
+actionpack (7.1.5.2) lib/action_dispatch/journey/router.rb:131:in `block in find_routes'
+actionpack (7.1.5.2) lib/action_dispatch/journey/router.rb:124:in `each'
+actionpack (7.1.5.2) lib/action_dispatch/journey/router.rb:124:in `find_routes'
+actionpack (7.1.5.2) lib/action_dispatch/journey/router.rb:32:in `serve'
+actionpack (7.1.5.2) lib/action_dispatch/routing/route_set.rb:882:in `call'
+rack (3.2.1) lib/rack/tempfile_reaper.rb:20:in `call'
+rack (3.2.1) lib/rack/etag.rb:29:in `call'
+rack (3.2.1) lib/rack/conditional_get.rb:31:in `call'
+rack (3.2.1) lib/rack/head.rb:15:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/http/permissions_policy.rb:36:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/http/content_security_policy.rb:36:in `call'
+rack-session (2.1.1) lib/rack/session/abstract/id.rb:274:in `context'
+rack-session (2.1.1) lib/rack/session/abstract/id.rb:268:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/cookies.rb:689:in `call'
+activerecord (7.1.5.2) lib/active_record/migration.rb:655:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in `call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in `block in call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.5.2) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.5.2) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.5.2) lib/active_support/tagged_logging.rb:139:in `block in tagged'
+activesupport (7.1.5.2) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.5.2) lib/active_support/tagged_logging.rb:139:in `tagged'
+activesupport (7.1.5.2) lib/active_support/broadcast_logger.rb:241:in `method_missing'
+railties (7.1.5.2) lib/rails/rack/logger.rb:24:in `call'
+sprockets-rails (3.5.2) lib/sprockets/rails/quiet_assets.rb:17:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.2.1) lib/rack/method_override.rb:28:in `call'
+rack (3.2.1) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.5.2) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.2.1) lib/rack/sendfile.rb:114:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+railties (7.1.5.2) lib/rails/engine.rb:536:in `call'
+puma (7.0.0) lib/puma/configuration.rb:297:in `call'
+puma (7.0.0) lib/puma/request.rb:101:in `block in handle_request'
+puma (7.0.0) lib/puma/thread_pool.rb:336:in `with_force_shutdown'
+puma (7.0.0) lib/puma/request.rb:100:in `handle_request'
+puma (7.0.0) lib/puma/server.rb:497:in `process_client'
+puma (7.0.0) lib/puma/server.rb:266:in `block in run'
+puma (7.0.0) lib/puma/thread_pool.rb:172:in `block in spawn_thread'
+Started GET "/admin_reservation" for ::1 at 2025-10-02 00:09:45 -0300
+  
+ActionController::RoutingError (No route matches [GET] "/admin_reservation"):
+  
+Started GET "/admin_index" for ::1 at 2025-10-02 00:09:59 -0300
+  
+ActionController::RoutingError (No route matches [GET] "/admin_index"):
+  
+Started GET "/" for ::1 at 2025-10-02 00:10:07 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 6.5ms | Allocations: 3888)
+  Rendered users/_form.html.erb (Duration: 285.0ms | Allocations: 8926)
+  Rendered home/index.html.erb within layouts/application (Duration: 295.3ms | Allocations: 13648)
+  Rendered layout layouts/application.html.erb (Duration: 343.4ms | Allocations: 48840)
+Completed 200 OK in 347ms (Views: 279.3ms | ActiveRecord: 66.2ms | Allocations: 49702)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 00:10:09 -0300
+Processing by ReservationsController#index as HTML
+Completed 500 Internal Server Error in 2ms (ActiveRecord: 0.0ms | Allocations: 494)
+
+
+  
+NoMethodError (undefined method `authenticate_user!' for an instance of ReservationsController):
+  
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:403:in `block in make_lambda'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:202:in `block (2 levels) in halting'
+actionpack (7.1.5.2) lib/abstract_controller/callbacks.rb:34:in `block (2 levels) in <module:Callbacks>'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:203:in `block in halting'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:598:in `block in invoke_before'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:598:in `each'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:598:in `invoke_before'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:119:in `block in run_callbacks'
+turbo-rails (2.0.16) lib/turbo-rails.rb:24:in `with_request_id'
+turbo-rails (2.0.16) app/controllers/concerns/turbo/request_id_tracking.rb:10:in `turbo_tracking_request_id'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:130:in `block in run_callbacks'
+actiontext (7.1.5.2) lib/action_text/rendering.rb:23:in `with_renderer'
+actiontext (7.1.5.2) lib/action_text/engine.rb:69:in `block (4 levels) in <class:Engine>'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:130:in `instance_exec'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:130:in `block in run_callbacks'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:141:in `run_callbacks'
+actionpack (7.1.5.2) lib/abstract_controller/callbacks.rb:258:in `process_action'
+actionpack (7.1.5.2) lib/action_controller/metal/rescue.rb:25:in `process_action'
+actionpack (7.1.5.2) lib/action_controller/metal/instrumentation.rb:74:in `block in process_action'
+activesupport (7.1.5.2) lib/active_support/notifications.rb:206:in `block in instrument'
+activesupport (7.1.5.2) lib/active_support/notifications/instrumenter.rb:58:in `instrument'
+activesupport (7.1.5.2) lib/active_support/notifications.rb:206:in `instrument'
+actionpack (7.1.5.2) lib/action_controller/metal/instrumentation.rb:73:in `process_action'
+actionpack (7.1.5.2) lib/action_controller/metal/params_wrapper.rb:261:in `process_action'
+activerecord (7.1.5.2) lib/active_record/railties/controller_runtime.rb:32:in `process_action'
+actionpack (7.1.5.2) lib/abstract_controller/base.rb:160:in `process'
+actionview (7.1.5.2) lib/action_view/rendering.rb:40:in `process'
+actionpack (7.1.5.2) lib/action_controller/metal.rb:227:in `dispatch'
+actionpack (7.1.5.2) lib/action_controller/metal.rb:309:in `dispatch'
+actionpack (7.1.5.2) lib/action_dispatch/routing/route_set.rb:49:in `dispatch'
+actionpack (7.1.5.2) lib/action_dispatch/routing/route_set.rb:32:in `serve'
+actionpack (7.1.5.2) lib/action_dispatch/journey/router.rb:51:in `block in serve'
+actionpack (7.1.5.2) lib/action_dispatch/journey/router.rb:131:in `block in find_routes'
+actionpack (7.1.5.2) lib/action_dispatch/journey/router.rb:124:in `each'
+actionpack (7.1.5.2) lib/action_dispatch/journey/router.rb:124:in `find_routes'
+actionpack (7.1.5.2) lib/action_dispatch/journey/router.rb:32:in `serve'
+actionpack (7.1.5.2) lib/action_dispatch/routing/route_set.rb:882:in `call'
+rack (3.2.1) lib/rack/tempfile_reaper.rb:20:in `call'
+rack (3.2.1) lib/rack/etag.rb:29:in `call'
+rack (3.2.1) lib/rack/conditional_get.rb:31:in `call'
+rack (3.2.1) lib/rack/head.rb:15:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/http/permissions_policy.rb:36:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/http/content_security_policy.rb:36:in `call'
+rack-session (2.1.1) lib/rack/session/abstract/id.rb:274:in `context'
+rack-session (2.1.1) lib/rack/session/abstract/id.rb:268:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/cookies.rb:689:in `call'
+activerecord (7.1.5.2) lib/active_record/migration.rb:655:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.5.2) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in `call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in `block in call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.5.2) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.5.2) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.5.2) lib/active_support/tagged_logging.rb:139:in `block in tagged'
+activesupport (7.1.5.2) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.5.2) lib/active_support/tagged_logging.rb:139:in `tagged'
+activesupport (7.1.5.2) lib/active_support/broadcast_logger.rb:241:in `method_missing'
+railties (7.1.5.2) lib/rails/rack/logger.rb:24:in `call'
+sprockets-rails (3.5.2) lib/sprockets/rails/quiet_assets.rb:17:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.2.1) lib/rack/method_override.rb:28:in `call'
+rack (3.2.1) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.5.2) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.2.1) lib/rack/sendfile.rb:114:in `call'
+actionpack (7.1.5.2) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+railties (7.1.5.2) lib/rails/engine.rb:536:in `call'
+puma (7.0.0) lib/puma/configuration.rb:297:in `call'
+puma (7.0.0) lib/puma/request.rb:101:in `block in handle_request'
+puma (7.0.0) lib/puma/thread_pool.rb:336:in `with_force_shutdown'
+puma (7.0.0) lib/puma/request.rb:100:in `handle_request'
+puma (7.0.0) lib/puma/server.rb:497:in `process_client'
+puma (7.0.0) lib/puma/server.rb:266:in `block in run'
+puma (7.0.0) lib/puma/thread_pool.rb:172:in `block in spawn_thread'
+Started GET "/my_reservations" for ::1 at 2025-10-02 00:10:52 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (3.7ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:4
+  Rendered reservations/index.html.erb within layouts/application (Duration: 4.9ms | Allocations: 857)
+  Rendered layout layouts/application.html.erb (Duration: 33.1ms | Allocations: 36259)
+Completed 200 OK in 39ms (Views: 31.0ms | ActiveRecord: 3.7ms | Allocations: 38662)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-02 00:10:54 -0300
+Processing by ReservationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.7ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 6.5ms | Allocations: 2912)
+  Rendered layout layouts/application.html.erb (Duration: 8.6ms | Allocations: 4333)
+Completed 200 OK in 35ms (Views: 8.8ms | ActiveRecord: 16.4ms | Allocations: 8635)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-02 00:10:54 -0300
+Processing by ReservationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (13.6ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 18.2ms | Allocations: 1309)
+  Rendered layout layouts/application.html.erb (Duration: 24.8ms | Allocations: 2724)
+Completed 200 OK in 26ms (Views: 11.9ms | ActiveRecord: 13.5ms | Allocations: 2989)
+
+
+Started POST "/reservations" for ::1 at 2025-10-02 00:10:56 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"", "status"=>"disponible", "capacity"=>"", "price"=>"", "host_id"=>""}, "commit"=>"Crear Reserva"}
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:13:in `create'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[31mROLLBACK[0m
+  ↳ app/controllers/reservations_controller.rb:13:in `create'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.4ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 3.7ms | Allocations: 1862)
+  Rendered layout layouts/application.html.erb (Duration: 5.5ms | Allocations: 3273)
+Completed 200 OK in 19ms (Views: 5.7ms | ActiveRecord: 4.4ms | Allocations: 6979)
+
+
+Started GET "/" for ::1 at 2025-10-02 00:10:57 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 14.1ms | Allocations: 3541)
+  Rendered users/_form.html.erb (Duration: 8.2ms | Allocations: 4171)
+  Rendered home/index.html.erb within layouts/application (Duration: 25.9ms | Allocations: 8493)
+  Rendered layout layouts/application.html.erb (Duration: 27.1ms | Allocations: 9913)
+Completed 200 OK in 30ms (Views: 24.9ms | ActiveRecord: 3.3ms | Allocations: 10368)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 00:10:58 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.6ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:4
+  Rendered reservations/index.html.erb within layouts/application (Duration: 2.2ms | Allocations: 453)
+  Rendered layout layouts/application.html.erb (Duration: 6.6ms | Allocations: 2044)
+Completed 200 OK in 8ms (Views: 6.6ms | ActiveRecord: 0.6ms | Allocations: 2298)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 00:11:02 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.7ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:4
+  Rendered reservations/index.html.erb within layouts/application (Duration: 2.2ms | Allocations: 458)
+  Rendered layout layouts/application.html.erb (Duration: 5.6ms | Allocations: 2061)
+Completed 200 OK in 7ms (Views: 5.6ms | ActiveRecord: 0.7ms | Allocations: 2318)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 00:11:07 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.7ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:4
+  Rendered reservations/index.html.erb within layouts/application (Duration: 2.3ms | Allocations: 452)
+  Rendered layout layouts/application.html.erb (Duration: 6.7ms | Allocations: 2058)
+Completed 200 OK in 8ms (Views: 6.7ms | ActiveRecord: 0.7ms | Allocations: 2311)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 00:11:09 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.6ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:4
+  Rendered reservations/index.html.erb within layouts/application (Duration: 13.0ms | Allocations: 452)
+  Rendered layout layouts/application.html.erb (Duration: 16.1ms | Allocations: 2067)
+Completed 200 OK in 18ms (Views: 16.2ms | ActiveRecord: 0.5ms | Allocations: 2321)
+
+
+Started GET "/" for ::1 at 2025-10-02 00:11:34 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 1.1ms | Allocations: 3514)
+  Rendered users/_form.html.erb (Duration: 10.3ms | Allocations: 4481)
+  Rendered home/index.html.erb within layouts/application (Duration: 13.1ms | Allocations: 8794)
+  Rendered layout layouts/application.html.erb (Duration: 31.3ms | Allocations: 44080)
+Completed 200 OK in 33ms (Views: 26.9ms | ActiveRecord: 5.5ms | Allocations: 44990)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 00:11:34 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (2.6ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:4
+  Rendered reservations/index.html.erb within layouts/application (Duration: 5.8ms | Allocations: 740)
+  Rendered layout layouts/application.html.erb (Duration: 7.7ms | Allocations: 2378)
+Completed 200 OK in 20ms (Views: 8.2ms | ActiveRecord: 2.6ms | Allocations: 4064)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 00:11:42 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (15.0ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:4
+  Rendered reservations/index.html.erb within layouts/application (Duration: 17.5ms | Allocations: 452)
+  Rendered layout layouts/application.html.erb (Duration: 24.3ms | Allocations: 2067)
+Completed 200 OK in 27ms (Views: 10.4ms | ActiveRecord: 14.9ms | Allocations: 2320)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:26:55 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (736.6ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:4
+  Rendered reservations/index.html.erb within layouts/application (Duration: 743.2ms | Allocations: 4008)
+  Rendered layout layouts/application.html.erb (Duration: 764.1ms | Allocations: 39273)
+Completed 200 OK in 774ms (Views: -30.9ms | ActiveRecord: 796.7ms | Allocations: 41625)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-02 15:26:57 -0300
+Processing by ReservationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (2.7ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 7.4ms | Allocations: 2905)
+  Rendered layout layouts/application.html.erb (Duration: 8.4ms | Allocations: 4330)
+Completed 200 OK in 54ms (Views: 6.4ms | ActiveRecord: 42.9ms | Allocations: 8653)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-02 15:26:59 -0300
+Processing by ReservationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.7ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 8.2ms | Allocations: 1321)
+  Rendered layout layouts/application.html.erb (Duration: 11.8ms | Allocations: 2736)
+Completed 200 OK in 14ms (Views: 12.2ms | ActiveRecord: 0.7ms | Allocations: 3001)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-02 15:27:09 -0300
+Processing by ReservationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (5.9ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 26.9ms | Allocations: 1315)
+  Rendered layout layouts/application.html.erb (Duration: 32.7ms | Allocations: 2745)
+Completed 200 OK in 37ms (Views: 28.3ms | ActiveRecord: 5.9ms | Allocations: 3010)
+
+
+Started POST "/reservations" for ::1 at 2025-10-02 15:27:20 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"esta", "status"=>"no_disponible", "capacity"=>"1000", "price"=>"100000", "host_id"=>""}, "commit"=>"Crear Reserva"}
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:13:in `create'
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[31mROLLBACK[0m
+  ↳ app/controllers/reservations_controller.rb:13:in `create'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.5ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 3.6ms | Allocations: 1140)
+  Rendered layout layouts/application.html.erb (Duration: 5.6ms | Allocations: 2561)
+Completed 200 OK in 31ms (Views: 5.7ms | ActiveRecord: 18.0ms | Allocations: 5391)
+
+
+Started POST "/reservations" for ::1 at 2025-10-02 15:27:21 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"esta", "status"=>"no_disponible", "capacity"=>"1000", "price"=>"100000", "host_id"=>""}, "commit"=>"Crear Reserva"}
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.9ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 4.3ms | Allocations: 1139)
+  Rendered layout layouts/application.html.erb (Duration: 7.0ms | Allocations: 2550)
+Completed 200 OK in 12ms (Views: 6.9ms | ActiveRecord: 0.9ms | Allocations: 3651)
+
+
+Started POST "/reservations" for ::1 at 2025-10-02 15:27:21 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"esta", "status"=>"no_disponible", "capacity"=>"1000", "price"=>"100000", "host_id"=>""}, "commit"=>"Crear Reserva"}
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.6ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 2.7ms | Allocations: 1139)
+  Rendered layout layouts/application.html.erb (Duration: 4.7ms | Allocations: 2550)
+Completed 200 OK in 7ms (Views: 4.5ms | ActiveRecord: 0.6ms | Allocations: 3668)
+
+
+Started POST "/reservations" for ::1 at 2025-10-02 15:27:21 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"esta", "status"=>"no_disponible", "capacity"=>"1000", "price"=>"100000", "host_id"=>""}, "commit"=>"Crear Reserva"}
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.7ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 6.4ms | Allocations: 1139)
+  Rendered layout layouts/application.html.erb (Duration: 10.3ms | Allocations: 2550)
+Completed 200 OK in 15ms (Views: 10.7ms | ActiveRecord: 0.6ms | Allocations: 3691)
+
+
+Started POST "/reservations" for ::1 at 2025-10-02 15:27:21 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"esta", "status"=>"no_disponible", "capacity"=>"1000", "price"=>"100000", "host_id"=>""}, "commit"=>"Crear Reserva"}
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  [1m[36mHost Load (0.7ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts"[0m
+  ↳ app/views/reservations/new.html.erb:26
+  Rendered reservations/new.html.erb within layouts/application (Duration: 2.7ms | Allocations: 1139)
+  Rendered layout layouts/application.html.erb (Duration: 4.7ms | Allocations: 2550)
+Completed 200 OK in 7ms (Views: 4.5ms | ActiveRecord: 0.6ms | Allocations: 3668)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:27:26 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (1.0ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations"[0m
+  ↳ app/views/reservations/index.html.erb:4
+  Rendered reservations/index.html.erb within layouts/application (Duration: 3.8ms | Allocations: 452)
+  Rendered layout layouts/application.html.erb (Duration: 9.5ms | Allocations: 2055)
+Completed 200 OK in 13ms (Views: 9.8ms | ActiveRecord: 1.0ms | Allocations: 2308)
+
+
+Started GET "/" for ::1 at 2025-10-02 15:41:08 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 2.4ms | Allocations: 3516)
+  Rendered users/_form.html.erb (Duration: 456.0ms | Allocations: 7438)
+  Rendered home/index.html.erb within layouts/application (Duration: 461.3ms | Allocations: 11626)
+  Rendered layout layouts/application.html.erb (Duration: 495.1ms | Allocations: 46852)
+Completed 200 OK in 498ms (Views: 434.7ms | ActiveRecord: 61.4ms | Allocations: 47759)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:41:12 -0300
+Processing by ReservationsController#index as HTML
+Completed 500 Internal Server Error in 2ms (ActiveRecord: 0.0ms | Allocations: 592)
+
+
+  
+NoMethodError (undefined method `logged_in?' for an instance of ReservationsController):
+  
+app/controllers/reservations_controller.rb:5:in `index'
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:41:14 -0300
+Processing by ReservationsController#index as HTML
+Completed 500 Internal Server Error in 1ms (ActiveRecord: 0.0ms | Allocations: 492)
+
+
+  
+NoMethodError (undefined method `logged_in?' for an instance of ReservationsController):
+  
+app/controllers/reservations_controller.rb:5:in `index'
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:41:40 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 0.8ms | Allocations: 1405)
+  Rendered layout layouts/application.html.erb (Duration: 0.9ms | Allocations: 1493)
+Completed 500 Internal Server Error in 3ms (ActiveRecord: 0.0ms | Allocations: 2650)
+
+
+  
+ActionView::Template::Error (undefined method `logged_in?' for an instance of ReservationsController):
+    1: <h1>Mis Reservas</h1>
+    2: 
+    3: <% if logged_in? %>
+    4:   <%= link_to "Nueva Reserva", new_reservation_path,
+    5:         class: "bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 mb-4 inline-block" %>
+    6: 
+  
+app/controllers/application_controller.rb:2:in `logged_in?'
+app/views/reservations/index.html.erb:3
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:43:51 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 3.1ms | Allocations: 1372)
+  Rendered layout layouts/application.html.erb (Duration: 3.4ms | Allocations: 1460)
+Completed 500 Internal Server Error in 7ms (ActiveRecord: 0.0ms | Allocations: 2612)
+
+
+  
+ActionView::Template::Error (undefined method `logged_in?' for an instance of #<Class:0x000000012180dde8>):
+    1: <h1>Mis Reservas</h1>
+    2: 
+    3: <% if logged_in? %>
+    4:   <%= link_to "Nueva Reserva", new_reservation_path,
+    5:         class: "bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 mb-4 inline-block" %>
+    6: 
+  
+app/views/reservations/index.html.erb:3
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:45:04 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 5.0ms | Allocations: 1372)
+  Rendered layout layouts/application.html.erb (Duration: 5.3ms | Allocations: 1460)
+Completed 500 Internal Server Error in 13ms (ActiveRecord: 0.0ms | Allocations: 2610)
+
+
+  
+ActionView::Template::Error (undefined method `logged_in?' for an instance of #<Class:0x00000001212ce4e0>):
+    1: <h1>Mis Reservas</h1>
+    2: 
+    3: <% if logged_in? %>
+    4:   <%= link_to "Nueva Reserva", new_reservation_path,
+    5:         class: "bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 mb-4 inline-block" %>
+    6: 
+  
+app/views/reservations/index.html.erb:3
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:45:33 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 3.0ms | Allocations: 3487)
+  Rendered layout layouts/application.html.erb (Duration: 22.8ms | Allocations: 38781)
+Completed 200 OK in 26ms (Views: 24.4ms | ActiveRecord: 0.0ms | Allocations: 39944)
+
+
+Started POST "/sessions" for ::1 at 2025-10-02 15:45:46 -0300
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "email"=>"sakdjad@gmail.com", "password"=>"[FILTERED]", "remember_me"=>"1", "commit"=>"Iniciar sesión"}
+  [1m[36mUser Load (3.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "sakdjad@gmail.com"], ["LIMIT", 1]]
+  ↳ app/controllers/sessions_controller.rb:6:in `create'
+Redirected to http://[::1]:3000/
+Completed 302 Found in 63ms (ActiveRecord: 27.5ms | Allocations: 4164)
+
+
+Started GET "/" for ::1 at 2025-10-02 15:45:46 -0300
+Processing by HomeController#index as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 1.2ms | Allocations: 3531)
+  Rendered users/_form.html.erb (Duration: 13.4ms | Allocations: 3217)
+  Rendered home/index.html.erb within layouts/application (Duration: 16.6ms | Allocations: 7623)
+  Rendered layout layouts/application.html.erb (Duration: 17.9ms | Allocations: 9041)
+Completed 200 OK in 19ms (Views: 7.7ms | ActiveRecord: 10.9ms | Allocations: 9542)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:45:49 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 1.9ms | Allocations: 2974)
+  Rendered layout layouts/application.html.erb (Duration: 6.1ms | Allocations: 4389)
+Completed 200 OK in 9ms (Views: 7.0ms | ActiveRecord: 0.0ms | Allocations: 4820)
+
+
+Started GET "/" for ::1 at 2025-10-02 15:55:01 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (4.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  
+Zeitwerk::NameError (expected file /Users/felipeblasquezcontreras/Desktop/2025-2/Ingenieria de Software/Proyecto/2025-2-grupo-5/app/helpers/host_session_helper.rb to define constant HostSessionHelper, but didn't):
+  
+app/controllers/application_controller.rb:1:in `<main>'
+app/controllers/home_controller.rb:1:in `<main>'
+Started GET "/" for ::1 at 2025-10-02 15:56:45 -0300
+  
+Zeitwerk::NameError (expected file /Users/felipeblasquezcontreras/Desktop/2025-2/Ingenieria de Software/Proyecto/2025-2-grupo-5/app/helpers/host_session_helper.rb to define constant HostSessionHelper, but didn't):
+  
+app/controllers/application_controller.rb:1:in `<main>'
+app/controllers/home_controller.rb:1:in `<main>'
+Started GET "/" for ::1 at 2025-10-02 15:56:50 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 5.9ms | Allocations: 4286)
+  Rendered users/_form.html.erb (Duration: 85.2ms | Allocations: 14768)
+  Rendered home/index.html.erb within layouts/application (Duration: 94.3ms | Allocations: 19980)
+  Rendered layout layouts/application.html.erb (Duration: 144.1ms | Allocations: 76878)
+Completed 200 OK in 149ms (Views: 116.6ms | ActiveRecord: 29.0ms | Allocations: 78672)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:56:51 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 3.8ms | Allocations: 3498)
+  Rendered layout layouts/application.html.erb (Duration: 8.8ms | Allocations: 4979)
+Completed 200 OK in 15ms (Views: 12.0ms | ActiveRecord: 0.0ms | Allocations: 5877)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:57:18 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 11.1ms | Allocations: 2975)
+  Rendered layout layouts/application.html.erb (Duration: 27.7ms | Allocations: 4390)
+Completed 200 OK in 33ms (Views: 28.6ms | ActiveRecord: 0.0ms | Allocations: 4834)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 15:57:25 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 9.3ms | Allocations: 2974)
+  Rendered layout layouts/application.html.erb (Duration: 14.4ms | Allocations: 4389)
+Completed 200 OK in 18ms (Views: 14.9ms | ActiveRecord: 0.0ms | Allocations: 4819)
+
+
+Started GET "/" for ::1 at 2025-10-02 16:12:10 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (13.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  
+Zeitwerk::NameError (expected file /Users/felipeblasquezcontreras/Desktop/2025-2/Ingenieria de Software/Proyecto/2025-2-grupo-5/app/helpers/host_session_helper.rb to define constant HostSessionHelper, but didn't):
+  
+app/controllers/application_controller.rb:1:in `<main>'
+app/controllers/home_controller.rb:1:in `<main>'
+Started GET "/" for ::1 at 2025-10-02 16:13:04 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 4.1ms | Allocations: 4228)
+  Rendered users/_form.html.erb (Duration: 138.3ms | Allocations: 14770)
+  Rendered home/index.html.erb within layouts/application (Duration: 145.0ms | Allocations: 19917)
+  Rendered layout layouts/application.html.erb (Duration: 222.4ms | Allocations: 76810)
+Completed 200 OK in 226ms (Views: 156.2ms | ActiveRecord: 67.4ms | Allocations: 78660)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 16:13:05 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 2.7ms | Allocations: 3448)
+  Rendered layout layouts/application.html.erb (Duration: 6.9ms | Allocations: 4870)
+Completed 200 OK in 11ms (Views: 8.1ms | ActiveRecord: 0.0ms | Allocations: 5596)
+
+
+Started POST "/sessions" for ::1 at 2025-10-02 16:13:12 -0300
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "email"=>"", "password"=>"[FILTERED]", "remember_me"=>"0", "commit"=>"Iniciar sesión"}
+  [1m[36mUser Load (1.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", ""], ["LIMIT", 1]]
+  ↳ app/controllers/sessions_controller.rb:6:in `create'
+Redirected to http://localhost:3000/
+Completed 302 Found in 18ms (ActiveRecord: 1.9ms | Allocations: 3585)
+
+
+Started GET "/" for ::1 at 2025-10-02 16:13:12 -0300
+Processing by HomeController#index as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 0.9ms | Allocations: 3262)
+  Rendered users/_form.html.erb (Duration: 0.5ms | Allocations: 412)
+  Rendered home/index.html.erb within layouts/application (Duration: 2.3ms | Allocations: 4112)
+  Rendered layout layouts/application.html.erb (Duration: 3.9ms | Allocations: 5527)
+Completed 200 OK in 5ms (Views: 4.3ms | ActiveRecord: 0.0ms | Allocations: 5819)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 16:13:13 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 3.3ms | Allocations: 2975)
+  Rendered layout layouts/application.html.erb (Duration: 6.7ms | Allocations: 4390)
+Completed 200 OK in 9ms (Views: 7.5ms | ActiveRecord: 0.0ms | Allocations: 4840)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 16:20:59 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 4.4ms | Allocations: 3423)
+  Rendered layout layouts/application.html.erb (Duration: 44.2ms | Allocations: 38523)
+Completed 200 OK in 50ms (Views: 45.6ms | ActiveRecord: 0.0ms | Allocations: 39690)
+
+
+Started GET "/" for ::1 at 2025-10-02 16:21:05 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 3.7ms | Allocations: 3535)
+  Rendered users/_form.html.erb (Duration: 86.4ms | Allocations: 7466)
+  Rendered home/index.html.erb within layouts/application (Duration: 94.0ms | Allocations: 11780)
+  Rendered layout layouts/application.html.erb (Duration: 95.8ms | Allocations: 13199)
+Completed 200 OK in 99ms (Views: 78.5ms | ActiveRecord: 18.5ms | Allocations: 13653)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 16:21:06 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 2.4ms | Allocations: 2974)
+  Rendered layout layouts/application.html.erb (Duration: 5.6ms | Allocations: 4389)
+Completed 200 OK in 8ms (Views: 6.6ms | ActiveRecord: 0.0ms | Allocations: 4813)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 16:21:15 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 2.4ms | Allocations: 2974)
+  Rendered layout layouts/application.html.erb (Duration: 5.9ms | Allocations: 4389)
+Completed 200 OK in 8ms (Views: 6.8ms | ActiveRecord: 0.0ms | Allocations: 4831)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 16:25:45 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (5.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 3.6ms | Allocations: 4416)
+  Rendered layout layouts/application.html.erb (Duration: 82.0ms | Allocations: 61379)
+Completed 200 OK in 96ms (Views: 84.6ms | ActiveRecord: 0.0ms | Allocations: 66790)
+
+
+Started GET "/" for ::1 at 2025-10-02 16:27:23 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 1.8ms | Allocations: 3520)
+  Rendered users/_form.html.erb (Duration: 76.6ms | Allocations: 14776)
+  Rendered home/index.html.erb within layouts/application (Duration: 84.1ms | Allocations: 19177)
+  Rendered layout layouts/application.html.erb (Duration: 109.3ms | Allocations: 54320)
+Completed 200 OK in 112ms (Views: 83.1ms | ActiveRecord: 27.4ms | Allocations: 55275)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 16:27:24 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 3.6ms | Allocations: 3483)
+  Rendered layout layouts/application.html.erb (Duration: 7.1ms | Allocations: 4901)
+Completed 200 OK in 11ms (Views: 8.5ms | ActiveRecord: 0.0ms | Allocations: 5624)
+
+
+Started GET "/hosts/new" for ::1 at 2025-10-02 16:27:25 -0300
+Processing by HostsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering hosts/new.html.erb within layouts/application
+  Rendered hosts/new.html.erb within layouts/application (Duration: 2.0ms | Allocations: 1108)
+  Rendered layout layouts/application.html.erb (Duration: 3.6ms | Allocations: 2527)
+Completed 200 OK in 23ms (Views: 4.9ms | ActiveRecord: 4.1ms | Allocations: 7882)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 16:27:37 -0300
+Processing by ReservationsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  Rendered reservations/index.html.erb within layouts/application (Duration: 1.2ms | Allocations: 3531)
+  Rendered layout layouts/application.html.erb (Duration: 11.9ms | Allocations: 38721)
+Completed 200 OK in 15ms (Views: 13.6ms | ActiveRecord: 0.0ms | Allocations: 39890)
+
+
+Started GET "/hosts/new" for ::1 at 2025-10-02 16:27:37 -0300
+Processing by HostsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering hosts/new.html.erb within layouts/application
+  Rendered hosts/new.html.erb within layouts/application (Duration: 2.4ms | Allocations: 1095)
+  Rendered layout layouts/application.html.erb (Duration: 4.3ms | Allocations: 2514)
+Completed 200 OK in 23ms (Views: 5.6ms | ActiveRecord: 5.4ms | Allocations: 7077)
 
 

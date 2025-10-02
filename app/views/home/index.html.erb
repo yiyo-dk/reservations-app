@@ -1,2 +1,30 @@
-<h1>Hello World</h1>
-<%= image_tag 'ozuna.jpeg', alt: 'ozuna' %>
+<div class="top-bar">
+  <span>Welcome to Our Application</span>
+  <%if current_user%>
+  <span>Bienvenido <%=current_user.username%></span>
+  <%= button_to "Cerrar sesión", logout_path, method: :delete %>
+  <%else%>
+  <%= link_to "Soy Host", my_reservations_path, class: "btn" %>
+  <button id="openModalBtn">Inicia Sesión/Registrate</button>
+  <%end%>
+</div>
+<% if flash[:alert] %>
+  <div class="alert">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    <button id="closeModalBtn" class="close-button">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="times"><path fill="#6563FF" d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"></path>
+      </svg>
+    </button>
+    <div id="loginForm">
+      <%= render 'sessions/form_login' %>
+    </div>
+    <div id="registerForm" style="display: none;">
+      <%= render 'users/form' %>
+    </div>
+  </div>
+
+</div>
