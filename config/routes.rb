@@ -3,6 +3,8 @@ Rails.application.routes.draw do
 
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
+  get "my_reservations", to: "reservations#index", as: "my_reservations" 
+  resources :reservations, only: [:index, :new, :create]
 
   # Reservations
   get "my_reservations", to: "reservations#index", as: "my_reservations"
