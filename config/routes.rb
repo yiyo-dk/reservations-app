@@ -25,4 +25,11 @@ Rails.application.routes.draw do
 
   # Root
   root "home#index"
+
+  
+  resource :shopping_cart, only: [:show] do
+    post "add_item", on: :collection
+    delete "remove_item", on: :collection
+    delete "clear", on: :collection
+  end
 end
