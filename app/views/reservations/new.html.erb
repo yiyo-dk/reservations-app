@@ -1,0 +1,30 @@
+<h1 class="text-3xl font-bold mb-6">Nueva Reserva</h1>
+
+<%= form_with model: @reservation, local: true do |f| %>
+  <div class="mb-4">
+    <%= f.label :name, "Nombre de la reserva", class: "block font-medium text-gray-700" %>
+    <%= f.text_field :name, class: "mt-1 block w-full border rounded-md p-2" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :status, "Estado", class: "block font-medium text-gray-700" %>
+    <%= f.select :status, Reservation.statuses.keys.map { |s| [s.titleize, s] }, {}, class: "mt-1 block w-full border rounded-md p-2" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :capacity, "Capacidad", class: "block font-medium text-gray-700" %>
+    <%= f.number_field :capacity, class: "mt-1 block w-full border rounded-md p-2" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :price, "Precio", class: "block font-medium text-gray-700" %>
+    <%= f.number_field :price, step: 1, class: "mt-1 block w-full border rounded-md p-2" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :host_id, "Host", class: "block font-medium text-gray-700" %>
+    <%= f.collection_select :host_id, Host.all, :id, :name, { prompt: "Selecciona un host" }, class: "mt-1 block w-full border rounded-md p-2" %>
+  </div>
+
+  <%= f.submit "Crear Reserva", class: "bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700" %>
+<% end %>
