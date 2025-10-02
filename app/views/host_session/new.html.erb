@@ -1,0 +1,24 @@
+<h2>Iniciar sesión como Host</h2>
+
+<% if flash[:alert] %>
+  <div class="bg-red-200 text-red-700 p-2 rounded">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<%= form_with url: host_sessions_path, local: true do %>
+  <div>
+    <%= label_tag :email, "Correo electrónico" %><br>
+    <%= email_field_tag :email %>
+  </div>
+
+  <div>
+    <%= label_tag :password, "Contraseña" %><br>
+    <%= password_field_tag :password %>
+  </div>
+
+  <%= submit_tag "Ingresar", class: "bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mt-2" %>
+<% end %>
+
+<!-- Link de registro fuera del form -->
+<p>¿No tienes una cuenta? <%= link_to "Regístrate aquí", new_host_path, class: "text-blue-500 hover:underline" %></p>

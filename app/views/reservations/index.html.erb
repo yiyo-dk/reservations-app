@@ -1,0 +1,42 @@
+<h1>Mis Reservas</h1>
+
+<% if host_logged_in? %>
+  <%= link_to "Nueva Reserva", new_reservation_path,
+        class: "bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 mb-4 inline-block" %>
+
+  <% if @reservations.present? %>
+    <ul>
+      <% @reservations.each do |r| %>
+        <li><%= r.name %> - <%= r.date %></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No tienes reservas aún.</p>
+  <% end %>
+
+<% else %>
+  <div>
+    <h2>Iniciar sesión</h2>
+    <div id="loginError" class="login-error" style="display: none;">
+      <h3>Ocurrió un error</h3>
+    </div>
+
+    <%= form_with url: sessions_path, method: :post do |f| %>
+      <div>
+        <%= f.label :email, "Correo electrónico", class: "form-label" %>
+        <%= f.email_field :email, placeholder: "Email", class: "input-form" %>
+      </div>
+      <div>
+        <%= f.label :password, "Contraseña", class: "form-label" %>
+        <%= f.password_field :password, placeholder: "Contraseña", class: "input-form" %>
+      </div>
+      <div>
+        <%= f.check_box :remember_me, value: "1" %>
+        <%= f.label :remember_me, "Mantener sesión iniciada" %>
+      </div>
+      <%= f.submit "Iniciar sesión", class:"submit-form", id:"loginButton" %>
+    <% end %>
+    <p>¿No tienes una cuenta? <%= link_to "Regístrate aquí", new_host_path, class: "text-blue-500 hover:underline" %></p>
+
+  </div>
+<% end %>
