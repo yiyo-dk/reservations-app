@@ -5,6 +5,8 @@
   margin: 0cm;
   display: flex;
   justify-content: space-between;
+  position: sticky;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .top-bar.dark-mode{
@@ -33,6 +35,7 @@
   display: flex;
   gap: 5px;
   align-items: center;
+  position: relative; /* Needed for absolute positioning of cart modal */
 }
 
 .modal {
@@ -116,44 +119,46 @@
   visibility: hidden;
 }
 
-.logout-button{
+.logout-button,
+.shop-button {
   display: flex;
   background: none;
   border: none;
   cursor: pointer;
+  align-items: center;
+  height: 48px;
+  overflow: visible;
+  padding: 0;             
 }
 
-.logout-button svg{
+.logout-button svg,
+.shop-button svg {
   width: 48px;
   height: 48px;
-  fill: #333;
+  transition: transform 0.3s ease-in-out;
 }
 
-.shop-button{
-  display: flex;
-  background: none;
-  border: none;
-    cursor: pointer;
-}
-
-.shop-button svg{
-  width: 48px;
-  height: 48px;
-  fill: #333;
+.logout-button:hover svg,
+.shop-button:hover svg {
+  transform: scale(1.1);
 }
 
 .shopping-cart{
-  position: relative;
-  background: white;
+  position: absolute;
+  top: 110%;
+  right: 0; 
+  background: rgb(244, 244, 244);
   padding: 2rem;
   border-radius: 10px;
   width: 400px;
   visibility: hidden;
   opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .shopping-cart.show {
   visibility: visible;
   opacity: 1;
-  z-index: 1000;
 }
