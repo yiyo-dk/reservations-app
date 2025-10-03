@@ -22,4 +22,7 @@ Rails.application.routes.draw do
   resources :users, only: [:new, :create, :destroy]
   resources :sessions, only: [:new, :create]
   delete 'logout', to: 'sessions#destroy', as: :logout
+
+  # Root
+  root "home#index"
 end
