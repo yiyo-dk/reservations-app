@@ -1,0 +1,119 @@
+/* Contenedor de reservas */
+.reservations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+/* Tarjeta de reserva */
+.reservation-card {
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff, #f7f7f7);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenedor de imagen */
+.reservation-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.reservation-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* Contenedor de detalles */
+.reservation-details {
+  padding: 20px;
+}
+
+.reservation-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.12);
+}
+
+/* Títulos y textos */
+.reservation-card h3 {
+  margin: 0 0 10px 0;
+  color: #1a202c;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.reservation-card p {
+  margin: 5px 0;
+  color: #4a5568;
+  font-size: 0.95rem;
+}
+
+/* Precio destacado */
+.reservation-card .price {
+  font-size: 1.3em;
+  color: #6b46c1;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+/* Botones */
+.reservation-card .buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-buy, .btn-cart {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Botones individuales */
+.btn-buy {
+  background-color: #38a169;
+  color: white;
+}
+
+.btn-cart {
+  background-color: #3182ce;
+  color: white;
+}
+
+/* Hover effects */
+.btn-buy:hover {
+  background-color: #2f855a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-cart:hover {
+  background-color: #2b6cb0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Mensajes de error */
+.error-message {
+  background-color: #fed7d7;
+  color: #c53030;
+  padding: 1rem;
+  margin: 1rem auto;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 600px;
+  font-weight: 500;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+}

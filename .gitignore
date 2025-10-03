@@ -1,0 +1,90 @@
+# ---> Ruby on Rails
+
+# Carpeta de dependencias
+/vendor/bundle
+/vendor/ruby
+
+# Base de datos
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# Cache y archivos temporales
+/tmp/*
+!/tmp/.keep
+/tmp/cache/*
+/tmp/pids/*
+/tmp/sockets/*
+/tmp/bootsnap-cache/*
+/log/*
+!/log/.keep
+
+# Archivos específicos del proyecto
+/public/uploads
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Archivos de configuración locales
+/config/master.key
+/config/credentials/*.key
+/config/credentials.yml.enc
+/config/database.yml
+/config/storage.yml
+
+# Archivos de logs y temporales
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+
+# Archivos de PIDs y cache
+*.pid
+*.pid.lock
+/tmp/pids/*
+/tmp/cache/*
+/tmp/sockets/*
+/tmp/storage/*
+
+# Archivos compilados de assets
+/public/assets
+/public/packs
+/public/packs-test
+/node_modules
+/yarn-error.log
+.byebug_history
+
+# Archivos de subida en desarrollo
+/storage/*
+!/storage/.keep
+
+# Archivos de test
+/coverage/
+/spec/tmp/*
+/spec/examples.txt
+
+# Archivos generados por Rails
+.rspec
+.spring*
+/db/*.sqlite3
+/db/*.sqlite3-journal
+
+# Archivos de sistema
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+
+# Archivos de editor/IDE
+.idea/
+.vscode/
+*.iml
+
+# Archivos de docker (si usas)
+/docker-compose.override.yml
+/.docker/*
+
+# Archivos de entorno
+.env
+.env.* 
+!.env.sample

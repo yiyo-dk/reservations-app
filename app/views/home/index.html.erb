@@ -17,6 +17,37 @@
       </button>
   </div>
 <% end %>
+<% if flash[:error] %>
+  <div class="error-message">
+    <%= flash[:error] %>
+  </div>
+<% end %>
+
+<div class="reservations-grid">
+  <% @reservations.each do |reservation| %>
+    <div class="reservation-card">
+      <div class="reservation-image">
+        <% if reservation.images.any? %>
+          <%= image_tag reservation.images.first.url %>
+        <% else %>
+          <%= image_tag "default-image.png" %>
+        <% end %>
+      </div>
+      <div class="reservation-details">
+        <h3><%= reservation.name %></h3>
+        <p><%= reservation.description %></p>
+        <p><i>Ubicación: <%= reservation.location %></i></p>
+        <p>Capacidad: <%= reservation.capacity %> personas</p>
+        <p>Anfitrión: <%= reservation.host.hostname %></p>
+        <p class="price">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></p>
+        <div class="buttons">
+          <button class="btn-buy">Comprar ahora</button>
+          <button class="btn-cart">Agregar al carrito</button>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
 <div id="myModal" class="modal">
   <div class="modal-content">
     <button id="closeModalBtn" class="close-button">
