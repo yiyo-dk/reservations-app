@@ -1,5 +1,6 @@
 class User < ApplicationRecord
   has_secure_password
+  has_many :reviewsgi
 
   validates :username, presence: { message: "El nombre de usuario no puede estar vacío" },
                        uniqueness: { message: "El nombre de usuario ya está en uso" }
