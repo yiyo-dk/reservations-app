@@ -18,14 +18,8 @@ Rails.application.routes.draw do
   resources :sessions, only: [:new, :create]
   delete 'logout', to: 'sessions#destroy', as: :logout
   
-  resource :shopping_cart, only: [:show] do
-    post "add_item", on: :collection
-    delete "remove_item", on: :collection
-    delete "clear", on: :collection
-
   # Root
   root "home#index"
-
   
   resource :shopping_cart, only: [:show] do
     post "add_item", on: :collection

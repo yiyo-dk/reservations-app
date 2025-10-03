@@ -1,4 +1,4 @@
-<turbo-stream target="cart" action="replace">
+  <turbo-stream target="cart" action="replace">
   <template>
     <%= render partial: 'shopping_carts/cart', formats: [:html], locals: { shopping_cart: session[:shopping_cart], show_cart: true } %>
   </template>

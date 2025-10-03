@@ -1,22 +1,26 @@
 class ShoppingCartsController < ApplicationController
   def show  
-    session[:shopping_cart] = { "1" => 2, "2" => 1 } # test data
     @shopping_cart = session[:shopping_cart] || {}
   end
 
-  def add_item
-    session[:shopping_cart] ||= {}
-    reservation_id = params[:reservation_id]
+def add_item
+  session[:shopping_cart] ||= {}
+  reservation_id = params[:reservation_id].to_s
+  logger.debug "Adding reservation #{reservation_id} to cart"
 
-    # si ya existe el producto, incremento la cantidad
-    session[:shopping_cart][reservation_id] ||= 0
-    session[:shopping_cart][reservation_id] += 1
+  session[:shopping_cart][reservation_id] ||= 1
 
-    respond_to do |format|
-      format.turbo_stream
-      format.html { redirect_to shopping_cart_path }
+  respond_to do |format|
+    format.turbo_stream do
+      render turbo_stream: turbo_stream.update(
+        "cart",
+        partial: "shopping_carts/cart",
+        locals: { shopping_cart: session[:shopping_cart], show_cart: true }
+      )
     end
+    format.html { redirect_to shopping_cart_path }
   end
+end
 
   def remove_item
     return unless session[:shopping_cart]
@@ -24,8 +28,14 @@ class ShoppingCartsController < ApplicationController
     product_id = params[:product_id]
     session[:shopping_cart].delete(product_id)
     respond_to do |format|
-      format.turbo_stream
-      format.html { redirect_to shopping_cart_path }
+    format.turbo_stream do
+      render turbo_stream: turbo_stream.update(
+        "cart",
+        partial: "shopping_carts/cart",
+        locals: { shopping_cart: session[:shopping_cart], show_cart: true }
+      )
+    end
+    format.html { redirect_to shopping_cart_path }
     end
 
   end
@@ -33,8 +43,14 @@ class ShoppingCartsController < ApplicationController
   def clear
     session[:shopping_cart] = {}
     respond_to do |format|
-      format.turbo_stream
-      format.html { redirect_to shopping_cart_path }
+    format.turbo_stream do
+      render turbo_stream: turbo_stream.update(
+        "cart",
+        partial: "shopping_carts/cart",
+        locals: { shopping_cart: session[:shopping_cart], show_cart: true }
+      )
+    end
+    format.html { redirect_to shopping_cart_path }
     end
   end
 end

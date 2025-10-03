@@ -1,10 +1,13 @@
 // Script de control de modal de carrito de compras(elemento emergente)
 document.addEventListener("turbo:load", () => {
-  const openCartBtn = document.getElementById('openCartBtn');
-  const modal = document.getElementById('cartModal');
+  document.addEventListener("click", (e) => {
+    const openCartBtn = e.target.closest("#openCartBtn");
+    if (!openCartBtn) return;
 
-  openCartBtn.addEventListener('click', (e) => {
+    const modal = document.getElementById("cartModal");
+    if (!modal) return;
+
     e.stopPropagation();
-    modal.classList.toggle('show'); 
+    modal.classList.toggle("show");
   });
 });

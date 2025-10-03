@@ -5,7 +5,7 @@
     <ul>
       <% shopping_cart.each do |id, qty| %>
         <li>
-          Producto <%= id %> — Cantidad: <%= qty %>
+          <%= Reservation.find(id).name %> — precio: <%= Reservation.find(id).price %>
         </li>
       <% end %>
     </ul>
