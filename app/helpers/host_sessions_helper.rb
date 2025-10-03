@@ -1,4 +1,4 @@
-module HostSessionHelper
+module HostSessionsHelper
   def current_host
     @current_host ||= Host.find_by(id: session[:host_id])
   end

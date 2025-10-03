@@ -3,7 +3,7 @@
 <% if host_logged_in? %>
   <%= link_to "Nueva Reserva", new_reservation_path,
         class: "bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 mb-4 inline-block" %>
-
+  <%= button_to "Cerrar sesión", host_session_path, method: :delete, class: "bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 mt-4 inline-block" %>  
   <% if @reservations.present? %>
     <ul>
       <% @reservations.each do |r| %>
@@ -21,7 +21,7 @@
       <h3>Ocurrió un error</h3>
     </div>
 
-    <%= form_with url: sessions_path, method: :post do |f| %>
+    <%= form_with url: session_path, method: :post do |f| %>
       <div>
         <%= f.label :email, "Correo electrónico", class: "form-label" %>
         <%= f.email_field :email, placeholder: "Email", class: "input-form" %>

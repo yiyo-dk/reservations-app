@@ -3,27 +3,29 @@ class ReservationsController < ApplicationController
   
   def index
     if host_logged_in?
-      @reservations = current_user.reservations
+      @reservations = current_host.reservations
+    else
+      redirect_to new_host_session_path, alert: "Debes iniciar sesión como anfitrión"
     end
   end
 
+
   def new
-    @reservation = Reservation.new
+    @reservation = current_host.reservations.build
   end
 
   def create
-    @reservation = Reservation.new(reservation_params)
+    @reservation = current_host.reservations.build(reservation_params)
     if @reservation.save
-      redirect_to reservations_path, notice: "Reserva creada con éxito!"
+      redirect_to host_profile_path, notice: "Reserva creada exitosamente"
     else
-      flash.now[:alert] = "Error al crear la reserva."
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
   private
 
   def reservation_params
-    params.require(:reservation).permit(:name, :status, :capacity, :price, :host_id)
+    params.require(:reservation).permit(:name, :status, :capacity, :price)
   end
 end

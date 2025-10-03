@@ -23,7 +23,7 @@
 
   <div class="mb-4">
     <%= f.label :host_id, "Host", class: "block font-medium text-gray-700" %>
-    <%= f.collection_select :host_id, Host.all, :id, :name, { prompt: "Selecciona un host" }, class: "mt-1 block w-full border rounded-md p-2" %>
+    <%= f.collection_select :host_id, Host.all, :id, :hostname, { prompt: "Selecciona un host" }, class: "mt-1 block w-full border rounded-md p-2" %>
   </div>
 
   <%= f.submit "Crear Reserva", class: "bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700" %>

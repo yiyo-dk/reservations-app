@@ -10,9 +10,10 @@ Rails.application.routes.draw do
   get "admin/reservations", to: "reservations#admin_index", as: "admin_reservations"
 
   # Host login y registro
-  resources :host_sessions, only: [:new, :create, :destroy]
+  resource :host_session, only: [:new, :create, :destroy], controller: "host_sessions"
   resources :hosts, only: [:new, :create]
-
+  # Host profile
+  resource :host_profile, only: [:show]
   # Usuarios y login de usuarios
   resources :users, only: [:new, :create, :destroy]
   resources :sessions, only: [:new, :create]

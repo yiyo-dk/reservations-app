@@ -1,0 +1,19 @@
+<h2>Perfil del Host</h2>
+
+<p><strong>Nombre de Host:</strong> <%= @host.hostname %></p>
+<p><strong>Email:</strong> <%= @host.email %></p>
+
+<h3>Mis Reservas</h3>
+<%= link_to "Agregar Reserva", new_reservation_path, class: "bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 mb-4 inline-block" %>
+
+<% if @host.reservations.any? %>
+  <ul>
+    <% @host.reservations.each do |r| %>
+      <li><%= r.name %> - <%= r.status %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No tienes reservas todavía.</p>
+<% end %>
+<%= button_to "Cerrar sesión", host_session_path, method: :delete, class: "bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 mt-4 inline-block" %>
+
