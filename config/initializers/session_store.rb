@@ -1,1 +1,1 @@
-Rails.application.config.session_store :cookie_store, key: '_iic2143_project_session', expire_after: 30.minutes
+Rails.application.config.session_store :cookie_store, key: '_iic2143_project_session', expire_after: nil
