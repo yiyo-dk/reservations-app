@@ -4,27 +4,6 @@
 /vendor/bundle
 /vendor/ruby
 
-# Base de datos
-/db/*.sqlite3
-/db/*.sqlite3-*
-
-# Cache y archivos temporales
-/tmp/*
-!/tmp/.keep
-/tmp/cache/*
-/tmp/pids/*
-/tmp/sockets/*
-/tmp/bootsnap-cache/*
-/log/*
-!/log/.keep
-
-# Archivos específicos del proyecto
-/public/uploads
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
 # Archivos de configuración locales
 /config/master.key
 /config/credentials/*.key

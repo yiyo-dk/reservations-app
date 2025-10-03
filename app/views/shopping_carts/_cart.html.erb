@@ -1,0 +1,22 @@
+<div id="cartModal" class="shopping-cart <%= 'show' if show_cart %>">
+  <% if shopping_cart.blank? %>
+    <span>El carrito está vacío</span>
+  <% else %>
+    <ul>
+      <% shopping_cart.each do |id, qty| %>
+        <li class="cart-item">
+          <%= Reservation.find(id).name %> — precio: <%= Reservation.find(id).price %>
+          <%= button_to remove_item_shopping_cart_path(product_id: id),
+                        method: :delete,
+                        form: { data: { turbo_stream: true } },
+                        class: "eraseBtn" do %>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="times">
+              <path fill="#6563FF" d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"></path>
+            </svg>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+    <%= button_to 'Vaciar carrito', clear_shopping_cart_path, method: :delete, form: { data: { turbo_stream: true } } %>
+  <% end %>
+</div>
