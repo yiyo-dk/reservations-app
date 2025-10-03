@@ -1,0 +1,14 @@
+<div id="cartModal" class="shopping-cart <%= 'show' if show_cart %>">
+  <% if shopping_cart.blank? %>
+    <span>El carrito está vacío</span>
+  <% else %>
+    <ul>
+      <% shopping_cart.each do |id, qty| %>
+        <li>
+          Producto <%= id %> — Cantidad: <%= qty %>
+        </li>
+      <% end %>
+    </ul>
+    <%= button_to 'Vaciar carrito', clear_shopping_cart_path, method: :delete, form: { data: { turbo_stream: true } } %>
+  <% end %>
+</div>

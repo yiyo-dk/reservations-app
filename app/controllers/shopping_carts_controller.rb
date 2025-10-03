@@ -1,5 +1,6 @@
 class ShoppingCartsController < ApplicationController
-  def show
+  def show  
+    session[:shopping_cart] = { "1" => 2, "2" => 1 } # test data
     @shopping_cart = session[:shopping_cart] || {}
   end
 
