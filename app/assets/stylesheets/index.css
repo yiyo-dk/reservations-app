@@ -120,7 +120,8 @@
 }
 
 .logout-button,
-.shop-button {
+.shop-button,
+.eraseBtn {
   display: flex;
   background: none;
   border: none;
@@ -132,14 +133,16 @@
 }
 
 .logout-button svg,
-.shop-button svg {
+.shop-button svg,
+.eraseBtn svg {
   width: 48px;
   height: 48px;
   transition: transform 0.3s ease-in-out;
 }
 
 .logout-button:hover svg,
-.shop-button:hover svg {
+.shop-button:hover svg,
+.eraseBtn:hover svg {
   transform: scale(1.1);
 }
 
@@ -161,4 +164,16 @@
 .shopping-cart.show {
   visibility: visible;
   opacity: 1;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-form {
+  display: inline;
+  margin: 0;
 }
