@@ -4,13 +4,6 @@
 /vendor/bundle
 /vendor/ruby
 
-# Archivos de configuración locales
-/config/master.key
-/config/credentials/*.key
-/config/credentials.yml.enc
-/config/database.yml
-/config/storage.yml
-
 # Archivos de logs y temporales
 /log/*
 !/log/.keep
