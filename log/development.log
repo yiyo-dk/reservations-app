@@ -3817,3 +3817,849 @@ Processing by HostProfilesController#show as TURBO_STREAM
 Completed 200 OK in 14ms (Views: 9.0ms | ActiveRecord: 3.6ms | Allocations: 3464)
 
 
+Started GET "/" for ::1 at 2025-10-02 21:53:22 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (1.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 3.4ms | Allocations: 4299)
+  Rendered users/_form.html.erb (Duration: 46.4ms | Allocations: 14743)
+  Rendered home/index.html.erb within layouts/application (Duration: 55.6ms | Allocations: 21301)
+  Rendered layout layouts/application.html.erb (Duration: 94.5ms | Allocations: 78069)
+Completed 200 OK in 107ms (Views: 80.5ms | ActiveRecord: 17.3ms | Allocations: 82107)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 21:53:23 -0300
+Processing by ReservationsController#index as HTML
+  [1m[36mHost Load (1.1ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (15.3ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/reservations/index.html.erb:7
+  Rendered reservations/index.html.erb within layouts/application (Duration: 30.0ms | Allocations: 10464)
+  Rendered layout layouts/application.html.erb (Duration: 30.2ms | Allocations: 10551)
+Completed 500 Internal Server Error in 78ms (ActiveRecord: 27.6ms | Allocations: 22606)
+
+
+  
+ActionView::Template::Error (undefined method `date' for an instance of Reservation):
+     7:   <% if @reservations.present? %>
+     8:     <ul>
+     9:       <% @reservations.each do |r| %>
+    10:         <li><%= r.name %> - <%= r.date %></li>
+    11:       <% end %>
+    12:     </ul>
+    13:   <% else %>
+  
+app/views/reservations/index.html.erb:10
+app/views/reservations/index.html.erb:9
+Started GET "/my_reservations" for ::1 at 2025-10-02 21:53:24 -0300
+Processing by ReservationsController#index as HTML
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.4ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/reservations/index.html.erb:7
+  Rendered reservations/index.html.erb within layouts/application (Duration: 3.2ms | Allocations: 1737)
+  Rendered layout layouts/application.html.erb (Duration: 3.4ms | Allocations: 1824)
+Completed 500 Internal Server Error in 7ms (ActiveRecord: 0.6ms | Allocations: 2701)
+
+
+  
+ActionView::Template::Error (undefined method `date' for an instance of Reservation):
+     7:   <% if @reservations.present? %>
+     8:     <ul>
+     9:       <% @reservations.each do |r| %>
+    10:         <li><%= r.name %> - <%= r.date %></li>
+    11:       <% end %>
+    12:     </ul>
+    13:   <% else %>
+  
+app/views/reservations/index.html.erb:10
+app/views/reservations/index.html.erb:9
+Started GET "/" for ::1 at 2025-10-02 21:53:36 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 11.1ms | Allocations: 3263)
+  Rendered users/_form.html.erb (Duration: 1.5ms | Allocations: 409)
+  Rendered home/index.html.erb within layouts/application (Duration: 17.7ms | Allocations: 4040)
+  Rendered layout layouts/application.html.erb (Duration: 23.8ms | Allocations: 5469)
+Completed 200 OK in 27ms (Views: 25.1ms | ActiveRecord: 0.0ms | Allocations: 5714)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 21:53:38 -0300
+Processing by ReservationsController#index as HTML
+  [1m[36mHost Load (0.6ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.4ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/reservations/index.html.erb:7
+  Rendered reservations/index.html.erb within layouts/application (Duration: 3.2ms | Allocations: 1733)
+  Rendered layout layouts/application.html.erb (Duration: 3.4ms | Allocations: 1820)
+Completed 500 Internal Server Error in 8ms (ActiveRecord: 1.0ms | Allocations: 2683)
+
+
+  
+ActionView::Template::Error (undefined method `date' for an instance of Reservation):
+     7:   <% if @reservations.present? %>
+     8:     <ul>
+     9:       <% @reservations.each do |r| %>
+    10:         <li><%= r.name %> - <%= r.date %></li>
+    11:       <% end %>
+    12:     </ul>
+    13:   <% else %>
+  
+app/views/reservations/index.html.erb:10
+app/views/reservations/index.html.erb:9
+Started GET "/" for ::1 at 2025-10-02 21:53:44 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 1.3ms | Allocations: 3572)
+  Rendered users/_form.html.erb (Duration: 10.0ms | Allocations: 4488)
+  Rendered home/index.html.erb within layouts/application (Duration: 13.1ms | Allocations: 8865)
+  Rendered layout layouts/application.html.erb (Duration: 28.1ms | Allocations: 44147)
+Completed 200 OK in 30ms (Views: 24.6ms | ActiveRecord: 4.8ms | Allocations: 45056)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 21:53:46 -0300
+Processing by ReservationsController#index as HTML
+  [1m[36mHost Load (1.1ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.3ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/reservations/index.html.erb:7
+  Rendered reservations/index.html.erb within layouts/application (Duration: 9.3ms | Allocations: 7301)
+  Rendered layout layouts/application.html.erb (Duration: 9.4ms | Allocations: 7388)
+Completed 500 Internal Server Error in 33ms (ActiveRecord: 8.1ms | Allocations: 14647)
+
+
+  
+ActionView::Template::Error (undefined method `date' for an instance of Reservation):
+     7:   <% if @reservations.present? %>
+     8:     <ul>
+     9:       <% @reservations.each do |r| %>
+    10:         <li><%= r.name %> - <%= r.date %></li>
+    11:       <% end %>
+    12:     </ul>
+    13:   <% else %>
+  
+app/views/reservations/index.html.erb:10
+app/views/reservations/index.html.erb:9
+Started GET "/my_reservations" for ::1 at 2025-10-02 21:53:54 -0300
+Processing by ReservationsController#index as HTML
+  [1m[36mHost Load (0.4ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.4ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/reservations/index.html.erb:7
+  Rendered reservations/index.html.erb within layouts/application (Duration: 5.1ms | Allocations: 7332)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | Allocations: 7420)
+Completed 500 Internal Server Error in 21ms (ActiveRecord: 9.4ms | Allocations: 15361)
+
+
+  
+ActionView::Template::Error (undefined method `date' for an instance of Reservation):
+     7:   <% if @reservations.present? %>
+     8:     <ul>
+     9:       <% @reservations.each do |r| %>
+    10:         <li><%= r.name %> - <%= r.date %></li>
+    11:       <% end %>
+    12:     </ul>
+    13:   <% else %>
+  
+app/views/reservations/index.html.erb:10
+app/views/reservations/index.html.erb:9
+Started GET "/my_reservations" for ::1 at 2025-10-02 21:54:01 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (1.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by ReservationsController#index as HTML
+  [1m[36mHost Load (0.4ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.7ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/reservations/index.html.erb:7
+  Rendered reservations/index.html.erb within layouts/application (Duration: 19.9ms | Allocations: 10811)
+  Rendered layout layouts/application.html.erb (Duration: 20.0ms | Allocations: 10933)
+Completed 500 Internal Server Error in 88ms (ActiveRecord: 17.0ms | Allocations: 37228)
+
+
+  
+ActionView::Template::Error (undefined method `date' for an instance of Reservation):
+     7:   <% if @reservations.present? %>
+     8:     <ul>
+     9:       <% @reservations.each do |r| %>
+    10:         <li><%= r.name %> - <%= r.date %></li>
+    11:       <% end %>
+    12:     </ul>
+    13:   <% else %>
+  
+app/views/reservations/index.html.erb:10
+app/views/reservations/index.html.erb:9
+Started GET "/" for ::1 at 2025-10-02 21:54:04 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 7.2ms | Allocations: 4214)
+  Rendered users/_form.html.erb (Duration: 11.8ms | Allocations: 5128)
+  Rendered home/index.html.erb within layouts/application (Duration: 23.0ms | Allocations: 10173)
+  Rendered layout layouts/application.html.erb (Duration: 68.5ms | Allocations: 67161)
+Completed 200 OK in 73ms (Views: 66.5ms | ActiveRecord: 3.6ms | Allocations: 67707)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 21:54:05 -0300
+Processing by ReservationsController#index as HTML
+  [1m[36mHost Load (0.4ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.9ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/reservations/index.html.erb:7
+  Rendered reservations/index.html.erb within layouts/application (Duration: 4.0ms | Allocations: 1740)
+  Rendered layout layouts/application.html.erb (Duration: 4.3ms | Allocations: 1827)
+Completed 500 Internal Server Error in 8ms (ActiveRecord: 1.3ms | Allocations: 2714)
+
+
+  
+ActionView::Template::Error (undefined method `date' for an instance of Reservation):
+     7:   <% if @reservations.present? %>
+     8:     <ul>
+     9:       <% @reservations.each do |r| %>
+    10:         <li><%= r.name %> - <%= r.date %></li>
+    11:       <% end %>
+    12:     </ul>
+    13:   <% else %>
+  
+app/views/reservations/index.html.erb:10
+app/views/reservations/index.html.erb:9
+Started GET "/" for ::1 at 2025-10-02 21:54:51 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 0.9ms | Allocations: 3514)
+  Rendered users/_form.html.erb (Duration: 8.4ms | Allocations: 4488)
+  Rendered home/index.html.erb within layouts/application (Duration: 10.6ms | Allocations: 8816)
+  Rendered layout layouts/application.html.erb (Duration: 22.3ms | Allocations: 43994)
+Completed 200 OK in 24ms (Views: 19.1ms | ActiveRecord: 4.4ms | Allocations: 44903)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 21:54:52 -0300
+Processing by ReservationsController#index as HTML
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.3ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/reservations/index.html.erb:7
+  Rendered reservations/index.html.erb within layouts/application (Duration: 8.2ms | Allocations: 6382)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | Allocations: 7815)
+Completed 200 OK in 31ms (Views: 9.8ms | ActiveRecord: 6.7ms | Allocations: 15076)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-02 21:54:53 -0300
+Processing by ReservationsController#new as HTML
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  Rendered reservations/new.html.erb within layouts/application (Duration: 7.8ms | Allocations: 1486)
+  Rendered layout layouts/application.html.erb (Duration: 11.6ms | Allocations: 2901)
+Completed 200 OK in 17ms (Views: 12.3ms | ActiveRecord: 0.3ms | Allocations: 4079)
+
+
+Started DELETE "/host_session" for ::1 at 2025-10-02 21:54:54 -0300
+Processing by HostSessionsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]"}
+Redirected to http://localhost:3000/
+Completed 302 Found in 2ms (ActiveRecord: 0.0ms | Allocations: 554)
+
+
+Started GET "/" for ::1 at 2025-10-02 21:54:54 -0300
+Processing by HomeController#index as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 1.4ms | Allocations: 3263)
+  Rendered users/_form.html.erb (Duration: 0.6ms | Allocations: 409)
+  Rendered home/index.html.erb within layouts/application (Duration: 3.1ms | Allocations: 4121)
+  Rendered layout layouts/application.html.erb (Duration: 4.9ms | Allocations: 5537)
+Completed 200 OK in 6ms (Views: 5.3ms | ActiveRecord: 0.0ms | Allocations: 5829)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 21:54:55 -0300
+Processing by ReservationsController#index as HTML
+Redirected to http://localhost:3000/host_session/new
+Completed 302 Found in 2ms (ActiveRecord: 0.0ms | Allocations: 362)
+
+
+Started GET "/host_session/new" for ::1 at 2025-10-02 21:54:55 -0300
+Processing by HostSessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering host_sessions/new.html.erb within layouts/application
+  Rendered host_sessions/new.html.erb within layouts/application (Duration: 1.9ms | Allocations: 766)
+  Rendered layout layouts/application.html.erb (Duration: 3.8ms | Allocations: 2184)
+Completed 200 OK in 7ms (Views: 5.3ms | ActiveRecord: 0.0ms | Allocations: 2610)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-02 21:54:56 -0300
+Processing by ReservationsController#index as HTML
+Redirected to http://localhost:3000/host_session/new
+Completed 302 Found in 2ms (ActiveRecord: 0.0ms | Allocations: 351)
+
+
+Started GET "/host_session/new" for ::1 at 2025-10-02 21:54:56 -0300
+Processing by HostSessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering host_sessions/new.html.erb within layouts/application
+  Rendered host_sessions/new.html.erb within layouts/application (Duration: 1.1ms | Allocations: 455)
+  Rendered layout layouts/application.html.erb (Duration: 3.3ms | Allocations: 1870)
+Completed 200 OK in 5ms (Views: 4.0ms | ActiveRecord: 0.0ms | Allocations: 2115)
+
+
+Started POST "/host_session" for ::1 at 2025-10-02 21:55:05 -0300
+Processing by HostSessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "email"=>"test@gmail.com", "password"=>"[FILTERED]", "commit"=>"Ingresar"}
+  [1m[36mHost Load (0.4ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."email" = $1 LIMIT $2[0m  [["email", "test@gmail.com"], ["LIMIT", 1]]
+  ↳ app/controllers/host_sessions_controller.rb:7:in `create'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 298ms (ActiveRecord: 0.4ms | Allocations: 970)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-02 21:55:06 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.4ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (1.6ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  [1m[36mReservation Load (0.2ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/host_profiles/show.html.erb:11
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 3.6ms | Allocations: 1623)
+  Rendered layout layouts/application.html.erb (Duration: 7.3ms | Allocations: 3049)
+Completed 200 OK in 9ms (Views: 6.0ms | ActiveRecord: 2.2ms | Allocations: 4183)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-02 21:55:09 -0300
+Processing by ReservationsController#new as HTML
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  Rendered reservations/new.html.erb within layouts/application (Duration: 2.5ms | Allocations: 630)
+  Rendered layout layouts/application.html.erb (Duration: 5.3ms | Allocations: 2049)
+Completed 200 OK in 9ms (Views: 5.9ms | ActiveRecord: 0.3ms | Allocations: 3112)
+
+
+Started POST "/reservations" for ::1 at 2025-10-02 21:55:15 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"sdkfs", "status"=>"disponible", "capacity"=>"1231", "price"=>"123131", "host_id"=>"2"}, "commit"=>"Crear Reserva"}
+  [1m[36mHost Load (0.4ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+[31mUnpermitted parameter: :host_id. Context: { controller: ReservationsController, action: create, request: #<ActionDispatch::Request:0x0000000122b12da8>, params: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"sdkfs", "status"=>"disponible", "capacity"=>"1231", "price"=>"123131", "host_id"=>"2"}, "commit"=>"Crear Reserva", "controller"=>"reservations", "action"=>"create"} }[0m
+  [1m[36mTRANSACTION (2.5ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:19:in `create'
+  [1m[36mReservation Create (6.6ms)[0m  [1m[32mINSERT INTO "reservations" ("name", "description", "status", "capacity", "location", "price", "host_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING "id"[0m  [["name", "sdkfs"], ["description", nil], ["status", "disponible"], ["capacity", 1231], ["location", nil], ["price", 123131], ["host_id", 2], ["created_at", "2025-10-03 00:55:15.898332"], ["updated_at", "2025-10-03 00:55:15.898332"]]
+  ↳ app/controllers/reservations_controller.rb:19:in `create'
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/reservations_controller.rb:19:in `create'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 23ms (ActiveRecord: 10.3ms | Allocations: 4426)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-02 21:55:15 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  [1m[36mReservation Load (0.2ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/host_profiles/show.html.erb:11
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 2.8ms | Allocations: 1210)
+  Rendered layout layouts/application.html.erb (Duration: 4.4ms | Allocations: 2631)
+Completed 200 OK in 7ms (Views: 4.1ms | ActiveRecord: 0.9ms | Allocations: 3507)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-02 23:39:41 -0300
+Processing by ReservationsController#new as HTML
+Redirected to http://localhost:3000/host_session/new
+Filter chain halted as :require_login rendered or redirected
+Completed 302 Found in 4ms (ActiveRecord: 0.0ms | Allocations: 251)
+
+
+Started GET "/host_session/new" for ::1 at 2025-10-02 23:39:41 -0300
+Processing by HostSessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering host_sessions/new.html.erb within layouts/application
+  Rendered host_sessions/new.html.erb within layouts/application (Duration: 3.4ms | Allocations: 461)
+  Rendered layout layouts/application.html.erb (Duration: 6.7ms | Allocations: 1877)
+Completed 200 OK in 9ms (Views: 7.7ms | ActiveRecord: 0.0ms | Allocations: 2122)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-03 21:45:30 -0300
+Processing by ReservationsController#new as HTML
+Redirected to http://localhost:3000/host_session/new
+Filter chain halted as :require_login rendered or redirected
+Completed 302 Found in 8ms (ActiveRecord: 0.0ms | Allocations: 231)
+
+
+Started GET "/host_session/new" for ::1 at 2025-10-03 21:45:30 -0300
+Processing by HostSessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering host_sessions/new.html.erb within layouts/application
+  Rendered host_sessions/new.html.erb within layouts/application (Duration: 7.3ms | Allocations: 451)
+  Rendered layout layouts/application.html.erb (Duration: 15.3ms | Allocations: 1866)
+Completed 200 OK in 19ms (Views: 17.6ms | ActiveRecord: 0.0ms | Allocations: 2111)
+
+
+Started GET "/hosts/new" for ::1 at 2025-10-03 21:45:32 -0300
+Processing by HostsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering hosts/new.html.erb within layouts/application
+  Rendered hosts/new.html.erb within layouts/application (Duration: 7.9ms | Allocations: 1082)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | Allocations: 2500)
+Completed 200 OK in 18ms (Views: 11.4ms | ActiveRecord: 0.0ms | Allocations: 2980)
+
+
+Started POST "/host_session" for ::1 at 2025-10-03 21:45:42 -0300
+Processing by HostSessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "email"=>"test@gmail.com", "password"=>"[FILTERED]", "commit"=>"Ingresar"}
+  [1m[36mHost Load (60.8ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."email" = $1 LIMIT $2[0m  [["email", "test@gmail.com"], ["LIMIT", 1]]
+  ↳ app/controllers/host_sessions_controller.rb:7:in `create'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 708ms (ActiveRecord: 180.7ms | Allocations: 4039)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-03 21:45:43 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (1.9ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  [1m[36mReservation Load (0.6ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/host_profiles/show.html.erb:11
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 4.4ms | Allocations: 1243)
+  Rendered layout layouts/application.html.erb (Duration: 5.6ms | Allocations: 2672)
+Completed 200 OK in 31ms (Views: 3.4ms | ActiveRecord: 2.7ms | Allocations: 3548)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-03 21:45:43 -0300
+Processing by ReservationsController#new as HTML
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  Rendered reservations/new.html.erb within layouts/application (Duration: 1.4ms | Allocations: 630)
+  Rendered layout layouts/application.html.erb (Duration: 2.5ms | Allocations: 2048)
+Completed 200 OK in 5ms (Views: 2.8ms | ActiveRecord: 0.3ms | Allocations: 3096)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-03 21:45:44 -0300
+Processing by ReservationsController#new as HTML
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  Rendered reservations/new.html.erb within layouts/application (Duration: 1.5ms | Allocations: 630)
+  Rendered layout layouts/application.html.erb (Duration: 8.6ms | Allocations: 2053)
+Completed 200 OK in 14ms (Views: 9.3ms | ActiveRecord: 0.3ms | Allocations: 3115)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-03 21:45:46 -0300
+Processing by ReservationsController#new as HTML
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  Rendered reservations/new.html.erb within layouts/application (Duration: 3.8ms | Allocations: 630)
+  Rendered layout layouts/application.html.erb (Duration: 7.1ms | Allocations: 2046)
+Completed 200 OK in 12ms (Views: 7.8ms | ActiveRecord: 0.3ms | Allocations: 3087)
+
+
+Started POST "/reservations" for ::1 at 2025-10-03 21:45:56 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"reservini1", "status"=>"disponible", "capacity"=>"1000", "price"=>"1000000", "host_id"=>"2"}, "commit"=>"Crear Reserva"}
+  [1m[36mHost Load (0.5ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+[31mUnpermitted parameter: :host_id. Context: { controller: ReservationsController, action: create, request: #<ActionDispatch::Request:0x000000012277f5b0>, params: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"reservini1", "status"=>"disponible", "capacity"=>"1000", "price"=>"1000000", "host_id"=>"2"}, "commit"=>"Crear Reserva", "controller"=>"reservations", "action"=>"create"} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:19:in `create'
+  [1m[36mReservation Create (4.8ms)[0m  [1m[32mINSERT INTO "reservations" ("name", "description", "status", "capacity", "location", "price", "host_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING "id"[0m  [["name", "reservini1"], ["description", nil], ["status", "disponible"], ["capacity", 1000], ["location", nil], ["price", 1000000], ["host_id", 2], ["created_at", "2025-10-04 00:45:56.984498"], ["updated_at", "2025-10-04 00:45:56.984498"]]
+  ↳ app/controllers/reservations_controller.rb:19:in `create'
+  [1m[36mTRANSACTION (2.2ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/reservations_controller.rb:19:in `create'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 17ms (ActiveRecord: 7.8ms | Allocations: 2657)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-03 21:45:56 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  [1m[36mReservation Load (0.2ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/host_profiles/show.html.erb:11
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 2.3ms | Allocations: 1232)
+  Rendered layout layouts/application.html.erb (Duration: 6.3ms | Allocations: 2647)
+Completed 200 OK in 8ms (Views: 6.1ms | ActiveRecord: 0.7ms | Allocations: 3527)
+
+
+Started GET "/" for ::1 at 2025-10-03 21:47:57 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 1.8ms | Allocations: 3514)
+  Rendered users/_form.html.erb (Duration: 63.2ms | Allocations: 4562)
+  Rendered home/index.html.erb within layouts/application (Duration: 68.2ms | Allocations: 8881)
+  Rendered layout layouts/application.html.erb (Duration: 86.1ms | Allocations: 44061)
+Completed 200 OK in 88ms (Views: 35.5ms | ActiveRecord: 52.0ms | Allocations: 44970)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-03 21:47:58 -0300
+Processing by ReservationsController#index as HTML
+  [1m[36mHost Load (0.7ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/index.html.erb within layouts/application
+  [1m[36mReservation Load (0.5ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/reservations/index.html.erb:7
+  Rendered reservations/index.html.erb within layouts/application (Duration: 9.1ms | Allocations: 6451)
+  Rendered layout layouts/application.html.erb (Duration: 10.9ms | Allocations: 7884)
+Completed 200 OK in 30ms (Views: 10.1ms | ActiveRecord: 7.6ms | Allocations: 15129)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-03 21:47:59 -0300
+Processing by ReservationsController#new as HTML
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  Rendered reservations/new.html.erb within layouts/application (Duration: 2.4ms | Allocations: 984)
+  Rendered layout layouts/application.html.erb (Duration: 5.9ms | Allocations: 2399)
+Completed 200 OK in 12ms (Views: 6.5ms | ActiveRecord: 0.3ms | Allocations: 3553)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-03 21:47:59 -0300
+Processing by ReservationsController#new as HTML
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  Rendered reservations/new.html.erb within layouts/application (Duration: 2.4ms | Allocations: 630)
+  Rendered layout layouts/application.html.erb (Duration: 5.5ms | Allocations: 2045)
+Completed 200 OK in 10ms (Views: 6.1ms | ActiveRecord: 0.2ms | Allocations: 3089)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-03 21:48:02 -0300
+Processing by ReservationsController#new as HTML
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  Rendered reservations/new.html.erb within layouts/application (Duration: 5.7ms | Allocations: 630)
+  Rendered layout layouts/application.html.erb (Duration: 9.7ms | Allocations: 2045)
+Completed 200 OK in 16ms (Views: 10.5ms | ActiveRecord: 0.3ms | Allocations: 3079)
+
+
+Started POST "/reservations" for ::1 at 2025-10-03 21:48:09 -0300
+Processing by ReservationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"esta", "status"=>"no_disponible", "capacity"=>"1000", "price"=>"1000", "host_id"=>"2"}, "commit"=>"Crear Reserva"}
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+[31mUnpermitted parameter: :host_id. Context: { controller: ReservationsController, action: create, request: #<ActionDispatch::Request:0x0000000122973f38>, params: {"authenticity_token"=>"[FILTERED]", "reservation"=>{"name"=>"esta", "status"=>"no_disponible", "capacity"=>"1000", "price"=>"1000", "host_id"=>"2"}, "commit"=>"Crear Reserva", "controller"=>"reservations", "action"=>"create"} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:19:in `create'
+  [1m[36mReservation Create (6.4ms)[0m  [1m[32mINSERT INTO "reservations" ("name", "description", "status", "capacity", "location", "price", "host_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING "id"[0m  [["name", "esta"], ["description", nil], ["status", "no_disponible"], ["capacity", 1000], ["location", nil], ["price", 1000], ["host_id", 2], ["created_at", "2025-10-04 00:48:09.335808"], ["updated_at", "2025-10-04 00:48:09.335808"]]
+  ↳ app/controllers/reservations_controller.rb:19:in `create'
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/reservations_controller.rb:19:in `create'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 18ms (ActiveRecord: 8.0ms | Allocations: 2874)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-03 21:48:09 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  [1m[36mReservation Load (0.2ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/host_profiles/show.html.erb:11
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 5.3ms | Allocations: 2253)
+  Rendered layout layouts/application.html.erb (Duration: 13.7ms | Allocations: 3680)
+Completed 200 OK in 18ms (Views: 14.0ms | ActiveRecord: 0.9ms | Allocations: 4866)
+
+
+Started GET "/reservations/new" for ::1 at 2025-10-03 21:48:09 -0300
+Processing by ReservationsController#new as HTML
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering reservations/new.html.erb within layouts/application
+  Rendered reservations/new.html.erb within layouts/application (Duration: 2.7ms | Allocations: 630)
+  Rendered layout layouts/application.html.erb (Duration: 5.9ms | Allocations: 2052)
+Completed 200 OK in 10ms (Views: 6.6ms | ActiveRecord: 0.3ms | Allocations: 3106)
+
+
+Started DELETE "/reservations/1" for ::1 at 2025-10-03 21:48:11 -0300
+Processing by ReservationsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"1"}
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  [1m[36mReservation Load (0.3ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1 AND "reservations"."id" = $2 LIMIT $3[0m  [["host_id", 2], ["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/reservations_controller.rb:26:in `destroy'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+  [1m[36mReservation Destroy (1.9ms)[0m  [1m[31mDELETE FROM "reservations" WHERE "reservations"."id" = $1[0m  [["id", 1]]
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 14ms (ActiveRecord: 2.8ms | Allocations: 2844)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-03 21:48:11 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  [1m[36mReservation Load (0.2ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/host_profiles/show.html.erb:11
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 3.3ms | Allocations: 1699)
+  Rendered layout layouts/application.html.erb (Duration: 5.3ms | Allocations: 3118)
+Completed 200 OK in 8ms (Views: 5.7ms | ActiveRecord: 0.7ms | Allocations: 4000)
+
+
+Started DELETE "/reservations/2" for ::1 at 2025-10-03 21:48:15 -0300
+Processing by ReservationsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"2"}
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  [1m[36mReservation Load (1.5ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1 AND "reservations"."id" = $2 LIMIT $3[0m  [["host_id", 2], ["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/reservations_controller.rb:26:in `destroy'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+  [1m[36mReservation Destroy (1.4ms)[0m  [1m[31mDELETE FROM "reservations" WHERE "reservations"."id" = $1[0m  [["id", 2]]
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+  [1m[36mTRANSACTION (3.2ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 16ms (ActiveRecord: 6.5ms | Allocations: 2669)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-03 21:48:15 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  [1m[36mReservation Load (0.2ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/host_profiles/show.html.erb:11
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 3.3ms | Allocations: 1555)
+  Rendered layout layouts/application.html.erb (Duration: 5.0ms | Allocations: 2970)
+Completed 200 OK in 8ms (Views: 4.9ms | ActiveRecord: 0.7ms | Allocations: 3843)
+
+
+Started DELETE "/reservations/3" for ::1 at 2025-10-03 21:48:16 -0300
+Processing by ReservationsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"3"}
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  [1m[36mReservation Load (0.5ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1 AND "reservations"."id" = $2 LIMIT $3[0m  [["host_id", 2], ["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/reservations_controller.rb:26:in `destroy'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+  [1m[36mReservation Destroy (2.4ms)[0m  [1m[31mDELETE FROM "reservations" WHERE "reservations"."id" = $1[0m  [["id", 3]]
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 14ms (ActiveRecord: 3.7ms | Allocations: 2651)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-03 21:48:16 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  [1m[36mReservation Load (0.2ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/host_profiles/show.html.erb:11
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 2.9ms | Allocations: 1414)
+  Rendered layout layouts/application.html.erb (Duration: 8.6ms | Allocations: 2829)
+Completed 200 OK in 11ms (Views: 8.6ms | ActiveRecord: 0.6ms | Allocations: 3703)
+
+
+Started DELETE "/host_session" for ::1 at 2025-10-03 21:48:17 -0300
+Processing by HostSessionsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]"}
+Redirected to http://localhost:3000/
+Completed 302 Found in 2ms (ActiveRecord: 0.0ms | Allocations: 472)
+
+
+Started GET "/" for ::1 at 2025-10-03 21:48:17 -0300
+Processing by HomeController#index as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 1.4ms | Allocations: 3263)
+  Rendered users/_form.html.erb (Duration: 1.3ms | Allocations: 409)
+  Rendered home/index.html.erb within layouts/application (Duration: 3.4ms | Allocations: 4111)
+  Rendered layout layouts/application.html.erb (Duration: 5.2ms | Allocations: 5538)
+Completed 200 OK in 6ms (Views: 5.6ms | ActiveRecord: 0.0ms | Allocations: 5786)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-03 21:48:19 -0300
+Processing by ReservationsController#index as HTML
+Redirected to http://localhost:3000/host_session/new
+Completed 302 Found in 1ms (ActiveRecord: 0.0ms | Allocations: 339)
+
+
+Started GET "/host_session/new" for ::1 at 2025-10-03 21:48:19 -0300
+Processing by HostSessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering host_sessions/new.html.erb within layouts/application
+  Rendered host_sessions/new.html.erb within layouts/application (Duration: 2.4ms | Allocations: 755)
+  Rendered layout layouts/application.html.erb (Duration: 4.9ms | Allocations: 2174)
+Completed 200 OK in 8ms (Views: 6.8ms | ActiveRecord: 0.0ms | Allocations: 2598)
+
+
+Started POST "/host_session" for ::1 at 2025-10-03 21:48:27 -0300
+Processing by HostSessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "email"=>"test@gmail.com", "password"=>"[FILTERED]", "commit"=>"Ingresar"}
+  [1m[36mHost Load (0.5ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."email" = $1 LIMIT $2[0m  [["email", "test@gmail.com"], ["LIMIT", 1]]
+  ↳ app/controllers/host_sessions_controller.rb:7:in `create'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 305ms (ActiveRecord: 0.4ms | Allocations: 917)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-03 21:48:28 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  [1m[36mReservation Load (0.2ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/host_profiles/show.html.erb:11
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 2.1ms | Allocations: 1414)
+  Rendered layout layouts/application.html.erb (Duration: 3.4ms | Allocations: 2829)
+Completed 200 OK in 5ms (Views: 3.0ms | ActiveRecord: 0.9ms | Allocations: 3697)
+
+
+Started DELETE "/reservations/4" for ::1 at 2025-10-03 21:48:32 -0300
+Processing by ReservationsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"4"}
+  [1m[36mHost Load (0.3ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  [1m[36mReservation Load (0.5ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1 AND "reservations"."id" = $2 LIMIT $3[0m  [["host_id", 2], ["id", 4], ["LIMIT", 1]]
+  ↳ app/controllers/reservations_controller.rb:26:in `destroy'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+  [1m[36mReservation Destroy (1.3ms)[0m  [1m[31mDELETE FROM "reservations" WHERE "reservations"."id" = $1[0m  [["id", 4]]
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 12ms (ActiveRecord: 3.1ms | Allocations: 2659)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-03 21:48:32 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  [1m[36mReservation Load (0.2ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1[0m  [["host_id", 2]]
+  ↳ app/views/host_profiles/show.html.erb:11
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 3.1ms | Allocations: 1273)
+  Rendered layout layouts/application.html.erb (Duration: 4.9ms | Allocations: 2688)
+Completed 200 OK in 7ms (Views: 4.6ms | ActiveRecord: 1.0ms | Allocations: 3555)
+
+
+Started DELETE "/reservations/5" for ::1 at 2025-10-03 21:48:32 -0300
+Processing by ReservationsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "id"=>"5"}
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  [1m[36mReservation Load (0.4ms)[0m  [1m[34mSELECT "reservations".* FROM "reservations" WHERE "reservations"."host_id" = $1 AND "reservations"."id" = $2 LIMIT $3[0m  [["host_id", 2], ["id", 5], ["LIMIT", 1]]
+  ↳ app/controllers/reservations_controller.rb:26:in `destroy'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+  [1m[36mReservation Destroy (1.9ms)[0m  [1m[31mDELETE FROM "reservations" WHERE "reservations"."id" = $1[0m  [["id", 5]]
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/reservations_controller.rb:27:in `destroy'
+Redirected to http://localhost:3000/host_profile
+Completed 302 Found in 11ms (ActiveRecord: 3.2ms | Allocations: 2677)
+
+
+Started GET "/host_profile" for ::1 at 2025-10-03 21:48:32 -0300
+Processing by HostProfilesController#show as TURBO_STREAM
+  [1m[36mHost Load (0.2ms)[0m  [1m[34mSELECT "hosts".* FROM "hosts" WHERE "hosts"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:10:in `current_host'
+  Rendering layout layouts/application.html.erb
+  Rendering host_profiles/show.html.erb within layouts/application
+  [1m[36mReservation Exists? (10.9ms)[0m  [1m[34mSELECT 1 AS one FROM "reservations" WHERE "reservations"."host_id" = $1 LIMIT $2[0m  [["host_id", 2], ["LIMIT", 1]]
+  ↳ app/views/host_profiles/show.html.erb:9
+  Rendered host_profiles/show.html.erb within layouts/application (Duration: 12.0ms | Allocations: 665)
+  Rendered layout layouts/application.html.erb (Duration: 13.3ms | Allocations: 2094)
+Completed 200 OK in 15ms (Views: 2.7ms | ActiveRecord: 11.0ms | Allocations: 2962)
+
+
+Started DELETE "/host_session" for ::1 at 2025-10-03 21:48:33 -0300
+Processing by HostSessionsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]"}
+Redirected to http://localhost:3000/
+Completed 302 Found in 2ms (ActiveRecord: 0.0ms | Allocations: 402)
+
+
+Started GET "/" for ::1 at 2025-10-03 21:48:33 -0300
+Processing by HomeController#index as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  Rendered sessions/_form_login.html.erb (Duration: 2.7ms | Allocations: 3263)
+  Rendered users/_form.html.erb (Duration: 0.7ms | Allocations: 408)
+  Rendered home/index.html.erb within layouts/application (Duration: 4.4ms | Allocations: 4081)
+  Rendered layout layouts/application.html.erb (Duration: 6.8ms | Allocations: 5510)
+Completed 200 OK in 8ms (Views: 7.4ms | ActiveRecord: 0.0ms | Allocations: 5758)
+
+
+Started GET "/my_reservations" for ::1 at 2025-10-03 21:49:16 -0300
+Processing by ReservationsController#index as HTML
+Redirected to http://localhost:3000/host_session/new
+Completed 302 Found in 6ms (ActiveRecord: 0.0ms | Allocations: 342)
+
+
+Started GET "/host_session/new" for ::1 at 2025-10-03 21:49:16 -0300
+Processing by HostSessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering host_sessions/new.html.erb within layouts/application
+  Rendered host_sessions/new.html.erb within layouts/application (Duration: 3.9ms | Allocations: 465)
+  Rendered layout layouts/application.html.erb (Duration: 9.4ms | Allocations: 1881)
+Completed 200 OK in 11ms (Views: 10.4ms | ActiveRecord: 0.0ms | Allocations: 2126)
+
+

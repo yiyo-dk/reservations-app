@@ -22,6 +22,11 @@ class ReservationsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
+  def destroy
+    @reservation = current_host.reservations.find(params[:id])
+    @reservation.destroy
+    redirect_to host_profile_path, notice: "Reserva eliminada correctamente"
+  end
 
   private
 

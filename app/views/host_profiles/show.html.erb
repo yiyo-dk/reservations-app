@@ -9,11 +9,18 @@
 <% if @host.reservations.any? %>
   <ul>
     <% @host.reservations.each do |r| %>
-      <li><%= r.name %> - <%= r.status %></li>
+      <li class="flex items-center gap-4 mb-2">
+        <span><%= r.name %> - <%= r.status %></span>
+        <%= button_to "Eliminar", reservation_path(r),
+              method: :delete,
+              data: { confirm: "¿Seguro que deseas eliminar esta reserva?" },
+              class: "bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600" %>
+      </li>
     <% end %>
   </ul>
 <% else %>
   <p>No tienes reservas todavía.</p>
 <% end %>
-<%= button_to "Cerrar sesión", host_session_path, method: :delete, class: "bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 mt-4 inline-block" %>
 
+<%= button_to "Cerrar sesión", host_session_path, method: :delete,
+      class: "bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800 mt-4 inline-block" %>
