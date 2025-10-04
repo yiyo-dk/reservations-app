@@ -21,10 +21,8 @@
     <%= f.number_field :price, step: 1, class: "mt-1 block w-full border rounded-md p-2" %>
   </div>
 
-  <div class="mb-4">
-    <%= f.label :host_id, "Host", class: "block font-medium text-gray-700" %>
-    <%= f.collection_select :host_id, Host.all, :id, :name, { prompt: "Selecciona un host" }, class: "mt-1 block w-full border rounded-md p-2" %>
-  </div>
+  <!-- Host se asigna automáticamente -->
+  <%= f.hidden_field :host_id, value: current_host.id %>
 
   <%= f.submit "Crear Reserva", class: "bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700" %>
 <% end %>

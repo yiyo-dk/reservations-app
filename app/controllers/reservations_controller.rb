@@ -1,10 +1,9 @@
 class ReservationsController < ApplicationController
-  before_action :require_login, only: [:new, :create]
-  
+  before_action :require_login  # si usas autenticación
+  before_action :set_host
+
   def index
-    if host_logged_in?
-      @reservations = current_user.reservations
-    end
+    @reservations = @host.reservations
   end
 
   def new
@@ -12,18 +11,36 @@ class ReservationsController < ApplicationController
   end
 
   def create
-    @reservation = Reservation.new(reservation_params)
+    @reservation = current_host.reservations.build(reservation_params)
     if @reservation.save
-      redirect_to reservations_path, notice: "Reserva creada con éxito!"
+      redirect_to my_reservations_path, notice: "Reserva creada correctamente"
     else
-      flash.now[:alert] = "Error al crear la reserva."
-      render :new
+      render :new, status: :unprocessable_entity
     end
+  end
+
+  def update
+    @reservation = current_host.reservations.find(params[:id])
+    if @reservation.update(reservation_params)
+      redirect_to my_reservations_path, notice: "Disponibilidad actualizada correctamente"
+    else
+      redirect_to my_reservations_path, alert: "No se pudo actualizar la reserva"
+    end
+  end
+
+  def destroy
+    @reservation = current_host.reservations.find(params[:id])
+    @reservation.destroy
+    redirect_to my_reservations_path, notice: "Reserva eliminada correctamente"
   end
 
   private
 
+  def set_host
+    @host = current_host
+  end
+
   def reservation_params
-    params.require(:reservation).permit(:name, :status, :capacity, :price, :host_id)
+    params.require(:reservation).permit(:name, :status, :capacity, :price)
   end
 end
