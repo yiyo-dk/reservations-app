@@ -1,4 +1,6 @@
 class UsersController < ApplicationController
+  before_action :require_user_logged_in, only: [:edit, :update]
+
   def new
     @user = User.new
   end
@@ -9,14 +11,41 @@ class UsersController < ApplicationController
       flash[:alert] = "Usuario creado exitosamente."
       redirect_to root_path
     else
-      flash[:alert] = @user.errors.full_messages.map { |msg| msg.split(" ", 2).last }.join(", ")
+      flash[:alert] = @user.errors.full_messages.join(", ")
       redirect_to new_user_path
     end
   end
 
+  # --- Nuevos métodos para editar perfil ---
+  def edit
+    @user = current_user
+  end
+
+  def update
+    @user = current_user
+    if @user.update(user_params_edit)
+      redirect_to root_path, notice: "Tu perfil se actualizó correctamente."
+    else
+      flash.now[:alert] = @user.errors.full_messages.join(", ")
+      render :edit
+    end
+  end
+
   private
-  
+
   def user_params
     params.require(:user).permit(:username, :email, :password)
+  end
+
+  # Solo para edición, permitimos password opcional
+  def user_params_edit
+    permitted = [:username, :email]
+    permitted << :password if params[:user][:password].present?
+    params.require(:user).permit(permitted)
+  end
+
+  # Redirige si no hay user loggeado
+  def require_user_logged_in
+    redirect_to root_path, alert: "Debes iniciar sesión para editar tu perfil." unless current_user
   end
 end
