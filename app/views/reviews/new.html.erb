@@ -1,0 +1,18 @@
+<%= form_with(model: [@reservation, Review.new], local: true) do |f| %>
+  <div>
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div>
+    <%= f.label :description %>
+    <%= f.text_area :description %>
+  </div>
+
+  <div>
+    <%= f.label :rating %>
+    <%= f.number_field :rating, in: 1..5 %>
+  </div>
+
+  <%= f.submit "Enviar reseña" %>
+<% end %>

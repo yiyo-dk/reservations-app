@@ -1,0 +1,63 @@
+# ---> Ruby on Rails
+
+# Carpeta de dependencias
+/vendor/bundle
+/vendor/ruby
+
+# Archivos de logs y temporales
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+
+# Archivos de PIDs y cache
+*.pid
+*.pid.lock
+/tmp/pids/*
+/tmp/cache/*
+/tmp/sockets/*
+/tmp/storage/*
+
+# Archivos compilados de assets
+/public/assets
+/public/packs
+/public/packs-test
+/node_modules
+/yarn-error.log
+.byebug_history
+
+# Archivos de subida en desarrollo
+/storage/*
+!/storage/.keep
+
+# Archivos de test
+/coverage/
+/spec/tmp/*
+/spec/examples.txt
+
+# Archivos generados por Rails
+.rspec
+.spring*
+/db/*.sqlite3
+/db/*.sqlite3-journal
+
+# Archivos de sistema
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+
+# Archivos de editor/IDE
+.idea/
+.vscode/
+*.iml
+
+# Archivos de docker (si usas)
+/docker-compose.override.yml
+/.docker/*
+
+# Archivos de entorno
+.env
+.env.* 
+!.env.sample
+!.env.sample
