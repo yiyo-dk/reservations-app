@@ -1,42 +1,44 @@
-<h1>Mis Reservas</h1>
+<h2 class="text-2xl font-bold mb-4">Mis Reservas</h2>
 
-<% if host_logged_in? %>
-  <%= link_to "Nueva Reserva", new_reservation_path,
-        class: "bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 mb-4 inline-block" %>
-  <%= button_to "Cerrar sesión", host_session_path, method: :delete, class: "bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 mt-4 inline-block" %>  
-  <% if @reservations.present? %>
-    <ul>
-      <% @reservations.each do |r| %>
-        <li><%= r.name %> </li>
-      <% end %>
-    </ul>
-  <% else %>
-    <p>No tienes reservas aún.</p>
-  <% end %>
+<p><strong>Nombre de Host:</strong> <%= @host.hostname %></p>
+<p><strong>Email:</strong> <%= @host.email %></p>
 
-<% else %>
-  <div>
-    <h2>Iniciar sesión</h2>
-    <div id="loginError" class="login-error" style="display: none;">
-      <h3>Ocurrió un error</h3>
-    </div>
+<%= link_to "Agregar Reserva", new_reservation_path, class: "bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 mb-4 inline-block" %>
 
-    <%= form_with url: session_path, method: :post do |f| %>
-      <div>
-        <%= f.label :email, "Correo electrónico", class: "form-label" %>
-        <%= f.email_field :email, placeholder: "Email", class: "input-form" %>
-      </div>
-      <div>
-        <%= f.label :password, "Contraseña", class: "form-label" %>
-        <%= f.password_field :password, placeholder: "Contraseña", class: "input-form" %>
-      </div>
-      <div>
-        <%= f.check_box :remember_me, value: "1" %>
-        <%= f.label :remember_me, "Mantener sesión iniciada" %>
-      </div>
-      <%= f.submit "Iniciar sesión", class:"submit-form", id:"loginButton" %>
+<% if @reservations.any? %>
+  <ul>
+    <% @reservations.each do |r| %>
+      <li class="flex items-center gap-4 mb-2">
+        <span><strong><%= r.name %></strong></span>
+
+        <!-- Formulario inline para cambiar estado -->
+        <%= form_with model: r, url: reservation_path(r), method: :patch, local: true, class: "flex items-center gap-2" do |f| %>
+          <%= f.select :status,
+              options_for_select(
+                [
+                  ["Disponible", "disponible"],
+                  ["No disponible", "no_disponible"],
+                  ["Pausada", "pausada"]
+                ],
+                r.status
+              ),
+              {},
+              class: "border rounded px-2 py-1"
+          %>
+
+          <%= f.submit "Guardar", class: "bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600" %>
+        <% end %>
+
+        <%= button_to "Eliminar", reservation_path(r),
+              method: :delete,
+              data: { confirm: "¿Seguro que deseas eliminar esta reserva?" },
+              class: "bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600" %>
+      </li>
     <% end %>
-    <p>¿No tienes una cuenta? <%= link_to "Regístrate aquí", new_host_path, class: "text-blue-500 hover:underline" %></p>
-
-  </div>
+  </ul>
+<% else %>
+  <p>No tienes reservas todavía.</p>
 <% end %>
+
+<%= button_to "Cerrar sesión", host_session_path, method: :delete,
+      class: "bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800 mt-4 inline-block" %>

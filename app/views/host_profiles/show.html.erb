@@ -10,7 +10,26 @@
   <ul>
     <% @host.reservations.each do |r| %>
       <li class="flex items-center gap-4 mb-2">
-        <span><%= r.name %> - <%= r.status %></span>
+        <span><strong><%= r.name %></strong></span>
+
+        <!-- Formulario inline para cambiar estado -->
+        <%= form_with model: r, url: reservation_path(r), method: :patch, local: true, class: "flex items-center gap-2" do |f| %>
+        <%= f.select :status, 
+            options_for_select(
+            [
+            ["Disponible", "disponible"],
+            ["No disponible", "no_disponible"],
+            ["Pausada", "pausada"]
+            ],
+            r.status
+            ),
+            {}, 
+            class: "border rounded px-2 py-1"
+        %>
+
+        <%= f.submit "Guardar", class: "bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600" %>
+        <% end %>
+
         <%= button_to "Eliminar", reservation_path(r),
               method: :delete,
               data: { confirm: "¿Seguro que deseas eliminar esta reserva?" },
