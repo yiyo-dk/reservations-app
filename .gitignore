@@ -1,0 +1,6 @@
+# Archivos temporales y logs
+.DS_Store
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
