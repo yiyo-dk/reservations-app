@@ -20,7 +20,7 @@ Rails.application.routes.draw do
   # Host profile
   resource :host_profile, only: [:show]
   # Usuarios y login de usuarios
-  resources :users, only: [:new, :create, :destroy]
+  resources :users, only: [:new, :create, :destroy, :edit, :update]
   resources :sessions, only: [:new, :create]
   delete 'logout', to: 'sessions#destroy', as: :logout
 

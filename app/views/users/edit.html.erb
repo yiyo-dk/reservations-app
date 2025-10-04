@@ -1,0 +1,27 @@
+<h2 class="text-2xl font-bold mb-4">Editar Perfil</h2>
+
+<%= form_with model: @user, local: true, class: "space-y-4" do |f| %>
+  <div>
+    <%= f.label :username, "Nombre de usuario" %>
+    <%= f.text_field :username, class: "border rounded px-3 py-2 w-full" %>
+  </div>
+
+  <div>
+    <%= f.label :email, "Correo electrónico" %>
+    <%= f.email_field :email, class: "border rounded px-3 py-2 w-full" %>
+  </div>
+
+  <div>
+    <%= f.label :password, "Nueva contraseña (opcional)" %>
+    <%= f.password_field :password, class: "border rounded px-3 py-2 w-full" %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation, "Confirmar contraseña" %>
+    <%= f.password_field :password_confirmation, class: "border rounded px-3 py-2 w-full" %>
+  </div>
+
+  <%= f.submit "Guardar cambios", class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
+<% end %>
+
+<%= link_to "Volver", root_path, class: "text-blue-600 hover:underline mt-4 inline-block" %>
