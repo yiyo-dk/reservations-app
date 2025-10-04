@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: Super ejercicio
+  description: para hacer super ejercicio
+  status: disponible
+  capacity: 1
+  location: micasa
+  price: 100
+  host: alice
+
+two:
+  name: karate cerdo
+  description: para hacer karate como un cerdo
+  status: disponible
+  capacity: 1
+  location: el campo
+  price: 1001
+  host: chanchoman
