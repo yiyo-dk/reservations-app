@@ -8,15 +8,26 @@
  * You're free to add application-wide styles to this file and they'll appear at the bottom of the
  * compiled file so the styles you add here take precedence over styles defined in any other CSS
  * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
  *
  *= require_tree .
  *= require_self
- */
+ *= require reservations_grid
+*/
 
 body {
   margin: 0;
   padding: 0;
 }
 
+
+
+/* Modo oscuro */
+/* Pone modo preferido (oscuro-claro) no tengo claro como hacer que tome las variables .dark-mode 
+(pareceria que es necesario poner nuevamente aca todo)*/
+/* @media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #f0f0f0;
+  }
+} */
 

@@ -6,8 +6,13 @@ Rails.application.routes.draw do
 
   # Reservations
   get "my_reservations", to: "reservations#index", as: "my_reservations"
-  resources :reservations, only: [:index, :new, :create, :edit, :update, :destroy]
   get "admin/reservations", to: "reservations#admin_index", as: "admin_reservations"
+
+  resources :reservations, only: [:index, :new, :create, :edit, :update, :destroy] do
+    resources :reviews, only: [:new, :create, :edit, :update, :destroy]
+  end
+
+
 
   # Host login y registro
   resource :host_session, only: [:new, :create, :destroy], controller: "host_sessions"
@@ -18,6 +23,13 @@ Rails.application.routes.draw do
   resources :users, only: [:new, :create, :destroy]
   resources :sessions, only: [:new, :create]
   delete 'logout', to: 'sessions#destroy', as: :logout
+
+  # Shopping Cart
+  resource :shopping_cart, only: [:show] do
+    post "add_item", on: :collection
+    delete "remove_item", on: :collection
+    delete "clear", on: :collection
+  end
 
   # Root
   root "home#index"
