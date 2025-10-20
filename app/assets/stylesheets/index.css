@@ -1,20 +1,25 @@
 .top-bar {
-  background-color: #e5e8ea;
-  border-bottom: 1px solid #c2c6c9;
+  background-color: #1a1a2e;
+  border-bottom: 1px solid #2d2d44;
   padding: 20px 40px;
   margin: 0cm;
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: sticky;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.top-bar span {
+  color: #e5e7eb;
+  font-weight: 500;
 }
 
 /* Logo OnlyFruits */
 .logo {
   font-size: 2rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #6b46c1 0%, #8b5cf6 50%, #a855f7 100%);
+  background: linear-gradient(135deg, #a855f7 0%, #d946ef 50%, #ec4899 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

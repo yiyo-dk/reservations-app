@@ -129,13 +129,21 @@
   margin-bottom: 15px;
 }
 
+.category-header h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f3f4f6;
+  margin: 0;
+  padding-bottom: 8px;
+}
+
 .category-subtitle {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #2d3748;
+  color: #d1d5db;
   margin: 0;
   padding-bottom: 8px;
-  border-bottom: 2px solid #6b46c1;
+  border-bottom: 2px solid #a855f7;
   display: inline-block;
   font-family: 'Segoe UI', sans-serif;
 }
@@ -174,17 +182,19 @@
   max-width: 280px;
   border-radius: 12px;
   overflow: hidden;
-  background: linear-gradient(145deg, #ffffff, #f7f7f7);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: linear-gradient(145deg, #1e1e2f, #25253a);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
+  scroll-snap-align: start;
   min-height: 550px;
 }
 
 .reservation-card-carousel:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 15px 30px rgba(168, 85, 247, 0.3);
 }
 
 /* Imagen del carrusel */
@@ -217,7 +227,7 @@
 
 .reservation-details-carousel h4 {
   margin: 0;
-  color: #1a202c;
+  color: #f3f4f6;
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.3;
@@ -230,13 +240,13 @@
 
 .reservation-details-carousel p {
   margin: 0;
-  color: #4a5568;
+  color: #d1d5db;
   font-size: 0.8rem;
   line-height: 1.3;
 }
 
 .reservation-details-carousel .location {
-  color: #718096;
+  color: #9ca3af;
   font-size: 0.75rem;
   white-space: nowrap;
   overflow: hidden;
@@ -250,7 +260,7 @@
 
 .reservation-details-carousel .price-carousel {
   font-size: 1.3rem;
-  color: #6b46c1;
+  color: #a855f7;
   font-weight: 700;
   margin: 8px 0 0 0;
 }
