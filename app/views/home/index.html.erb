@@ -51,6 +51,46 @@
 
 <!-- Mostrar reservas agrupadas por categoría -->
 <% if @reservations_by_category.any? %>
+<!-- Buscador por nombre -->
+<div class="search-bar">
+  <%= form_with url: root_path, method: :get, local: true do |form| %>
+    <%= form.text_field :q, value: params[:q], placeholder: "Buscar reserva por nombre...", class: "search-input" %>
+    <%= form.submit "Buscar", class: "search-btn" %>
+  <% end %>
+</div>
+
+<% if defined?(@search_results) && @searching %>
+  <% if @search_error %>
+    <div class="error-message"><%= @search_error %></div>
+  <% elsif @search_results.any? %>
+    <div class="search-results">
+      <h3>Resultados de búsqueda:</h3>
+      <div class="reservations-grid">
+        <% @search_results.each do |reservation| %>
+          <div class="reservation-card-carousel">
+            <div class="reservation-image-carousel">
+              <% if reservation.images.any? %>
+                <%= image_tag reservation.images.first.url %>
+              <% else %>
+                <%= image_tag "default-image.png" %>
+              <% end %>
+            </div>
+            <div class="reservation-details-carousel">
+              <h4><%= reservation.name %></h4>
+              <p><%= reservation.more_info %></p>
+              <p class="location">Ubicación: <%= reservation.location %></p>
+              <p class="capacity">Capacidad: <%= reservation.capacity %></p>
+              <p class="host">Por <%= reservation.host&.hostname %></p>
+              <div class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% else %>
+    <div class="error-message">No se encontraron coincidencias</div>
+  <% end %>
+<% end %>
   <% @reservations_by_category.each do |category, reservations| %>
     <div class="category-section">
       <div class="category-header">
