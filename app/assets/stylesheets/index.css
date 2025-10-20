@@ -1,13 +1,69 @@
 .top-bar {
-  background-color: #e5e8ea;
-  border-bottom: 1px solid #c2c6c9;
-  padding: 50px 16px;
+  background-color: #1a1a2e;
+  border-bottom: 1px solid #2d2d44;
+  padding: 20px 40px;
   margin: 0cm;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   position: sticky;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
+
+.top-bar span {
+  color: #e5e7eb;
+  font-weight: 500;
+}
+
+/* Logo OnlyFruits */
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #a855f7 0%, #d946ef 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+/* Contenedor de botones de autenticación */
+.auth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+/* Estilos para botones de autenticación */
+.btn-auth {
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #6b46c1 0%, #8b5cf6 100%);
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  min-width: 200px;
+}
+
+.btn-auth:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(107, 70, 193, 0.4);
+}
+
+.btn-host {
+  background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+}
+
+.btn-host:hover {
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+}
+
 
 .top-bar.dark-mode{
   background-color: #333;

@@ -41,6 +41,6 @@ class ReservationsController < ApplicationController
   end
 
   def reservation_params
-    params.require(:reservation).permit(:name, :status, :capacity, :price)
+    params.require(:reservation).permit(:name, :status, :capacity, :price, :reservation_type, :start_date, :end_date, :more_info)
   end
 end
