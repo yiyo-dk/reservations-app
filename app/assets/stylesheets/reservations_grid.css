@@ -117,3 +117,307 @@
   font-weight: 500;
   box-shadow: 0 5px 10px rgba(0,0,0,0.05);
 }
+
+/* Sección de categoría */
+.category-section {
+  margin: 30px 0;
+  padding: 0;
+}
+
+.category-header {
+  padding: 0 20px;
+  margin-bottom: 15px;
+}
+
+.category-subtitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #6b46c1;
+  display: inline-block;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Contenedor del carrusel */
+.carousel-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.carousel-wrapper {
+  flex: 1;
+  overflow: hidden;
+  margin: 0 10px;
+}
+
+.reservations-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 20px 20px 20px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.reservations-carousel::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Tarjeta de reserva en carrusel */
+.reservation-card-carousel {
+  min-width: 280px;
+  max-width: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff, #f7f7f7);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 550px;
+}
+
+.reservation-card-carousel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Imagen del carrusel */
+.reservation-image-carousel {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.reservation-image-carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.reservation-card-carousel:hover .reservation-image-carousel img {
+  transform: scale(1.05);
+}
+
+/* Detalles del carrusel */
+.reservation-details-carousel {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.reservation-details-carousel h4 {
+  margin: 0;
+  color: #1a202c;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reservation-details-carousel p {
+  margin: 0;
+  color: #4a5568;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.reservation-details-carousel .location {
+  color: #718096;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reservation-details-carousel .capacity,
+.reservation-details-carousel .host {
+  font-size: 0.75rem;
+}
+
+.reservation-details-carousel .price-carousel {
+  font-size: 1.3rem;
+  color: #6b46c1;
+  font-weight: 700;
+  margin: 8px 0 0 0;
+}
+
+/* Botones del carrusel */
+.buttons-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-add-cart,
+.btn-reserve-now,
+.btn-add-review {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+.btn-text {
+  font-size: 0.85rem;
+}
+
+/* Botón Carrito - Azul */
+.btn-add-cart {
+  background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(49, 130, 206, 0.3);
+}
+
+.btn-add-cart:hover {
+  background: linear-gradient(135deg, #2c5282 0%, #2a4365 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(49, 130, 206, 0.4);
+}
+
+/* Botón Reservar - Verde */
+.btn-reserve-now {
+  background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(56, 161, 105, 0.3);
+}
+
+.btn-reserve-now:hover {
+  background: linear-gradient(135deg, #2f855a 0%, #276749 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(56, 161, 105, 0.4);
+}
+
+/* Botón de agregar reseña (naranja) */
+.btn-add-review {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+}
+
+/* Botones de navegación del carrusel */
+.carousel-btn {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.carousel-btn:hover {
+  background-color: #6b46c1;
+  border-color: #6b46c1;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(107, 70, 193, 0.3);
+}
+
+.carousel-btn:hover svg {
+  stroke: white;
+}
+
+.carousel-btn svg {
+  stroke: #4a5568;
+  transition: stroke 0.2s ease;
+}
+
+.carousel-btn:active {
+  transform: scale(0.95);
+}
+
+/* Categoría vacía */
+.empty-category {
+  background-color: #f7fafc;
+  border: 2px dashed #cbd5e0;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  margin: 20px;
+}
+
+.empty-category p {
+  color: #718096;
+  font-size: 1rem;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Estado vacío general */
+.empty-state {
+  background-color: #f7fafc;
+  border: 2px dashed #cbd5e0;
+  border-radius: 12px;
+  padding: 60px 40px;
+  text-align: center;
+  margin: 40px auto;
+  max-width: 600px;
+}
+
+.empty-state p {
+  color: #718096;
+  font-size: 1.2rem;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .reservation-card-carousel {
+    min-width: 240px;
+    max-width: 240px;
+  }
+  
+  .category-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .carousel-btn {
+    width: 35px;
+    height: 35px;
+  }
+}

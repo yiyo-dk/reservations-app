@@ -1,6 +1,6 @@
 <%# Top bar %>
 <div class="top-bar">
-  <span>Welcome to OnlyFrutas</span>
+  <div class="logo">OnlyFruits</div>
   <% if current_user %>
   <span>Bienvenido <%= current_user.username %></span>
   <div class="button-group">
@@ -25,8 +25,10 @@
 
   </div>
 <% else %>
-  <%= link_to "Soy Host", my_reservations_path, class: "btn" %>
-  <button id="openModalBtn">Inicia Sesión/Registrate</button>
+  <div class="auth-buttons">
+    <button id="openModalBtn" class="btn-auth">Inicia Sesión/Regístrate</button>
+    <%= link_to "Soy Host", my_reservations_path, class: "btn-auth btn-host" %>
+  </div>
 <% end %>
 
 
@@ -47,34 +49,109 @@
   </div>
 <% end %>
 
-<div class="reservations-grid">
-  <% @reservations.each do |reservation| %>
-    <div class="reservation-card">
-      <div class="reservation-image">
-        <% if reservation.images.any? %>
-          <%= image_tag reservation.images.first.url %>
-        <% else %>
-          <%= image_tag "default-image.png" %>
-        <% end %>
+<!-- Mostrar reservas agrupadas por categoría -->
+<% if @reservations_by_category.any? %>
+  <% @reservations_by_category.each do |category, reservations| %>
+    <div class="category-section">
+      <div class="category-header">
+        <h3 class="category-subtitle">
+          <%= case category
+              when "fuerza" then "💪 Fuerza & Musculación"
+              when "cardio" then "🦿 Cardio & HIIT"
+              when "yoga_pilates" then "🧘 Yoga & Pilates"
+              when "combate" then "🥊 Combate & Artes Marciales"
+              when "funcional" then "⚡ Funcional & CrossFit"
+              when "baile" then " 🎭 Baile & Ritmos"
+              when "acuatico" then "🏊 Acuático"
+              when "bienestar" then "🧘‍♀️ Bienestar & Recuperación"
+              else category.titleize
+              end %>
+        </h3>
       </div>
-      <div class="reservation-details">
-        <h3><%= reservation.name %></h3>
-        <p><%= reservation.description %></p>
-        <p><i>Ubicación: <%= reservation.location %></i></p>
-        <p>Capacidad: <%= reservation.capacity %> personas</p>
-        <p>Anfitrión: <%= reservation.host.hostname %></p>
-        <p class="price">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></p>
-        <div class="buttons">
-          <button class="btn-buy">Comprar ahora</button>
-          <%= button_to add_item_shopping_cart_path, method: :post, params: { reservation_id: reservation.id }, class: "btn-cart", show_cart: true do %>
-          Agregar al carrito
-          <% end %>
-          <%= link_to "Crear Reseña", new_reservation_review_path(reservation), class: "btn-review" %>
+      
+      <% if reservations.any? %>
+        <div class="carousel-container">
+          <button class="carousel-btn carousel-btn-left" onclick="scrollCarousel(this, 'left')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          
+          <div class="carousel-wrapper">
+            <div class="reservations-carousel">
+              <% reservations.each do |reservation| %>
+                <div class="reservation-card-carousel">
+                  <div class="reservation-image-carousel">
+                    <% if reservation.images.any? %>
+                      <%= image_tag reservation.images.first.url %>
+                    <% else %>
+                      <%= image_tag "default-image.png" %>
+                    <% end %>
+                  </div>
+                  <div class="reservation-details-carousel">
+                    <h4><%= reservation.name %></h4>
+                    <p class="location"><i><%= reservation.location %></i></p>
+                    <p class="capacity">👥 <%= reservation.capacity %> personas</p>
+                    <p class="host">Por <%= reservation.host.hostname %></p>
+                    <p class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></p>
+                    <div class="buttons-carousel">
+                      <%= button_to add_item_shopping_cart_path, method: :post, params: { reservation_id: reservation.id }, class: "btn-add-cart", title: "Agregar al carrito" do %>
+                        <span class="btn-icon">🛒</span>
+                        <span class="btn-text">Carrito</span>
+                      <% end %>
+                      <button class="btn-reserve-now">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Reservar</span>
+                      </button>
+                      <%= link_to new_reservation_review_path(reservation), class: "btn-add-review", title: "Crear reseña" do %>
+                        <span class="btn-icon">⭐</span>
+                        <span class="btn-text">Reseña</span>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+          
+          <button class="carousel-btn carousel-btn-right" onclick="scrollCarousel(this, 'right')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
         </div>
-      </div>
+      <% else %>
+        <div class="empty-category">
+          <p>No hay reservas disponibles en esta categoría</p>
+        </div>
+      <% end %>
     </div>
   <% end %>
-</div>
+<% else %>
+  <div class="empty-state">
+    <p>No hay reservas disponibles en este momento</p>
+  </div>
+<% end %>
+
+<script>
+  function scrollCarousel(button, direction) {
+    const container = button.parentElement.querySelector('.reservations-carousel');
+    const cardWidth = container.querySelector('.reservation-card-carousel').offsetWidth;
+    const scrollAmount = cardWidth * 2; // Scroll 2 cards at a time
+    
+    if (direction === 'left') {
+      container.scrollBy({
+        left: -scrollAmount,
+        behavior: 'smooth'
+      });
+    } else {
+      container.scrollBy({
+        left: scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  }
+</script>
 <div id="myModal" class="modal">
   <div class="modal-content">
     <button id="closeModalBtn" class="close-button">
