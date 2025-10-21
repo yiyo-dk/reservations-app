@@ -38,6 +38,7 @@
 
   </div>
 </div>
+<div id="flash"></div>
 <% if flash[:alert] %>
   <div id="alertLogin" class="alert">
     <%= flash[:alert] %>
@@ -86,6 +87,36 @@
               <p class="capacity">Capacidad: <%= reservation.capacity %></p>
               <p class="host">Por <%= reservation.host&.hostname %></p>
               <div class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></div>
+              <div class="buttons-carousel">
+                <%= button_to add_item_shopping_cart_path,
+                      method: :post,
+                      params: { reservation_id: reservation.id },
+                      form: { data: { turbo_stream: true } },
+                      class: "btn-add-cart",
+                      title: "Agregar al carrito" do %>
+                  <span class="btn-icon">🛒</span>
+                  <span class="btn-text">Carrito</span>
+                <% end %>
+
+                <button class="btn-reserve-now">
+                  <span class="btn-icon">⚡</span>
+                  <span class="btn-text">Reservar</span>
+                </button>
+
+                <%= button_to favorites_path,
+                      method: :post,
+                      params: { reservation_id: reservation.id },
+                      class: "btn-add-favorite",
+                      title: "Agregar a favoritos" do %>
+                  <span class="btn-icon">❤️</span>
+                  <span class="btn-text">Favoritos</span>
+                <% end %>
+
+                <%= link_to new_reservation_review_path(reservation), class: "btn-add-review", title: "Crear reseña" do %>
+                  <span class="btn-icon">⭐</span>
+                  <span class="btn-text">Reseña</span>
+                <% end %>
+              </div>
             </div>
           </div>
         <% end %>
