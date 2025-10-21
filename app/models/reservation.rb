@@ -2,6 +2,9 @@ class Reservation < ApplicationRecord
   belongs_to :host, class_name: "Host"
   has_many :images, dependent: :destroy
   has_many :reviews
+  # Favorited by users
+  has_many :favorites, foreign_key: :res_id, dependent: :destroy
+  has_many :favorited_by, through: :favorites, source: :user
 
   enum status: { disponible: "disponible", no_disponible: "no_disponible", pausada: "pausada" }, _suffix: true
   
@@ -9,12 +12,12 @@ class Reservation < ApplicationRecord
   enum reservation_type: {
     fuerza: "fuerza",            
     cardio: "cardio",            
-    yoga_pilates: "yoga_pilates",  # 🧘 Yoga, pilates, stretching
-    combate: "combate",            # 🥊 Boxeo, artes marciales
-    funcional: "funcional",        # ⚡ CrossFit, TRX, boot camp
-    baile: "baile",                # 💃 Zumba, bailoterapia
-    acuatico: "acuatico",         # 🏊 Natación, aquagym
-    bienestar: "bienestar"        # 🧘‍♀️ Meditación, masajes, terapias
+    yoga_pilates: "yoga_pilates",  
+    combate: "combate",            
+    funcional: "funcional",      
+    baile: "baile",                
+    acuatico: "acuatico",       
+    bienestar: "bienestar"      
   }, _suffix: true, _prefix: :type
 
   validates :name, presence: true

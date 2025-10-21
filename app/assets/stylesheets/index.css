@@ -219,6 +219,7 @@
 
 .logout-button,
 .shop-button,
+.favorites-button,
 .eraseBtn {
   display: flex;
   background: none;
@@ -232,6 +233,7 @@
 
 .logout-button svg,
 .shop-button svg,
+.favorites-button svg,
 .eraseBtn svg {
   width: 48px;
   height: 48px;
@@ -240,6 +242,7 @@
 
 .logout-button:hover svg,
 .shop-button:hover svg,
+.favorites-button:hover svg,
 .eraseBtn:hover svg {
   transform: scale(1.1);
 }
