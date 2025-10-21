@@ -10,9 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_10_20_120000) do
+ActiveRecord::Schema[7.1].define(version: 2025_10_21_190000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "favorites", primary_key: "id_fav", force: :cascade do |t|
+    t.bigint "id_user", null: false
+    t.bigint "res_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["id_user", "res_id"], name: "index_favorites_on_user_and_res", unique: true
+  end
 
   create_table "hosts", force: :cascade do |t|
     t.string "hostname"
@@ -67,6 +75,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_20_120000) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "favorites", "reservations", column: "res_id"
+  add_foreign_key "favorites", "users", column: "id_user"
   add_foreign_key "images", "reservations"
   add_foreign_key "reservations", "hosts"
   add_foreign_key "reviews", "reservations"

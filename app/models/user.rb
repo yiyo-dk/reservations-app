@@ -2,6 +2,10 @@ class User < ApplicationRecord
   has_secure_password
   has_many :reviewsgi
 
+  # Favorites
+  has_many :favorites, foreign_key: :id_user, dependent: :destroy
+  has_many :favorite_reservations, through: :favorites, source: :reservation
+
   validates :username, presence: { message: "El nombre de usuario no puede estar vacío" },
                        uniqueness: { message: "El nombre de usuario ya está en uso" }
 
