@@ -9,6 +9,9 @@ Rails.application.routes.draw do
   get "admin/reservations", to: "reservations#admin_index", as: "admin_reservations"
 
   resources :reservations, only: [:index, :new, :create, :edit, :update, :destroy] do
+    post :reserve, on: :member
+    get :reserve, on: :member
+    post :reserve_shopping_cart, on: :collection
     resources :reviews, only: [:new, :create, :edit, :update, :destroy]
   end
 
@@ -29,6 +32,9 @@ Rails.application.routes.draw do
     post "add_item", on: :collection
     delete "remove_item", on: :collection
     delete "clear", on: :collection
+    #Compra y Confirmacion
+    get "checkout", on: :collection
+    post "confirmation", on: :collection
   end
 
   # Favorites

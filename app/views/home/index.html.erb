@@ -54,6 +54,38 @@
   </div>
 <% end %>
 
+<div class="reservations-grid">
+  <% @reservations.each do |reservation| %>
+    <div class="reservation-card">
+      <div class="reservation-image">
+        <% if reservation.images.any? %>
+          <%= image_tag reservation.images.first.url %>
+        <% else %>
+          <%= image_tag "default-image.png" %>
+        <% end %>
+      </div>
+      <div class="reservation-details">
+        <h3><%= reservation.name %></h3>
+        <p><%= reservation.description %></p>
+        <p><i>Ubicación: <%= reservation.location %></i></p>
+        <p>Capacidad: <%= reservation.capacity %> personas</p>
+        <p>Anfitrión: <%= reservation.host.hostname %></p>
+        <p class="price">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></p>
+        <% if current_user %>
+          <div class="buttons">
+            <%= button_to reserve_reservation_path(reservation), method: :get, class: "btn-buy" do %>
+              Reservar
+            <% end %>
+            <%= button_to add_item_shopping_cart_path, method: :post, params: { reservation_id: reservation.id }, class: "btn-cart", show_cart: true do %>
+            Agregar al carrito
+            <% end %>
+            <%= link_to "Crear Reseña", new_reservation_review_path(reservation), class: "btn-review" %>
+          </div>
+        <% else %>
+          <p><em>Inicia sesión para comprar o agregar al carrito</em></p>
+        <% end %>
+      </div>
+    </div>
 <!-- Mostrar reservas agrupadas por categoría -->
 <% if @reservations_by_category.any? %>
 <!-- Buscador por nombre -->
