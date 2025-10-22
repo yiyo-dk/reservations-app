@@ -37,6 +37,9 @@ Rails.application.routes.draw do
     post "confirmation", on: :collection
   end
 
+  # Favorites
+  resources :favorites, only: [:index, :create, :destroy]
+
   # Root
   root "home#index"
 end

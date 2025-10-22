@@ -1,0 +1,63 @@
+<div class="favorites-page">
+  <div id="flash"></div>
+  <turbo-frame id="cart">
+    <%= render 'shopping_carts/cart', shopping_cart: session[:shopping_cart] || {}, show_cart: false %>
+  </turbo-frame>
+  <div class="top-actions" style="display:flex; align-items:center; gap:12px; justify-content:space-between;">
+    <h2 style="margin:0;">Mis favoritos</h2>
+    <%= link_to "← Volver", root_path, class: "bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600" %>
+  </div>
+  <% if @favorites.any? %>
+    <div class="reservations-grid">
+      <% @favorites.each do |fav| %>
+        <% reservation = fav.reservation %>
+        <div class="reservation-card-carousel">
+          <div class="reservation-image-carousel">
+            <% if reservation.images.any? %>
+              <%= image_tag reservation.images.first.url %>
+            <% else %>
+              <%= image_tag "default-image.png" %>
+            <% end %>
+          </div>
+          <div class="reservation-details-carousel">
+            <h4><%= reservation.name %></h4>
+            <p class="location"><i><%= reservation.location %></i></p>
+            <p class="capacity">👥 <%= reservation.capacity %> personas</p>
+            <p class="host">Por <%= reservation.host.hostname %></p>
+            <p class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></p>
+            <div class="buttons-carousel">
+      <%= button_to add_item_shopping_cart_path,
+                    method: :post,
+                    params: { reservation_id: reservation.id },
+        form: { data: { turbo_stream: true } },
+                    class: "btn-add-cart",
+                    title: "Agregar al carrito" do %>
+                <span class="btn-icon">🛒</span>
+                <span class="btn-text">Carrito</span>
+              <% end %>
+
+              <button class="btn-reserve-now">
+                <span class="btn-icon">⚡</span>
+                <span class="btn-text">Reservar</span>
+              </button>
+
+              <%= button_to favorite_path(fav), method: :delete, class: "btn-add-favorite", title: "Quitar de favoritos" do %>
+                <span class="btn-icon">🗑️</span>
+                <span class="btn-text">Quitar</span>
+              <% end %>
+
+              <%= link_to new_reservation_review_path(reservation), class: "btn-add-review", title: "Crear reseña" do %>
+                <span class="btn-icon">⭐</span>
+                <span class="btn-text">Reseña</span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <p>Aún no tienes favoritos</p>
+    </div>
+  <% end %>
+</div>
