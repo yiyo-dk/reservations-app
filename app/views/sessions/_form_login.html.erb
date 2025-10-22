@@ -3,7 +3,7 @@
   <div id= "loginError" class="login-error" style="display: none;">
     <h3>Ocurrio un error</h3>
   </div>
-  <%= form_with url: sessions_path, method: :post do |f| %>
+  <%= form_with url: sessions_path, method: :post, data: { turbo: false } do |f| %>
     <div>
       <%= f.label :email, "Correo electrónico", class: "form-label" %>
       <%= f.email_field :email, placeholder: "Email", class: "input-form" %>

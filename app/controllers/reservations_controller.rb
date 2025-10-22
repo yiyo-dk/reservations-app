@@ -1,6 +1,6 @@
 class ReservationsController < ApplicationController
-  before_action :require_login  # si usas autenticación
-  before_action :set_host
+  before_action :require_login, except: [:reserve_shopping_cart, :reserve]
+  before_action :set_host, except: [:reserve_shopping_cart, :reserve]
 
   def index
     @reservations = @host.reservations
@@ -16,6 +16,43 @@ class ReservationsController < ApplicationController
       redirect_to my_reservations_path, notice: "Reserva creada correctamente"
     else
       render :new, status: :unprocessable_entity
+    end
+  end
+
+  def reserve_shopping_cart
+    shopping_cart = session[:shopping_cart] || {}
+    ActiveRecord::Base.transaction do
+      shopping_cart.each_key do |reservation_id|
+        reservation = Reservation.find(reservation_id)
+        user_reservation = UserReservation.new(user: current_user, reservation: reservation, status: "pendiente")
+        unless user_reservation.save
+          raise ActiveRecord::Rollback, "No se pudo guardar la reserva para el ID #{reservation_id}"
+        end
+      end
+    end
+
+    session[:shopping_cart] = {}
+    flash[:alert] = "Todas las reservas en el carrito se han realizado con éxito y están pendientes de confirmación."
+    redirect_to root_path
+  rescue => e
+    flash[:alert] = "No se pudieron procesar todas las reservas: #{e.message}"
+    redirect_to root_path
+  end
+
+  def reserve
+    @reservation = Reservation.find(params[:id])
+    if request.get?
+      return
+    end
+
+    @user_reservation = UserReservation.new(user: current_user, reservation: @reservation, status: "pendiente")
+
+    if @user_reservation.save
+      flash[:alert] = "Reserva realizada con éxito y está pendiente de confirmación."
+      redirect_to root_path
+    else
+      flash[:alert] = "No se pudo realizar la reserva. Inténtalo de nuevo."
+      redirect_to root_path
     end
   end
 

@@ -17,6 +17,7 @@
         </li>
       <% end %>
     </ul>
+    <%= button_to "Comprar", checkout_shopping_cart_path, method: :get, data: { turbo: false } %>
     <%= button_to 'Vaciar carrito', clear_shopping_cart_path, method: :delete, form: { data: { turbo_stream: true } } %>
   <% end %>
 </div>

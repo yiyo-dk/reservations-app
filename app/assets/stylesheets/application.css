@@ -12,6 +12,8 @@
  *= require_tree .
  *= require_self
  *= require reservations_grid
+ *= require index
+ *= require shopping_cart
 */
 
 body {
