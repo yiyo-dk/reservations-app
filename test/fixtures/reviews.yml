@@ -1,15 +1,15 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  user: one
-  reservation: one
-  title: MyString
-  description: MyString
-  rating: 1
+# one:
+#   user: one
+#   reservation: one
+#   title: MyString
+#   description: MyString
+#   rating: 1
 
-two:
-  user: two
-  reservation: two
-  title: MyString
-  description: MyString
-  rating: 1
+# two:
+#   user: two
+#   reservation: two
+#   title: MyString
+#   description: MyString
+#   rating: 1

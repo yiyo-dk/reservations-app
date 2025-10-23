@@ -1,0 +1,22 @@
+<div class="checkout">
+  <% if @shopping_cart.blank? %>
+    <span>El carrito está vacío</span>
+  <% else %>
+    <ul>
+      <% @shopping_cart.each do |id, qty| %>
+        <li class="checkout-item">
+          <% if Reservation.find(id).images.any? %>
+            <%= image_tag Reservation.find(id).images.first.url %>
+          <% else %>
+            <%= image_tag "default-image.png" %>
+          <% end %>
+          <%= Reservation.find(id).name %> — precio: <%= Reservation.find(id).price %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>
+<%= button_to "Volver al inicio", root_path, method: :get, class: "btn btn-primary" %>
+<% if not @shopping_cart.blank? %>
+  <%= button_to "Reservar", reserve_shopping_cart_reservations_path, method: :post, class: "btn btn-success" %>
+<% end %>

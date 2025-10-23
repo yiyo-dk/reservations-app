@@ -2,6 +2,8 @@ class User < ApplicationRecord
   has_secure_password
   has_many :reviewsgi
 
+  has_many :user_reservations, dependent: :destroy
+  has_many :reservations, through: :user_reservations
   # Favorites
   has_many :favorites, foreign_key: :id_user, dependent: :destroy
   has_many :favorite_reservations, through: :favorites, source: :reservation
