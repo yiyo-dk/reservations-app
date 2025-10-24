@@ -37,28 +37,27 @@ class ShoppingCartsController < ApplicationController
     product_id = params[:product_id]
     session[:shopping_cart].delete(product_id)
     respond_to do |format|
-    format.turbo_stream do
-      render turbo_stream: turbo_stream.update(
-        "cart",
-        partial: "shopping_carts/cart",
-        locals: { shopping_cart: session[:shopping_cart], show_cart: true }
-      )
-    end
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.update(
+          "cart",
+          partial: "shopping_carts/cart",
+          locals: { shopping_cart: session[:shopping_cart], show_cart: true }
+        )
+      end
     format.html { redirect_to shopping_cart_path }
     end
-
   end
 
   def clear
     session[:shopping_cart] = {}
     respond_to do |format|
-    format.turbo_stream do
-      render turbo_stream: turbo_stream.update(
-        "cart",
-        partial: "shopping_carts/cart",
-        locals: { shopping_cart: session[:shopping_cart], show_cart: true }
-      )
-    end
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.update(
+          "cart",
+          partial: "shopping_carts/cart",
+          locals: { shopping_cart: session[:shopping_cart], show_cart: true }
+        )
+      end
     format.html { redirect_to shopping_cart_path }
     end
   end

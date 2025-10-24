@@ -19,7 +19,7 @@ class HomeController < ApplicationController
       end
       @reservations = Reservation.where(status: 'disponible')
       @reservations_by_category = @reservations.group_by(&:reservation_type).sort
-    rescue StandardError => e
+    rescue StandardError
       if @searching
         @search_error = "Error de conexión"
       else

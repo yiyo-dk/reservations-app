@@ -11,7 +11,8 @@ class User < ApplicationRecord
   validates :username, presence: { message: "El nombre de usuario no puede estar vacío" },
                        uniqueness: { message: "El nombre de usuario ya está en uso" }
 
-  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP, message: "El formato del correo electrónico no es válido" },
+  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP, 
+                            message: "El formato del correo electrónico no es válido" },
                     uniqueness: { message: "El correo electrónico ya está en uso" },
                     presence: { message: "El correo electrónico no puede estar vacío" }
 
