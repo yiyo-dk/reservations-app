@@ -159,7 +159,7 @@
 
 .modal-content {
   position: relative;
-  background: white;
+  background: #1a1a2e;
   padding: 2rem;
   border-radius: 10px;
   width: 400px;
@@ -251,7 +251,7 @@
   position: absolute;
   top: 110%;
   right: 0; 
-  background: rgb(244, 244, 244);
+  background: #1a1a2e;
   padding: 2rem;
   border-radius: 10px;
   width: 400px;

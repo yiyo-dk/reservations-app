@@ -1,6 +1,6 @@
 class ReservationsController < ApplicationController
-  before_action :require_login, except: [:reserve_shopping_cart, :reserve]
-  before_action :set_host, except: [:reserve_shopping_cart, :reserve]
+  before_action :require_login, except: [:reserve_shopping_cart, :reserve, :detailed_info]
+  before_action :set_host, except: [:reserve_shopping_cart, :reserve, :detailed_info]
 
   def index
     @reservations = @host.reservations
@@ -92,6 +92,9 @@ class ReservationsController < ApplicationController
     end
   end
 
+  def detailed_info
+    @reservation = Reservation.find(params[:id])
+  end
   def update
     @reservation = current_host.reservations.find(params[:id])
     if @reservation.update(reservation_params)

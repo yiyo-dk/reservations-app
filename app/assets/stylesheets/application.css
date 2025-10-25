@@ -36,3 +36,8 @@ body {
   }
 } */
 
+/* Carousel */
+.carousel .slides > .slide { display: none; }
+.carousel .slides > .slide[data-active] { display: block; }
+.carousel img { max-width: 100%; height: auto; display: block; }
+

@@ -1,0 +1,33 @@
+.gallery {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: stretch;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;    /* conserva la proporción; cambia a 1/1 para cuadrados */
+  object-fit: cover;      /* recorta sin deformar */
+  border-radius: 0.5rem;
+  display: block;
+}
+
+.reservation-details {
+  background-color: #1f2937;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.reviews-section {
+  margin-top: 2rem;
+}
+
+.review{
+  background-color: #374151;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}

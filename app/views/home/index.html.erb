@@ -73,7 +73,7 @@
       <h3>Resultados de búsqueda:</h3>
       <div class="reservations-grid">
         <% @search_results.each do |reservation| %>
-          <div class="reservation-card-carousel">
+          <div class="reservation-card-carousel" data-href="<%= detailed_info_reservation_path(reservation) %>">
             <div class="reservation-image-carousel">
               <% if reservation.images.any? %>
                 <%= image_tag reservation.images.first.url %>
@@ -100,10 +100,10 @@
                     <span class="btn-text">Carrito</span>
                   <% end %>
 
-                  <button class="btn-reserve-now">
-                    <span class="btn-icon">⚡</span>
-                    <span class="btn-text">Reservar</span>
-                  </button>
+                  <%= button_to reserve_reservation_path(reservation), method: :get, class: "btn-reserve-now" do %>
+                  <span class="btn-icon">⚡</span>
+                  <span class="btn-text">Reservar</span>
+                  <% end %>
 
                   <%= button_to favorites_path,
                         method: :post,
@@ -163,7 +163,7 @@
           <div class="carousel-wrapper">
             <div class="reservations-carousel">
               <% reservations.each do |reservation| %>
-                <div class="reservation-card-carousel">
+                <div class="reservation-card-carousel" data-href="<%= detailed_info_reservation_path(reservation) %>">
                   <div class="reservation-image-carousel">
                     <% if reservation.images.any? %>
                       <%= image_tag reservation.images.first.url %>
@@ -232,24 +232,70 @@
 <% end %>
 
 <script>
+  // mantiene el scroll del carousel (defensivo: no falla si no hay contenedor o tarjetas)
   function scrollCarousel(button, direction) {
-    const container = button.parentElement.querySelector('.reservations-carousel');
-    const cardWidth = container.querySelector('.reservation-card-carousel').offsetWidth;
+    const container = button.parentElement && button.parentElement.querySelector('.reservations-carousel');
+    if (!container) return; // nada que hacer
+    const card = container.querySelector('.reservation-card-carousel') || container.querySelector('.reservation-card');
+    if (!card) return;
+    const cardWidth = card.offsetWidth || 300;
     const scrollAmount = cardWidth * 2; // Scroll 2 cards at a time
-    
-    if (direction === 'left') {
-      container.scrollBy({
-        left: -scrollAmount,
-        behavior: 'smooth'
-      });
-    } else {
-      container.scrollBy({
-        left: scrollAmount,
-        behavior: 'smooth'
-      });
-    }
+
+    container.scrollBy({
+      left: direction === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth'
+    });
   }
 </script>
+
+<script>
+  function initReservationCardLinks(root = document) {
+    root.querySelectorAll('.reservation-card-carousel[data-href]').forEach(function(card) {
+      if (card.dataset._linkInit) return;
+      const url = card.dataset.href;
+      if (!url) return;
+      card.style.cursor = 'pointer';
+      card.setAttribute('tabindex', '0');
+
+      function shouldIgnoreEvent(target) {
+        return !!target.closest('button, a, input, textarea, select, label, form');
+      }
+
+      const onClick = function(e) {
+        if (shouldIgnoreEvent(e.target)) return;
+        window.location.href = url;
+      };
+
+      const onKeydown = function(e) {
+        if ((e.key === 'Enter' || e.key === ' ') && !shouldIgnoreEvent(e.target)) {
+          e.preventDefault();
+          window.location.href = url;
+        }
+      };
+
+      card.addEventListener('click', onClick);
+      card.addEventListener('keydown', onKeydown);
+
+      card.querySelectorAll('button, a, input, textarea, select').forEach(function(el) {
+        el.addEventListener('click', function(ev) { ev.stopPropagation(); }, { passive: false });
+      });
+
+      card.dataset._linkInit = '1';
+    });
+  }
+
+  function initAllReservationCardFeatures() {
+    try {
+      initReservationCardLinks(document);
+    } catch (err) {
+      console.error('Error inicializando reservation-card links:', err);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initAllReservationCardFeatures);
+  document.addEventListener('turbo:load', initAllReservationCardFeatures);
+</script>
+
 <div id="myModal" class="modal">
   <div class="modal-content">
     <button id="closeModalBtn" class="close-button">
