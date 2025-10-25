@@ -1,3 +1,10 @@
+require 'simplecov'
+SimpleCov.start do
+  add_filter '/test/' # Excluye el directorio de pruebas del informe
+  add_filter '/config/' # Excluye archivos de configuración
+  add_filter '/vendor/' # Excluye gemas externas
+end
+
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
