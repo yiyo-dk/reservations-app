@@ -183,10 +183,10 @@
                           <span class="btn-icon">🛒</span>
                           <span class="btn-text">Carrito</span>
                         <% end %>
-                        <button class="btn-reserve-now">
-                          <span class="btn-icon">⚡</span>
-                          <span class="btn-text">Reservar</span>
-                        </button>
+                        <%= button_to reserve_reservation_path(reservation), method: :get, class: "btn-reserve-now" do %>
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Reservar</span>
+                        <% end %>
                         <%= button_to favorites_path,
                               method: :post,
                               params: { reservation_id: reservation.id },
