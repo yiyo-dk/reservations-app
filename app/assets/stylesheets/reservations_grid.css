@@ -277,7 +277,8 @@
 .btn-add-cart,
 .btn-reserve-now,
 .btn-add-favorite,
-.btn-add-review {
+.btn-add-review,
+.btn-return {
   width: 100%;
   padding: 10px 12px;
   border: none;
@@ -302,6 +303,19 @@
 
 .btn-text {
   font-size: 0.85rem;
+}
+
+/* Botón Volver - Gris */
+.btn-return {
+  background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(160, 174, 192, 0.3);
+}
+
+.btn-return:hover {
+  background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(160, 174, 192, 0.4);
 }
 
 /* Botón Carrito - Azul */
