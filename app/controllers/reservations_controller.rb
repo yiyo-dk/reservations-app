@@ -1,8 +1,21 @@
 class ReservationsController < ApplicationController
+<<<<<<< HEAD
   before_action :require_login, except: [:reserve_shopping_cart, :reserve, :user_index]
   before_action :set_host, except: [:reserve_shopping_cart, :reserve, :user_index]
   def host_index 
+=======
+  before_action :require_login, except: [:reserve_shopping_cart, :reserve, :detailed_info]
+  before_action :set_host, except: [:reserve_shopping_cart, :reserve, :detailed_info]
+
+  def index
+>>>>>>> develop
     @reservations = @host.reservations
+    @pending_user_reservations = UserReservation
+                              .pending
+                              .joins(:reservation)
+                              .where(reservations: { host_id: @host.id })
+                              .includes(:user, :reservation)
+                              .to_a
   end
 
   def new
@@ -25,7 +38,7 @@ class ReservationsController < ApplicationController
     ActiveRecord::Base.transaction do
       shopping_cart.each_key do |reservation_id|
         reservation = Reservation.find(reservation_id)
-        user_reservation = UserReservation.new(user: current_user, reservation: reservation, status: "pendiente")
+        user_reservation = UserReservation.new(user: current_user, reservation: reservation, status: "pending")
         unless user_reservation.save
           raise ActiveRecord::Rollback, "No se pudo guardar la reserva para el ID #{reservation_id}"
         end
@@ -46,7 +59,7 @@ class ReservationsController < ApplicationController
       return
     end
 
-    @user_reservation = UserReservation.new(user: current_user, reservation: @reservation, status: "pendiente")
+    @user_reservation = UserReservation.new(user: current_user, reservation: @reservation, status: "pending")
 
     if @user_reservation.save
       flash[:alert] = "Reserva realizada con éxito y está pendiente de confirmación."
@@ -57,6 +70,39 @@ class ReservationsController < ApplicationController
     end
   end
 
+  def confirm_reserve
+    @user_reservation = UserReservation.find_by(id: params[:user_reservation_id])
+
+    if @user_reservation.nil?
+      redirect_to my_reservations_path, alert: "No se encontró la reserva."
+      return
+    end
+
+    if @user_reservation.update(status: "confirmed")
+      redirect_to my_reservations_path, notice: "Reserva confirmada"
+    else
+      redirect_to my_reservations_path, alert: "No se pudo actualizar la reserva"
+    end
+  end
+
+  def cancel_reserve
+    @user_reservation = UserReservation.find_by(id: params[:user_reservation_id])
+
+    if @user_reservation.nil?
+      redirect_to my_reservations_path, alert: "No se encontró la reserva."
+      return
+    end
+
+    if @user_reservation.update(status: "cancelled")
+      redirect_to my_reservations_path, notice: "Reserva cancelada"
+    else
+      redirect_to my_reservations_path, alert: "No se pudo actualizar la reserva"
+    end
+  end
+
+  def detailed_info
+    @reservation = Reservation.find(params[:id])
+  end
   def update
     @reservation = current_host.reservations.find(params[:id])
     if @reservation.update(reservation_params)

@@ -3,6 +3,7 @@ class HostProfilesController < ApplicationController
 
   def show
     @host = current_host
+
   end
 
   private

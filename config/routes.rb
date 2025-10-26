@@ -22,10 +22,11 @@ Rails.application.routes.draw do
     post :reserve, on: :member
     get :reserve, on: :member
     post :reserve_shopping_cart, on: :collection
+    patch 'confirm_reserve/:user_reservation_id', on: :member, to: 'reservations#confirm_reserve', as: :confirm_reserve
+    patch 'cancel_reserve/:user_reservation_id', on: :member, to: 'reservations#cancel_reserve', as: :cancel_reserve
+    get :detailed_info, on: :member
     resources :reviews, only: [:new, :create, :edit, :update, :destroy]
   end
-
-
 
   # Host login y registro
   resource :host_session, only: [:new, :create, :destroy], controller: "host_sessions"

@@ -6,6 +6,7 @@ class ApplicationController < ActionController::Base
   def host_logged_in?
     current_host.present?
   end
+
   def current_host
     if session[:host_id]
       @current_host ||= Host.find_by(id: session[:host_id])

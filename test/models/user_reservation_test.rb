@@ -9,7 +9,13 @@ class UserReservationTest < ActiveSupport::TestCase
   end
 
   test "Should save with valid attributes" do
-    user_reservation = UserReservation.new(user: users(:one), reservation: reservations(:one), status: "pendiente")
+    user_reservation = UserReservation.new(user: users(:one), reservation: reservations(:one), status: "pending")
     assert user_reservation.save, "Failed to save the user reservation with valid attributes"
+  end
+
+  test "Should confirm a pending reservation" do
+    user_reservation = UserReservation.new(user: users(:one), reservation: reservations(:one), status: "invalid")
+    user_reservation.status = "confirmed"
+    assert user_reservation.save, "Failed to update the reservation status to confirmed"
   end
 end

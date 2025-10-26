@@ -822,6 +822,8 @@ reservations_data.each_with_index do |reservation_data, index|
   # Agregar 1-2 imágenes por reserva
   Image.create!(reservation: reservation, url: images.sample)
   Image.create!(reservation: reservation, url: images.sample) if index.even?
+  #Imagen distinta para test
+  Image.create!(reservation: reservation, url: "https://media.cnn.com/api/v1/images/stellar/prod/220901031603-02-erling-haaland-hattrick-nottingham-forest.jpg?q=w_1160,c_fill/f_webp")
   
   puts "✓ Creada: #{reservation.name} (#{reservation.reservation_type})"
 end
