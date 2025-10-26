@@ -100,9 +100,9 @@ class ReservationsController < ApplicationController
   def update
     @reservation = current_host.reservations.find(params[:id])
     if @reservation.update(reservation_params)
-      redirect_to my_reservations_path, notice: "Disponibilidad actualizada correctamente"
+      redirect_to host_reservations_path, notice: "Disponibilidad actualizada correctamente"
     else
-      redirect_to my_reservations_path, alert: "No se pudo actualizar la reserva"
+      redirect_to host_reservations_path, alert: "No se pudo actualizar la reserva"
     end
   end
 

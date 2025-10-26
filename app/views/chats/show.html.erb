@@ -1,6 +1,22 @@
 <h1>Chat sobre la Reserva: <%= @chat.reservation.name %></h1>
 
-<%= link_to "Volver a Mis Chats", user_reservations_path%>
+<%# Lógica para determinar la ruta de regreso %>
+<% if current_host %>
+  <%= link_to "Volver a Mis Chats", host_reservations_path, class: "bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 mb-4 inline-block" %>
+<% elsif current_user %>
+  <%= link_to "Volver a Mis Chats", user_reservations_path, class: "bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 mb-4 inline-block" %>
+<% end %>
+
+<h2 class="text-xl">Conversando con:
+  <span class="font-semibold text-indigo-600">
+    <%# Muestra el nombre del otro participante (puede ser Host o User) %>
+    <% if current_host %>
+      <%= @chat.user.username %>
+    <% else %>
+      <%= @chat.host.hostname %>
+    <% end %>
+  </span>
+</h2>
 
 <%= turbo_stream_from @chat %>
 
@@ -13,3 +29,4 @@
 <div id="message_form">
   <%= render "messages/form", chat: @chat, message: @message %>
 </div>
+
