@@ -78,3 +78,24 @@
 
 <%= button_to "Cerrar sesión", host_session_path, method: :delete,
       class: "bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800 mt-4 inline-block" %>
+
+<div class="mt-8">
+  <h3 class="text-2xl font-semibold mb-4">Reseñas recibidas</h3>
+  <% if @review_hosts.present? %>
+    <div class="grid grid-cols-1 gap-4">
+      <% @review_hosts.each do |rh| %>
+        <div class="bg-white shadow rounded p-4 border border-gray-200">
+          <div class="flex items-center justify-between">
+            <h4 class="text-lg font-bold"><%= rh.title %></h4>
+            <div class="text-sm text-gray-600">por <%= rh.user&.username || 'Usuario eliminado' %></div>
+          </div>
+          <div class="mt-2 text-yellow-600 font-semibold">Rating: <%= rh.rating || 'N/A' %>/5</div>
+          <p class="mt-2 text-gray-700"><%= rh.description %></p>
+          <div class="mt-2 text-xs text-gray-500">Fecha: <%= l(rh.created_at, format: :short) %></div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-gray-600">Aún no hay reseñas para este host.</p>
+  <% end %>
+</div>

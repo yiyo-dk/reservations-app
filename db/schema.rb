@@ -77,6 +77,18 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_26_170210) do
     t.index ["host_id"], name: "index_reservations_on_host_id"
   end
 
+  create_table "review_hosts", primary_key: "revh_id", force: :cascade do |t|
+    t.string "title"
+    t.text "description"
+    t.integer "rating"
+    t.bigint "user_id", null: false
+    t.bigint "host_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["host_id"], name: "index_review_hosts_on_host_id"
+    t.index ["user_id"], name: "index_review_hosts_on_user_id"
+  end
+
   create_table "reviews", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "reservation_id", null: false
@@ -115,6 +127,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_26_170210) do
   add_foreign_key "images", "reservations"
   add_foreign_key "messages", "chats"
   add_foreign_key "reservations", "hosts"
+  add_foreign_key "review_hosts", "hosts"
+  add_foreign_key "review_hosts", "users"
   add_foreign_key "reviews", "reservations"
   add_foreign_key "reviews", "users"
   add_foreign_key "user_reservations", "reservations"

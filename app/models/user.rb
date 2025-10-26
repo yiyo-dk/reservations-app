@@ -4,7 +4,8 @@ class User < ApplicationRecord
   has_many :messages, as: :sender
 
   has_secure_password
-  has_many :reviewsgi
+  # reseñas a hosts
+  has_many :review_hosts, dependent: :destroy
 
   has_many :user_reservations, dependent: :destroy
   has_many :reservations, through: :user_reservations
