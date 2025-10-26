@@ -69,6 +69,9 @@
   <% else %>
     <p class="text-gray-600">No tienes reservas todavía.</p>
   <% end %>
+<h3>Reservas pendientes</h3>
+<%= render partial: 'reservations/confirm_reservations', locals: { pending_user_reservations: @pending_user_reservations } %>
+
 
   <%= button_to "Cerrar sesión", host_session_path, method: :delete,
         class: "bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800 mt-8 inline-block cursor-pointer" %>
