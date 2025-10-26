@@ -57,6 +57,7 @@
 
   <!-- Host se asigna automáticamente -->
   <%= f.hidden_field :host_id, value: current_host.id %>
+  <%= link_to "Volver", host_reservations_path, class: "bg-gray-400 text-white px-4 py-2 rounded-lg hover:bg-gray-500 inline-block text-center" %>
 
   <%= f.submit "Crear Reserva", class: "bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700" %>
 <% end %>

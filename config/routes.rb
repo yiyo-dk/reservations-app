@@ -1,13 +1,23 @@
 Rails.application.routes.draw do
+  get 'messages/create'
+  get 'messages/_message_params'
+  get 'chats/index'
+  get 'chats/show'
+  get 'chats/create'
+  
+  #CHAT 
+  resources :chats, only: [:index, :show, :create] do
+    resources :messages, only: [:create]
+  end
+  #INDEX
   get "home/index"
 
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Reservations
-  get "my_reservations", to: "reservations#index", as: "my_reservations"
-  get "admin/reservations", to: "reservations#admin_index", as: "admin_reservations"
-
+  # Reservation host 
+  get "host_reservations", to: "reservations#host_index", as: "host_reservations"
+  get 'user_reservations', to: 'reservations#user_index', as: 'user_reservations'
   resources :reservations, only: [:index, :new, :create, :edit, :update, :destroy] do
     post :reserve, on: :member
     get :reserve, on: :member

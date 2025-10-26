@@ -8,7 +8,14 @@ class ApplicationController < ActionController::Base
   end
 
   def current_host
-    @current_host ||= Host.find(session[:host_id]) if session[:host_id]
+    if session[:host_id]
+      @current_host ||= Host.find_by(id: session[:host_id])
+    elsif cookies.encrypted[:host_id]
+      Rails.logger.debug "se encontro cookie host_id"
+      @current_host || Host.find_by(id: cookies.encrypted[:host_id])
+      session[:host_id] = @current_host.id if @current_host
+    end
+    @current_host
   end
 
   def require_login

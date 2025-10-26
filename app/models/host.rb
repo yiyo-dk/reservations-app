@@ -1,5 +1,9 @@
 class Host < ApplicationRecord
   has_secure_password
+  
+  #CHAT
+  has_many :chats, dependent: :destroy
+  has_many :messages, as: :sender 
 
   has_many :reservations, dependent: :destroy
 

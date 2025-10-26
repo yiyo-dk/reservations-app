@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_10_21_201917) do
+ActiveRecord::Schema[7.1].define(version: 2025_10_26_170210) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "chats", force: :cascade do |t|
+    t.bigint "host_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "reservation_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["host_id"], name: "index_chats_on_host_id"
+    t.index ["reservation_id"], name: "index_chats_on_reservation_id"
+    t.index ["user_id"], name: "index_chats_on_user_id"
+  end
 
   create_table "favorites", primary_key: "id_fav", force: :cascade do |t|
     t.bigint "id_user", null: false
@@ -36,6 +47,17 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_21_201917) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["reservation_id"], name: "index_images_on_reservation_id"
+  end
+
+  create_table "messages", force: :cascade do |t|
+    t.bigint "chat_id", null: false
+    t.text "content"
+    t.string "sender_type", null: false
+    t.bigint "sender_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_id"], name: "index_messages_on_chat_id"
+    t.index ["sender_type", "sender_id"], name: "index_messages_on_sender"
   end
 
   create_table "reservations", force: :cascade do |t|
@@ -85,9 +107,13 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_21_201917) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "chats", "hosts"
+  add_foreign_key "chats", "reservations"
+  add_foreign_key "chats", "users"
   add_foreign_key "favorites", "reservations", column: "res_id"
   add_foreign_key "favorites", "users", column: "id_user"
   add_foreign_key "images", "reservations"
+  add_foreign_key "messages", "chats"
   add_foreign_key "reservations", "hosts"
   add_foreign_key "reviews", "reservations"
   add_foreign_key "reviews", "users"

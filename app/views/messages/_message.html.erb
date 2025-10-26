@@ -1,0 +1,8 @@
+<% is_current_user = message.sender == current_user || message.sender == current_host %>
+<div class="message <%= is_current_user ? 'message-sent' : 'message-received' %>" id="<%= dom_id(message) %>">
+  <p>
+    <strong><%= message.sender.try(:hostname) || message.sender.try(:username) %>:</strong>
+    <%= message.content %>
+  </p>
+  <small><%= message.created_at.strftime("%H:%M") %></small>
+</div>

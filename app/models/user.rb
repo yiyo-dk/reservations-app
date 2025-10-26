@@ -1,4 +1,8 @@
 class User < ApplicationRecord
+  #CHAT
+  has_many :chats, dependent: :destroy
+  has_many :messages, as: :sender
+
   has_secure_password
   has_many :reviewsgi
 
