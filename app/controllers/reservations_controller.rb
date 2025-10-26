@@ -1,14 +1,8 @@
 class ReservationsController < ApplicationController
-<<<<<<< HEAD
-  before_action :require_login, except: [:reserve_shopping_cart, :reserve, :user_index]
-  before_action :set_host, except: [:reserve_shopping_cart, :reserve, :user_index]
-  def host_index 
-=======
-  before_action :require_login, except: [:reserve_shopping_cart, :reserve, :detailed_info]
-  before_action :set_host, except: [:reserve_shopping_cart, :reserve, :detailed_info]
+  before_action :require_login, except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index]
+  before_action :set_host, except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index]
 
   def index
->>>>>>> develop
     @reservations = @host.reservations
     @pending_user_reservations = UserReservation
                               .pending
