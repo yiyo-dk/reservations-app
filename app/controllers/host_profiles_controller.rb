@@ -3,7 +3,13 @@ class HostProfilesController < ApplicationController
 
   def show
     @host = current_host
-
+    @reservations = @host.reservations
+    @pending_user_reservations = UserReservation
+                              .pending
+                              .joins(:reservation)
+                              .where(reservations: { host_id: @host.id })
+                              .includes(:user, :reservation)
+                              .to_a
   end
 
   private
