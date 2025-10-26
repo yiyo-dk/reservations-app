@@ -8,7 +8,14 @@ User.destroy_all
 
 # Crear hosts de prueba
 puts "Creando hosts..."
+
 hosts = []
+
+hosts << Host.create!(
+  hostname: "testhost",
+  email: "testhost@g.cl",
+  password: "111111"
+)
 
 hosts << Host.create!(
   hostname: "Carlos Fitness Pro",
@@ -61,6 +68,12 @@ hosts << Host.create!(
 # Crear usuarios de prueba
 puts "Creando usuarios..."
 users = []
+
+  users << User.create!(
+    username: "testuser",
+    email: "testuser@g.cl",
+    password: "111111"
+  )
 
 10.times do |i|
   users << User.create!(
