@@ -68,14 +68,14 @@ class ReservationsController < ApplicationController
     @user_reservation = UserReservation.find_by(id: params[:user_reservation_id])
 
     if @user_reservation.nil?
-      redirect_to my_reservations_path, alert: "No se encontró la reserva."
+      redirect_to host_reservations_path, alert: "No se encontró la reserva."
       return
     end
 
     if @user_reservation.update(status: "confirmed")
-      redirect_to my_reservations_path, notice: "Reserva confirmada"
+      redirect_to host_reservations_path, notice: "Reserva confirmada"
     else
-      redirect_to my_reservations_path, alert: "No se pudo actualizar la reserva"
+      redirect_to host_reservations_path, alert: "No se pudo actualizar la reserva"
     end
   end
 
@@ -83,14 +83,15 @@ class ReservationsController < ApplicationController
     @user_reservation = UserReservation.find_by(id: params[:user_reservation_id])
 
     if @user_reservation.nil?
-      redirect_to my_reservations_path, alert: "No se encontró la reserva."
+      redirect_to host_reservations_path, alert: "No se encontró la reserva."
       return
     end
 
     if @user_reservation.update(status: "cancelled")
-      redirect_to my_reservations_path, notice: "Reserva cancelada"
+      redirect_to host_reservations_path, notice: "Reserva cancelada"
     else
-      redirect_to my_reservations_path, alert: "No se pudo actualizar la reserva"
+      redirect_to host_reservations_path, alert: "No se pudo actualizar la reserva"
+
     end
   end
 
@@ -109,7 +110,7 @@ class ReservationsController < ApplicationController
   def destroy
     @reservation = current_host.reservations.find(params[:id])
     @reservation.destroy
-    redirect_to my_reservations_path, notice: "Reserva eliminada correctamente"
+    redirect_to host_reservations_path, notice: "Reserva eliminada correctamente"
   end
 
   private
