@@ -1,0 +1,15 @@
+<h1>Chat sobre la Reserva: <%= @chat.reservation.name %></h1>
+
+<%= link_to "Volver a Mis Chats", chats_path %>
+
+<%= turbo_stream_from @chat %>
+
+<div id="<%= dom_id(@chat, :messages) %>">
+  <% @messages.each do |message| %>
+    <%= render "messages/message", message: message, current_user: (current_host || current_user) %>
+  <% end %>
+</div>
+
+<div id="message_form">
+  <%= render "messages/form", chat: @chat, message: @message %>
+</div>

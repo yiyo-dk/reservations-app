@@ -5,6 +5,11 @@
   <span>Bienvenido <%= current_user.username %></span>
   <div class="button-group">
     <!-- Botón para ir al perfil -->
+    
+    <%= link_to "Ver mis Reservas", user_reservations_path, 
+        class: "bg-purple-500 text-white px-3 py-1 rounded hover:bg-purple-600 mr-2" %>
+
+
     <%= link_to "Configurar perfil", edit_user_path(current_user),
           class: "bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600" %>
 
@@ -31,7 +36,7 @@
 <% else %>
   <div class="auth-buttons">
     <button id="openModalBtn" class="btn-auth">Inicia Sesión/Regístrate</button>
-    <%= link_to "Soy Host", my_reservations_path, class: "btn-auth btn-host" %>
+    <%= link_to "Soy Host", host_reservations_path, class: "btn-auth btn-host" %>
   </div>
 <% end %>
 

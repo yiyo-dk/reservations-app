@@ -1,8 +1,7 @@
 class ReservationsController < ApplicationController
   before_action :require_login, except: [:reserve_shopping_cart, :reserve]
   before_action :set_host, except: [:reserve_shopping_cart, :reserve]
-
-  def index
+  def host_index 
     @reservations = @host.reservations
   end
 
@@ -13,12 +12,14 @@ class ReservationsController < ApplicationController
   def create
     @reservation = current_host.reservations.build(reservation_params)
     if @reservation.save
-      redirect_to my_reservations_path, notice: "Reserva creada correctamente"
+      redirect_to reservations_path, notice: "Reserva creada correctamente"
     else
       render :new, status: :unprocessable_entity
     end
   end
-
+  def user_index
+    @reservations = current_user.reservations.includes(:host, :images).order(start_date: :desc)
+  end
   def reserve_shopping_cart
     shopping_cart = session[:shopping_cart] || {}
     ActiveRecord::Base.transaction do

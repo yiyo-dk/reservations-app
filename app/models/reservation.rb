@@ -1,4 +1,8 @@
 class Reservation < ApplicationRecord
+  #CHAT 
+  has_one :chat, dependent: :destroy
+
+
   belongs_to :host, class_name: "Host"
   has_many :images, dependent: :destroy
   has_many :reviews
