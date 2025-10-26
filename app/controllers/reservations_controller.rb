@@ -19,7 +19,7 @@ class ReservationsController < ApplicationController
   def create
     @reservation = current_host.reservations.build(reservation_params)
     if @reservation.save
-      redirect_to reservations_path, notice: "Reserva creada correctamente"
+      redirect_to host_reservations_path, notice: "Reserva creada correctamente"
     else
       render :new, status: :unprocessable_entity
     end
