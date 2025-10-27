@@ -22,7 +22,6 @@ class ApplicationController < ActionController::Base
     redirect_to new_host_session_path, alert: "Debes iniciar sesión" unless host_logged_in?
   end
 
-  private
   # user
   def current_user
     if session[:user_id]
