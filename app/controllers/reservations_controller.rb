@@ -1,15 +1,19 @@
 class ReservationsController < ApplicationController
-  before_action :require_login, except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index, :update_date, :update_date, :update]
-  before_action :set_host, except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index, :update_date, :update_date, :update]
+  before_action :require_login, 
+                except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index, :update_date, :update_date, 
+                         :update]
+  before_action :set_host, 
+                except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index, :update_date, :update_date, 
+                         :update]
 
   def index
     @reservations = @host.reservations
     @pending_user_reservations = UserReservation
-                              .pending
-                              .joins(:reservation)
-                              .where(reservations: { host_id: @host.id })
-                              .includes(:user, :reservation)
-                              .to_a
+                                 .pending
+                                 .joins(:reservation)
+                                 .where(reservations: { host_id: @host.id })
+                                 .includes(:user, :reservation)
+                                 .to_a
   end
 
   def new
@@ -98,23 +102,23 @@ class ReservationsController < ApplicationController
   def detailed_info
     @reservation = Reservation.find(params[:id])
   end
-def update_date
-  # Cargar la reserva según el tipo de usuario
-  if current_user
-    @reservation = current_user.reservations.find(params[:id])
-   else
-    redirect_to root_path, alert: "Debes iniciar sesión para actualizar la reserva"
-    return
-  end
+  def update_date
+    # Cargar la reserva según el tipo de usuario
+    if current_user
+      @reservation = current_user.reservations.find(params[:id])
+     else
+       redirect_to root_path, alert: "Debes iniciar sesión para actualizar la reserva"
+      return
+    end
 
-  # Solo permite actualizar start_date y end_date
-  if @reservation.update(reservation_params.slice(:start_date, :end_date))
-    redirect_to user_reservations_path, notice: 'Reserva reagendada con éxito.'
-  else
-    flash.now[:alert] = "Error al reagendar: #{@reservation.errors.full_messages.join(', ')}"
-    render :edit, status: :unprocessable_entity
+    # Solo permite actualizar start_date y end_date
+    if @reservation.update(reservation_params.slice(:start_date, :end_date))
+      redirect_to user_reservations_path, notice: 'Reserva reagendada con éxito.'
+    else
+      flash.now[:alert] = "Error al reagendar: #{@reservation.errors.full_messages.join(', ')}"
+      render :edit, status: :unprocessable_entity
+    end
   end
-end
 
   def update
     if current_user

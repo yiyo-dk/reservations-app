@@ -5,11 +5,11 @@ class HostProfilesController < ApplicationController
     @host = current_host
     @reservations = @host.reservations
     @pending_user_reservations = UserReservation
-                              .pending
-                              .joins(:reservation)
-                              .where(reservations: { host_id: @host.id })
-                              .includes(:user, :reservation)
-                              .to_a
+                                 .pending
+                                 .joins(:reservation)
+                                 .where(reservations: { host_id: @host.id })
+                                 .includes(:user, :reservation)
+                                 .to_a
     # Cargar reseñas que han dejado los usuarios para este host
     @review_hosts = @host.review_hosts.includes(:user).order(created_at: :desc)
   end
