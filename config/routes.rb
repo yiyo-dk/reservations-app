@@ -18,7 +18,12 @@ Rails.application.routes.draw do
   # Reservation host 
   get "host_reservations", to: "reservations#host_index", as: "host_reservations"
   get 'user_reservations', to: 'reservations#user_index', as: 'user_reservations'
-  resources :reservations, only: [:index, :new, :create, :edit, :update, :destroy] do
+  # Para usuarios (reagendar)
+  patch 'reservations/:id/update_date', to: 'reservations#update_date', as: :update_date_reservation
+  # Para hosts (actualizar cualquier atributo)
+  patch 'reservations/:id', to: 'reservations#update', as: :reservation
+
+  resources :reservations, only: [:index, :new, :create, :edit , :destroy] do
     post :reserve, on: :member
     get :reserve, on: :member
     post :reserve_shopping_cart, on: :collection
@@ -26,6 +31,7 @@ Rails.application.routes.draw do
     patch 'cancel_reserve/:user_reservation_id', on: :member, to: 'reservations#cancel_reserve', as: :cancel_reserve
     get :detailed_info, on: :member
     resources :reviews, only: [:new, :create, :edit, :update, :destroy]
+    
   end
 
   # Host login y registro

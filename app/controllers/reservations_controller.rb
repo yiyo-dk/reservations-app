@@ -1,6 +1,6 @@
 class ReservationsController < ApplicationController
-  before_action :require_login, except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index]
-  before_action :set_host, except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index]
+  before_action :require_login, except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index, :update_date, :update_date, :update]
+  before_action :set_host, except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index, :update_date, :update_date, :update]
 
   def index
     @reservations = @host.reservations
@@ -98,12 +98,35 @@ class ReservationsController < ApplicationController
   def detailed_info
     @reservation = Reservation.find(params[:id])
   end
+def update_date
+  # Cargar la reserva según el tipo de usuario
+  if current_user
+    @reservation = current_user.reservations.find(params[:id])
+   else
+    redirect_to root_path, alert: "Debes iniciar sesión para actualizar la reserva"
+    return
+  end
+
+  # Solo permite actualizar start_date y end_date
+  if @reservation.update(reservation_params.slice(:start_date, :end_date))
+    redirect_to user_reservations_path, notice: 'Reserva reagendada con éxito.'
+  else
+    flash.now[:alert] = "Error al reagendar: #{@reservation.errors.full_messages.join(', ')}"
+    render :edit, status: :unprocessable_entity
+  end
+end
+
   def update
-    @reservation = current_host.reservations.find(params[:id])
-    if @reservation.update(reservation_params)
-      redirect_to host_reservations_path, notice: "Disponibilidad actualizada correctamente"
-    else
-      redirect_to host_reservations_path, alert: "No se pudo actualizar la reserva"
+    if current_user
+      @reservation = current_user.reservations.find(params[:user_id])
+      
+    elsif current_host
+      @reservation = current_host.reservations.find(params[:id])
+      if @reservation.update(reservation_params)
+        redirect_to host_reservations_path, notice: "Disponibilidad actualizada correctamente"
+      else
+        redirect_to host_reservations_path, alert: "No se pudo actualizar la reserva"
+      end
     end
   end
 
@@ -117,6 +140,16 @@ class ReservationsController < ApplicationController
 
   def set_host
     @host = current_host
+  end
+  def authorize_user_for_reservation!
+    # Verifica si el usuario actual está asociado a esta reserva
+    unless @reservation.users.include?(current_user)
+      redirect_to user_reservations_path, alert: "No tienes permiso para modificar esta reserva."
+    end
+    # Opcional: Verifica si el estado permite reagendar
+    # unless @reservation.disponible_status?
+    #   redirect_to user_reservations_path, alert: "Esta reserva no se puede reagendar en su estado actual."
+    # end
   end
 
   def reservation_params

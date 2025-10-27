@@ -1,32 +1,55 @@
-<h1>Chat sobre la Reserva: <%= @chat.reservation.name %></h1>
+<%# Contenedor principal para centrar la caja del chat vertical y horizontalmente %>
+<div class="flex justify-center items-center min-h-screen bg-gray-100 p-4">
 
-<%# Lógica para determinar la ruta de regreso %>
-<% if current_host %>
-  <%= link_to "Volver a Mis Chats", host_reservations_path, class: "bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 mb-4 inline-block" %>
-<% elsif current_user %>
-  <%= link_to "Volver a Mis Chats", user_reservations_path, class: "bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 mb-4 inline-block" %>
-<% end %>
+  <%# La "cajita" del chat con tamaño fijo y estructura interna %>
+  <div class="w-full max-w-2xl bg-white rounded-xl shadow-lg border border-gray-200 flex flex-col h-[70vh] max-h-[600px]"> 
+    <%# Usamos h-[70vh] para altura relativa a la ventana y max-h-[600px] como límite %>
 
-<h2 class="text-xl">Conversando con:
-  <span class="font-semibold text-indigo-600">
-    <%# Muestra el nombre del otro participante (puede ser Host o User) %>
-    <% if current_host %>
-      <%= @chat.user.username %>
-    <% else %>
-      <%= @chat.host.hostname %>
-    <% end %>
-  </span>
-</h2>
+    <%# 1. Encabezado del chat (No cambia mucho, solo dentro de la caja) %>
+    <div class="px-6 py-4 border-b border-gray-200 flex-shrink-0"> 
+      <%# flex-shrink-0 evita que el header se encoja %>
+      <h1 class="text-lg font-semibold text-center mb-2">
+        Reserva: <%= @chat.reservation.name %>
+      </h1>
+      <h2 class="text-md text-center text-gray-700">
+        Conversando con:
+        <span class="font-semibold text-indigo-600">
+          <% if current_host %>
+            <%= @chat.user.username %>
+          <% else %>
+            <%= @chat.host.hostname %>
+          <% end %>
+        </span>
+      </h2>
+      <%# Botón de regreso (opcionalmente puedes moverlo fuera de la caja si prefieres) %>
+      <div class="mt-2 text-center">
+        <% if current_host %>
+          <%= link_to "Volver a Mis Reservas", host_reservations_path, class: "text-sm text-blue-600 hover:underline" %>
+        <% elsif current_user %>
+          <%= link_to "Volver a Mis Reservas", user_reservations_path, class: "text-sm text-blue-600 hover:underline" %>
+        <% end %>
+      </div>
+    </div>
 
-<%= turbo_stream_from @chat %>
+    <%# 2. Contenedor de mensajes (Este es el que tendrá scroll interno) %>
+    <%# flex-1 hace que ocupe el espacio vertical restante %>
+    <%# overflow-y-auto añade el scroll vertical solo cuando es necesario %>
+    <div id="<%= dom_id(@chat, :messages) %>" class="flex-1 p-4 overflow-y-auto bg-gray-50">
+      <%= turbo_stream_from @chat %>
+      <% if @messages.any? %>
+        <% @messages.each do |message| %>
+          <%= render "messages/message", message: message, current_user: (current_host || current_user) %>
+        <% end %>
+      <% else %>
+         <p class="text-center text-gray-500">No hay mensajes todavía.</p>
+      <% end %>
+    </div>
 
-<div id="<%= dom_id(@chat, :messages) %>">
-  <% @messages.each do |message| %>
-    <%= render "messages/message", message: message, current_user: (current_host || current_user) %>
-  <% end %>
-</div>
+    <%# 3. Formulario de envío (Fijo en la parte inferior de la caja) %>
+    <div id="message_form" class="px-6 py-4 border-t border-gray-200 bg-gray-100 flex-shrink-0"> 
+      <%# flex-shrink-0 evita que el form se encoja %>
+      <%= render "messages/form", chat: @chat, message: @message %>
+    </div>
 
-<div id="message_form">
-  <%= render "messages/form", chat: @chat, message: @message %>
-</div>
-
+  </div> <%# Fin de la "cajita" del chat %>
+</div> <%# Fin del contenedor de centrado %>
