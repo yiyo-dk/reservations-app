@@ -153,7 +153,7 @@
               when "baile" then " 🎭 Baile & Ritmos"
               when "acuatico" then "🏊 Acuático"
               when "bienestar" then "🧘‍♀️ Bienestar & Recuperación"
-              else category.titleize
+              else (category.present? ? category.to_s.titleize : "Otros")
               end %>
         </h3>
       </div>
