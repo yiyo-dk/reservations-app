@@ -48,6 +48,22 @@
               </span>
             <% end %>
 
+          <!-- Botón de Chat con el Host de la reserva. -->
+          <div class="mt-4 pt-4 border-t border-gray-100">
+            <%= button_to "Contactar Host",
+                # La ruta de chats_path recibirá:
+                chats_path(chat: { reservation_id: reservation.id, user_id: current_user.id }),
+                method: :post,
+                class: "bg-indigo-600 text-white px-3 py-2 rounded hover:bg-indigo-700 w-full font-semibold" %>
+            
+            <%# Botón para crear una reseña del host (debajo del de contactar) %>
+            <div class="mt-3">
+              <%= button_to "Reseñar al host",
+                    new_host_review_host_path(reservation.host),
+                    method: :get,
+                    class: "bg-indigo-600 text-white px-3 py-2 rounded hover:bg-indigo-700 w-full font-semibold",
+                    title: "Reseñar al host" %>
+            </div>
           </div>
         </div>
       <% end %>

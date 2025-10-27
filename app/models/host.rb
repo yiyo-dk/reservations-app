@@ -6,6 +6,7 @@ class Host < ApplicationRecord
   has_many :messages, as: :sender 
 
   has_many :reservations, dependent: :destroy
+  has_many :review_hosts, dependent: :destroy
 
   validates :hostname, presence: { message: "El nombre de host no puede estar vacío" }
 

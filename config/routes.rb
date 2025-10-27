@@ -36,7 +36,9 @@ Rails.application.routes.draw do
 
   # Host login y registro
   resource :host_session, only: [:new, :create, :destroy], controller: "host_sessions"
-  resources :hosts, only: [:new, :create]
+  resources :hosts, only: [:new, :create] do
+    resources :review_hosts, only: [:new, :create]
+  end
   # Host profile
   resource :host_profile, only: [:show]
   # Usuarios y login de usuarios
