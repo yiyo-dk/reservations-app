@@ -3,6 +3,7 @@ class HostSessionsController < ApplicationController
     # muestra el formulario de login
   end
 
+
   def create
     host = Host.find_by(email: params[:email])
     if host && host.authenticate(params[:password])

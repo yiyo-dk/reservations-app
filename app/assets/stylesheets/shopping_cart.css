@@ -1,0 +1,22 @@
+.checkout {
+  max-width: 1000px;
+  border-radius: 20px;
+}
+
+.checkout-item {
+  background-color: #2c0247;
+  border-radius: 35px;
+  padding: 60px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.checkout-item img {
+  max-width: 250px;
+  margin-right: 10px;
+}
+
+.checkout-item .eraseBtn {
+  margin-left: auto;
+}

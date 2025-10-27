@@ -17,12 +17,47 @@
   </div>
 
   <div class="mb-4">
+    <%= f.label :reservation_type, "Categoría", class: "block font-medium text-gray-700" %>
+    <%= f.select :reservation_type, 
+        [
+          ["💪 Fuerza & Musculación", "fuerza"],
+          ["🏃 Cardio & HIIT", "cardio"],
+          ["🧘 Yoga & Pilates", "yoga_pilates"],
+          ["🥊 Combate & Artes Marciales", "combate"],
+          ["⚡ Funcional & CrossFit", "funcional"],
+          ["💃 Baile & Ritmos", "baile"],
+          ["🏊 Acuático", "acuatico"],
+          ["🧘‍♀️ Bienestar & Recuperación", "bienestar"]
+        ],
+        { include_blank: "Selecciona una categoría" }, 
+        class: "mt-1 block w-full border rounded-md p-2" %>
+  </div>
+
+  <div class="mb-4 grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :start_date, "Fecha inicio", class: "block font-medium text-gray-700" %>
+      <%= f.date_field :start_date, class: "mt-1 block w-full border rounded-md p-2" %>
+    </div>
+
+    <div>
+      <%= f.label :end_date, "Fecha fin", class: "block font-medium text-gray-700" %>
+      <%= f.date_field :end_date, class: "mt-1 block w-full border rounded-md p-2" %>
+    </div>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :more_info, "Información adicional", class: "block font-medium text-gray-700" %>
+    <%= f.text_area :more_info, rows: 4, class: "mt-1 block w-full border rounded-md p-2" %>
+  </div>
+
+  <div class="mb-4">
     <%= f.label :price, "Precio", class: "block font-medium text-gray-700" %>
     <%= f.number_field :price, step: 1, class: "mt-1 block w-full border rounded-md p-2" %>
   </div>
 
   <!-- Host se asigna automáticamente -->
   <%= f.hidden_field :host_id, value: current_host.id %>
+  <%= link_to "Volver", host_reservations_path, class: "bg-gray-400 text-white px-4 py-2 rounded-lg hover:bg-gray-500 inline-block text-center" %>
 
   <%= f.submit "Crear Reserva", class: "bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700" %>
 <% end %>

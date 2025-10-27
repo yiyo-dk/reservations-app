@@ -7,10 +7,10 @@ class SessionsController < ApplicationController
     if user&.authenticate(params[:password])
       if params[:remember_me] == "1"
         cookies.encrypted[:user_id] =
-        {
-          value: user.id,
-          expires: 1.year.from_now
-        }
+          {
+            value: user.id,
+            expires: 1.year.from_now
+          }
       else
         session[:user_id] = user.id
       end

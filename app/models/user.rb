@@ -1,11 +1,25 @@
 class User < ApplicationRecord
+  #History
+  has_many :histories, dependent: :destroy
+  #CHAT
+  has_many :chats, dependent: :destroy
+  has_many :messages, as: :sender
+
   has_secure_password
-  has_many :reviewsgi
+  # reseñas a hosts
+  has_many :review_hosts, dependent: :destroy
+
+  has_many :user_reservations, dependent: :destroy
+  has_many :reservations, through: :user_reservations
+  # Favorites
+  has_many :favorites, foreign_key: :id_user, dependent: :destroy
+  has_many :favorite_reservations, through: :favorites, source: :reservation
 
   validates :username, presence: { message: "El nombre de usuario no puede estar vacío" },
                        uniqueness: { message: "El nombre de usuario ya está en uso" }
 
-  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP, message: "El formato del correo electrónico no es válido" },
+  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP, 
+                            message: "El formato del correo electrónico no es válido" },
                     uniqueness: { message: "El correo electrónico ya está en uso" },
                     presence: { message: "El correo electrónico no puede estar vacío" }
 

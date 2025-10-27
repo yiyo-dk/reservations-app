@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  chat: one
+  context: MyText
+  sender: one
+  sender_type: Sender
+
+two:
+  chat: two
+  context: MyText
+  sender: two
+  sender_type: Sender

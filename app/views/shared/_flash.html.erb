@@ -1,0 +1,5 @@
+<% if local_assigns[:message].present? %>
+  <div class="<%= local_assigns[:type] == :error ? 'error-message' : 'alert' %>">
+    <%= local_assigns[:message] %>
+  </div>
+<% end %>

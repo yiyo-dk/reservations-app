@@ -1,22 +1,48 @@
 Rails.application.routes.draw do
+  get 'histories/index'
+  get 'messages/create'
+  get 'messages/_message_params'
+  get 'chats/index'
+  get 'chats/show'
+  get 'chats/create'
+  #history
+  resources :histories, only: [:index]
+
+
+  #CHAT 
+  resources :chats, only: [:index, :show, :create] do
+    resources :messages, only: [:create]
+  end
+  #INDEX
   get "home/index"
 
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Reservations
-  get "my_reservations", to: "reservations#index", as: "my_reservations"
-  get "admin/reservations", to: "reservations#admin_index", as: "admin_reservations"
+  # Reservation host 
+  get "host_reservations", to: "reservations#host_index", as: "host_reservations"
+  get 'user_reservations', to: 'reservations#user_index', as: 'user_reservations'
+  # Para usuarios (reagendar)
+  patch 'reservations/:id/update_date', to: 'reservations#update_date', as: :update_date_reservation
+  # Para hosts (actualizar cualquier atributo)
+  patch 'reservations/:id', to: 'reservations#update', as: :reservation
 
-  resources :reservations, only: [:index, :new, :create, :edit, :update, :destroy] do
+  resources :reservations, only: [:index, :new, :create, :edit , :destroy] do
+    post :reserve, on: :member
+    get :reserve, on: :member
+    post :reserve_shopping_cart, on: :collection
+    patch 'confirm_reserve/:user_reservation_id', on: :member, to: 'reservations#confirm_reserve', as: :confirm_reserve
+    patch 'cancel_reserve/:user_reservation_id', on: :member, to: 'reservations#cancel_reserve', as: :cancel_reserve
+    get :detailed_info, on: :member
     resources :reviews, only: [:new, :create, :edit, :update, :destroy]
+    
   end
-
-
 
   # Host login y registro
   resource :host_session, only: [:new, :create, :destroy], controller: "host_sessions"
-  resources :hosts, only: [:new, :create]
+  resources :hosts, only: [:new, :create] do
+    resources :review_hosts, only: [:new, :create]
+  end
   # Host profile
   resource :host_profile, only: [:show]
   # Usuarios y login de usuarios
@@ -29,7 +55,13 @@ Rails.application.routes.draw do
     post "add_item", on: :collection
     delete "remove_item", on: :collection
     delete "clear", on: :collection
+    #Compra y Confirmacion
+    get "checkout", on: :collection
+    post "confirmation", on: :collection
   end
+
+  # Favorites
+  resources :favorites, only: [:index, :create, :destroy]
 
   # Root
   root "home#index"

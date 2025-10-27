@@ -7,7 +7,6 @@ document.addEventListener("turbo:load", () => {
     const modal = document.getElementById("cartModal");
     if (!modal) return;
 
-    e.stopPropagation();
     modal.classList.toggle("show");
   });
 });

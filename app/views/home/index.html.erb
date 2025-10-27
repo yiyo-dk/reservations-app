@@ -1,16 +1,26 @@
 <%# Top bar %>
 <div class="top-bar">
-  <span>Welcome to OnlyFrutas</span>
+  <div class="logo">OnlyFruits</div>
   <% if current_user %>
   <span>Bienvenido <%= current_user.username %></span>
   <div class="button-group">
     <!-- Botón para ir al perfil -->
+    
+    <%= link_to "Ver mis Reservas", user_reservations_path, 
+        class: "bg-purple-500 text-white px-3 py-1 rounded hover:bg-purple-600 mr-2" %>
+
+    <%= link_to "Ver Historial de Reservas", histories_path, class: "btn btn-primary" %>
+
     <%= link_to "Configurar perfil", edit_user_path(current_user),
           class: "bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600" %>
 
     <button id="openCartBtn" class="shop-button">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="shopping-cart-alt"><path fill="#6563FF" d="M21.5,15a3,3,0,0,0-1.9-2.78l1.87-7a1,1,0,0,0-.18-.87A1,1,0,0,0,20.5,4H6.8L6.47,2.74A1,1,0,0,0,5.5,2h-2V4H4.73l2.48,9.26a1,1,0,0,0,1,.74H18.5a1,1,0,0,1,0,2H5.5a1,1,0,0,0,0,2H6.68a3,3,0,1,0,5.64,0h2.36a3,3,0,1,0,5.82,1,2.94,2.94,0,0,0-.4-1.47A3,3,0,0,0,21.5,15Zm-3.91-3H9L7.34,6H19.2ZM9.5,20a1,1,0,1,1,1-1A1,1,0,0,1,9.5,20Zm8,0a1,1,0,1,1,1-1A1,1,0,0,1,17.5,20Z"></path></svg>
     </button>
+
+    <%= link_to favorites_path, class: "favorites-button", title: "Ver favoritos" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="heart"><path fill="#6563FF" d="M20.16,5A6.29,6.29,0,0,0,12,4.36a6.27,6.27,0,0,0-8.16,9.48l6.21,6.22a2.78,2.78,0,0,0,3.9,0l6.21-6.22A6.27,6.27,0,0,0,20.16,5Zm-1.41,7.46-6.21,6.21a.76.76,0,0,1-1.08,0L5.25,12.43a4.29,4.29,0,0,1,0-6,4.27,4.27,0,0,1,6,0,1,1,0,0,0,1.42,0,4.27,4.27,0,0,1,6,0A4.29,4.29,0,0,1,18.75,12.43Z"></path></svg>
+    <% end %>
 
     <%= button_to logout_path, method: :delete, class: "logout-button" do %>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="signout">
@@ -25,13 +35,16 @@
 
   </div>
 <% else %>
-  <%= link_to "Soy Host", my_reservations_path, class: "btn" %>
-  <button id="openModalBtn">Inicia Sesión/Registrate</button>
+  <div class="auth-buttons">
+    <button id="openModalBtn" class="btn-auth">Inicia Sesión/Regístrate</button>
+    <%= link_to "Soy Host", host_reservations_path, class: "btn-auth btn-host" %>
+  </div>
 <% end %>
 
 
   </div>
 </div>
+<div id="flash"></div>
 <% if flash[:alert] %>
   <div id="alertLogin" class="alert">
     <%= flash[:alert] %>
@@ -47,34 +60,248 @@
   </div>
 <% end %>
 
-<div class="reservations-grid">
-  <% @reservations.each do |reservation| %>
-    <div class="reservation-card">
-      <div class="reservation-image">
-        <% if reservation.images.any? %>
-          <%= image_tag reservation.images.first.url %>
-        <% else %>
-          <%= image_tag "default-image.png" %>
-        <% end %>
-      </div>
-      <div class="reservation-details">
-        <h3><%= reservation.name %></h3>
-        <p><%= reservation.description %></p>
-        <p><i>Ubicación: <%= reservation.location %></i></p>
-        <p>Capacidad: <%= reservation.capacity %> personas</p>
-        <p>Anfitrión: <%= reservation.host.hostname %></p>
-        <p class="price">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></p>
-        <div class="buttons">
-          <button class="btn-buy">Comprar ahora</button>
-          <%= button_to add_item_shopping_cart_path, method: :post, params: { reservation_id: reservation.id }, class: "btn-cart", show_cart: true do %>
-          Agregar al carrito
-          <% end %>
-          <%= link_to "Crear Reseña", new_reservation_review_path(reservation), class: "btn-review" %>
-        </div>
-      </div>
-    </div>
+<!-- Buscador por nombre -->
+<div class="search-bar">
+  <%= form_with url: root_path, method: :get, local: true do |form| %>
+    <%= form.text_field :q, value: params[:q], placeholder: "Buscar reserva por nombre...", class: "search-input" %>
+    <%= form.submit "Buscar", class: "search-btn" %>
   <% end %>
 </div>
+
+<!-- Mostrar reservas agrupadas por categoría -->
+<% if @reservations_by_category.any? %>
+
+<% if defined?(@search_results) && @searching %>
+  <% if @search_error %>
+    <div class="error-message"><%= @search_error %></div>
+  <% elsif @search_results.any? %>
+    <div class="search-results">
+      <h3>Resultados de búsqueda:</h3>
+      <div class="reservations-grid">
+        <% @search_results.each do |reservation| %>
+          <div class="reservation-card-carousel" data-href="<%= detailed_info_reservation_path(reservation) %>">
+            <div class="reservation-image-carousel">
+              <% if reservation.images.any? %>
+                <%= image_tag reservation.images.first.url %>
+              <% else %>
+                <%= image_tag "default-image.png" %>
+              <% end %>
+            </div>
+            <div class="reservation-details-carousel">
+              <h4><%= reservation.name %></h4>
+              <p><%= reservation.more_info %></p>
+              <p class="location">Ubicación: <%= reservation.location %></p>
+              <p class="capacity">Capacidad: <%= reservation.capacity %></p>
+              <p class="host">Por <%= reservation.host&.hostname %></p>
+              <div class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></div>
+              <div class="buttons-carousel">
+                <% if current_user %>
+                  <%= button_to add_item_shopping_cart_path,
+                        method: :post,
+                        params: { reservation_id: reservation.id },
+                        form: { data: { turbo_stream: true } },
+                        class: "btn-add-cart",
+                        title: "Agregar al carrito" do %>
+                    <span class="btn-icon">🛒</span>
+                    <span class="btn-text">Carrito</span>
+                  <% end %>
+
+                  <%= button_to reserve_reservation_path(reservation), method: :get, class: "btn-reserve-now" do %>
+                  <span class="btn-icon">⚡</span>
+                  <span class="btn-text">Reservar</span>
+                  <% end %>
+
+                  <%= button_to favorites_path,
+                        method: :post,
+                        params: { reservation_id: reservation.id },
+                        class: "btn-add-favorite",
+                        title: "Agregar a favoritos" do %>
+                    <span class="btn-icon">❤️</span>
+                    <span class="btn-text">Favoritos</span>
+                  <% end %>
+
+                  <%= link_to new_reservation_review_path(reservation), class: "btn-add-review", title: "Crear reseña" do %>
+                    <span class="btn-icon">⭐</span>
+                    <span class="btn-text">Reseña</span>
+                  <% end %>
+                <% else %>
+                  <button class="btn-open-login" id="openModalBtnSmall">
+                    <span class="btn-icon">🔐</span>
+                    <span class="btn-text">Inicia sesión para interactuar</span>
+                  </button>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% else %>
+    <div class="error-message">No se encontraron coincidencias</div>
+  <% end %>
+<% end %>
+  <% @reservations_by_category.each do |category, reservations| %>
+    <div class="category-section">
+      <div class="category-header">
+        <h3 class="category-subtitle">
+          <%= case category
+              when "fuerza" then "💪 Fuerza & Musculación"
+              when "cardio" then "🦿 Cardio & HIIT"
+              when "yoga_pilates" then "🧘 Yoga & Pilates"
+              when "combate" then "🥊 Combate & Artes Marciales"
+              when "funcional" then "⚡ Funcional & CrossFit"
+              when "baile" then " 🎭 Baile & Ritmos"
+              when "acuatico" then "🏊 Acuático"
+              when "bienestar" then "🧘‍♀️ Bienestar & Recuperación"
+              else category.titleize
+              end %>
+        </h3>
+      </div>
+      
+      <% if reservations.any? %>
+        <div class="carousel-container">
+          <button class="carousel-btn carousel-btn-left" onclick="scrollCarousel(this, 'left')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          
+          <div class="carousel-wrapper">
+            <div class="reservations-carousel">
+              <% reservations.each do |reservation| %>
+                <div class="reservation-card-carousel" data-href="<%= detailed_info_reservation_path(reservation) %>">
+                  <div class="reservation-image-carousel">
+                    <% if reservation.images.any? %>
+                      <%= image_tag reservation.images.first.url %>
+                    <% else %>
+                      <%= image_tag "default-image.png" %>
+                    <% end %>
+                  </div>
+                  <div class="reservation-details-carousel">
+                    <h4><%= reservation.name %></h4>
+                    <p class="location"><i><%= reservation.location %></i></p>
+                    <p class="capacity">👥 <%= reservation.capacity %> personas</p>
+                    <p class="host">Por <%= reservation.host.hostname %></p>
+                    <p class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></p>
+                    <div class="buttons-carousel">
+                      <% if current_user %>
+                        <%= button_to add_item_shopping_cart_path, method: :post, params: { reservation_id: reservation.id }, class: "btn-add-cart", title: "Agregar al carrito" do %>
+                          <span class="btn-icon">🛒</span>
+                          <span class="btn-text">Carrito</span>
+                        <% end %>
+                        <%= button_to reserve_reservation_path(reservation), method: :get, class: "btn-reserve-now" do %>
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Reservar</span>
+                        <% end %>
+                        <%= button_to favorites_path,
+                              method: :post,
+                              params: { reservation_id: reservation.id },
+                              class: "btn-add-favorite",
+                              title: "Agregar a favoritos" do %>
+                          <span class="btn-icon">❤️</span>
+                          <span class="btn-text">Favoritos</span>
+                        <% end %>
+                        <%= link_to new_reservation_review_path(reservation), class: "btn-add-review", title: "Crear reseña" do %>
+                          <span class="btn-icon">⭐</span>
+                          <span class="btn-text">Reseña</span>
+                        <% end %>
+                      <% else %>
+                        <button class="btn-open-login" id="openModalBtnSmall">
+                          <span class="btn-icon">🔐</span>
+                          <span class="btn-text">Inicia sesión para interactuar</span>
+                        </button>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+          
+          <button class="carousel-btn carousel-btn-right" onclick="scrollCarousel(this, 'right')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      <% else %>
+        <div class="empty-category">
+          <p>No hay reservas disponibles en esta categoría</p>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+<% else %>
+  <div class="empty-state">
+    <p>No hay reservas disponibles en este momento</p>
+  </div>
+<% end %>
+
+<script>
+  // mantiene el scroll del carousel (defensivo: no falla si no hay contenedor o tarjetas)
+  function scrollCarousel(button, direction) {
+    const container = button.parentElement && button.parentElement.querySelector('.reservations-carousel');
+    if (!container) return; // nada que hacer
+    const card = container.querySelector('.reservation-card-carousel') || container.querySelector('.reservation-card');
+    if (!card) return;
+    const cardWidth = card.offsetWidth || 300;
+    const scrollAmount = cardWidth * 2; // Scroll 2 cards at a time
+
+    container.scrollBy({
+      left: direction === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth'
+    });
+  }
+</script>
+
+<script>
+  function initReservationCardLinks(root = document) {
+    root.querySelectorAll('.reservation-card-carousel[data-href]').forEach(function(card) {
+      if (card.dataset._linkInit) return;
+      const url = card.dataset.href;
+      if (!url) return;
+      card.style.cursor = 'pointer';
+      card.setAttribute('tabindex', '0');
+
+      function shouldIgnoreEvent(target) {
+        return !!target.closest('button, a, input, textarea, select, label, form');
+      }
+
+      const onClick = function(e) {
+        if (shouldIgnoreEvent(e.target)) return;
+        window.location.href = url;
+      };
+
+      const onKeydown = function(e) {
+        if ((e.key === 'Enter' || e.key === ' ') && !shouldIgnoreEvent(e.target)) {
+          e.preventDefault();
+          window.location.href = url;
+        }
+      };
+
+      card.addEventListener('click', onClick);
+      card.addEventListener('keydown', onKeydown);
+
+      card.querySelectorAll('button, a, input, textarea, select').forEach(function(el) {
+        el.addEventListener('click', function(ev) { ev.stopPropagation(); }, { passive: false });
+      });
+
+      card.dataset._linkInit = '1';
+    });
+  }
+
+  function initAllReservationCardFeatures() {
+    try {
+      initReservationCardLinks(document);
+    } catch (err) {
+      console.error('Error inicializando reservation-card links:', err);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initAllReservationCardFeatures);
+  document.addEventListener('turbo:load', initAllReservationCardFeatures);
+</script>
+
 <div id="myModal" class="modal">
   <div class="modal-content">
     <button id="closeModalBtn" class="close-button">
@@ -90,3 +317,4 @@
   </div>
 
 </div>
+
