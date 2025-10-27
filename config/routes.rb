@@ -1,10 +1,14 @@
 Rails.application.routes.draw do
+  get 'histories/index'
   get 'messages/create'
   get 'messages/_message_params'
   get 'chats/index'
   get 'chats/show'
   get 'chats/create'
-  
+  #history
+  resources :histories, only: [:index]
+
+
   #CHAT 
   resources :chats, only: [:index, :show, :create] do
     resources :messages, only: [:create]

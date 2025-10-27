@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_10_26_170210) do
+ActiveRecord::Schema[7.1].define(version: 2025_10_27_012137) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -31,6 +31,17 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_26_170210) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["id_user", "res_id"], name: "index_favorites_on_user_and_res", unique: true
+  end
+
+  create_table "histories", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name"
+    t.string "reservation_type"
+    t.date "start_date"
+    t.date "end_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_histories_on_user_id"
   end
 
   create_table "hosts", force: :cascade do |t|
@@ -58,6 +69,22 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_26_170210) do
     t.datetime "updated_at", null: false
     t.index ["chat_id"], name: "index_messages_on_chat_id"
     t.index ["sender_type", "sender_id"], name: "index_messages_on_sender"
+  end
+
+  create_table "reservation_histories", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "host_id", null: false
+    t.string "original_reservation_name"
+    t.string "reservation_type"
+    t.date "start_date"
+    t.date "end_date"
+    t.integer "price_at_time"
+    t.string "status_at_time"
+    t.datetime "action_taken_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["host_id"], name: "index_reservation_histories_on_host_id"
+    t.index ["user_id"], name: "index_reservation_histories_on_user_id"
   end
 
   create_table "reservations", force: :cascade do |t|
@@ -124,8 +151,11 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_26_170210) do
   add_foreign_key "chats", "users"
   add_foreign_key "favorites", "reservations", column: "res_id"
   add_foreign_key "favorites", "users", column: "id_user"
+  add_foreign_key "histories", "users"
   add_foreign_key "images", "reservations"
   add_foreign_key "messages", "chats"
+  add_foreign_key "reservation_histories", "hosts"
+  add_foreign_key "reservation_histories", "users"
   add_foreign_key "reservations", "hosts"
   add_foreign_key "review_hosts", "hosts"
   add_foreign_key "review_hosts", "users"

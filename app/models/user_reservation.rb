@@ -6,4 +6,18 @@ class UserReservation < ApplicationRecord
   scope :pending, -> { where(status: "pending") }
 
   validates :status, presence: true
+  after_create :add_to_history
+
+  private
+
+  def add_to_history
+    History.create!(
+      user: user,
+      name: reservation.name,
+      reservation_type: reservation.reservation_type,
+      start_date: reservation.start_date,
+      end_date: reservation.end_date
+    )
+  end
 end
+

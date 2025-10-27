@@ -1,0 +1,27 @@
+<h1>Historial de Reservas</h1>
+
+<% if @histories.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @histories.each do |h| %>
+        <tr>
+          <td><%= h.name %></td>
+          <td><%= h.reservation_type %></td>
+          <td><%= h.start_date.strftime('%d-%m-%Y') %></td>
+          <td><%= h.end_date.strftime('%d-%m-%Y') %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No tienes reservas en tu historial.</p>
+<% end %>
+

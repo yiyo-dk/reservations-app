@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+  #History
+  has_many :histories, dependent: :destroy
   #CHAT
   has_many :chats, dependent: :destroy
   has_many :messages, as: :sender
