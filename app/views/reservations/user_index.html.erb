@@ -22,12 +22,6 @@
           <%# Sección de Acciones %>
           <div class="mt-4 pt-4 border-t border-gray-100 space-y-2">
 
-            <%# Botón de Chat %>
-            <%= button_to "Contactar Host",
-                          chats_path(chat: { reservation_id: reservation.id, user_id: current_user.id }),
-                          method: :post,
-                          class: "bg-indigo-600 text-white px-3 py-2 rounded hover:bg-indigo-700 w-full font-semibold" %>
-
             <%# Formulario inline para reagendar fechas %>
             <% if reservation.disponible_status? && current_user %>
               <%= form_with model: reservation,
