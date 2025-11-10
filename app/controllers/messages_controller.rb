@@ -19,7 +19,9 @@ class MessagesController < ApplicationController
       redirect_to chat_path(@chat), status: :see_other, notice: "Mensaje enviado."
     else
       # Manejo de errores (puedes enviar un Turbo Stream para mostrar errores)
-      render turbo_stream: turbo_stream.replace("message_form", partial: "messages/form", locals: { chat: @chat, message: @message }), status: :unprocessable_entity
+      render turbo_stream: turbo_stream.replace("message_form", partial: "messages/form",
+       locals: { chat: @chat, message: @message }), 
+             status: :unprocessable_entity
     end
   end
 

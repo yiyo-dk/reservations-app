@@ -71,22 +71,6 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_27_012137) do
     t.index ["sender_type", "sender_id"], name: "index_messages_on_sender"
   end
 
-  create_table "reservation_histories", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "host_id", null: false
-    t.string "original_reservation_name"
-    t.string "reservation_type"
-    t.date "start_date"
-    t.date "end_date"
-    t.integer "price_at_time"
-    t.string "status_at_time"
-    t.datetime "action_taken_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["host_id"], name: "index_reservation_histories_on_host_id"
-    t.index ["user_id"], name: "index_reservation_histories_on_user_id"
-  end
-
   create_table "reservations", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -154,8 +138,6 @@ ActiveRecord::Schema[7.1].define(version: 2025_10_27_012137) do
   add_foreign_key "histories", "users"
   add_foreign_key "images", "reservations"
   add_foreign_key "messages", "chats"
-  add_foreign_key "reservation_histories", "hosts"
-  add_foreign_key "reservation_histories", "users"
   add_foreign_key "reservations", "hosts"
   add_foreign_key "review_hosts", "hosts"
   add_foreign_key "review_hosts", "users"

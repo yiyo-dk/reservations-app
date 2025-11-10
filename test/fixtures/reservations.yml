@@ -4,6 +4,9 @@ one:
   name: Super ejercicio
   description: para hacer super ejercicio
   status: disponible
+  reservation_type: fuerza
+  start_date: 2024-07-01
+  end_date: 2024-07-10
   capacity: 1
   location: micasa
   price: 100
@@ -13,6 +16,9 @@ two:
   name: karate cerdo
   description: para hacer karate como un cerdo
   status: disponible
+  reservation_type: fuerza
+  start_date: 2024-07-01
+  end_date: 2024-07-10
   capacity: 1
   location: el campo
   price: 1001
