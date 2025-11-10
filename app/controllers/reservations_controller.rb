@@ -87,8 +87,7 @@ class ReservationsController < ApplicationController
     @user_reservation = UserReservation.find_by(id: params[:user_reservation_id])
 
     if @user_reservation.nil?
-      redirect_to host_reservations_path, alert: "No se encontró la reserva."
-      return
+      return head :not_found
     end
 
     if @user_reservation.update(status: "cancelled")
@@ -106,8 +105,8 @@ class ReservationsController < ApplicationController
     # Cargar la reserva según el tipo de usuario
     if current_user
       @reservation = current_user.reservations.find(params[:id])
-     else
-       redirect_to root_path, alert: "Debes iniciar sesión para actualizar la reserva"
+    else
+      redirect_to root_path, alert: "Debes iniciar sesión para actualizar la reserva"
       return
     end
 
