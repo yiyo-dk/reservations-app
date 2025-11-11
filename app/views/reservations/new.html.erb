@@ -50,11 +50,6 @@
     <%= f.text_area :more_info, rows: 4, class: "mt-1 block w-full border rounded-md p-2" %>
   </div>
 
-  <div class="mb-4">
-    <%= f.label :price, "Precio", class: "block font-medium text-gray-700" %>
-    <%= f.number_field :price, step: 1, class: "mt-1 block w-full border rounded-md p-2" %>
-  </div>
-
   <!-- Host se asigna automáticamente -->
   <%= f.hidden_field :host_id, value: current_host.id %>
   <%= link_to "Volver", host_reservations_path, class: "bg-gray-400 text-white px-4 py-2 rounded-lg hover:bg-gray-500 inline-block text-center" %>

@@ -1,7 +1,6 @@
 <h2>Detalles de la reserva</h2>
 <div class ="reservation-details">
 <p><strong>Nombre:</strong> <%= @reservation&.name || "Sin nombre" %></p>
-<p><strong>Precio:</strong> <%= number_to_currency(@reservation&.price || 0) %></p>
 <p><strong>Capacidad:</strong> <%= @reservation&.capacity || "N/A" %></p>
 <p><strong>Tipo:</strong> <%= @reservation&.reservation_type || "N/A" %></p>
 <p><strong>Fechas:</strong> <%= @reservation&.start_date %> — <%= @reservation&.end_date %></p>

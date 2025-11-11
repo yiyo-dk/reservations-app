@@ -6,7 +6,6 @@
       <%= image_tag "default-image.png", alt: "Imagen por defecto" %>
     <% end %>
     <h2><%= @reservation.name %></h2>
-    <p><strong>Precio:</strong> <%= number_to_currency(@reservation.price) %></p>
     <p><strong>Capacidad:</strong> <%= @reservation.capacity %> personas</p>
     <p><strong>Estado:</strong> <%= @reservation.status %></p>
   </div>

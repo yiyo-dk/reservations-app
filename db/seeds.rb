@@ -91,7 +91,6 @@ reservations_data = [
   {
     name: "Pesas Libre - Nivel Intermedio",
     description: "Entrenamiento con pesas libres enfocado en técnica y progresión. Incluye barras, mancuernas y kettlebells.",
-    price: 18000,
     location: "PowerGym Las Condes",
     status: "disponible",
     capacity: 12,
@@ -104,7 +103,6 @@ reservations_data = [
   {
     name: "Powerlifting Competencia",
     description: "Entrenamiento especializado en los tres levantamientos: sentadilla, press de banca y peso muerto.",
-    price: 25000,
     location: "Iron Temple Vitacura",
     status: "disponible",
     capacity: 8,
@@ -117,7 +115,6 @@ reservations_data = [
   {
     name: "Bodybuilding Hipertrofia",
     description: "Rutina enfocada en ganancia muscular con técnicas de intensidad avanzadas.",
-    price: 20000,
     location: "Muscle Factory Providencia",
     status: "disponible",
     capacity: 10,
@@ -130,7 +127,6 @@ reservations_data = [
   {
     name: "Fuerza Funcional",
     description: "Combinación de movimientos de fuerza aplicados a la vida diaria.",
-    price: 16000,
     location: "FitZone Ñuñoa",
     status: "disponible",
     capacity: 15,
@@ -143,7 +139,6 @@ reservations_data = [
   {
     name: "Strong Woman Training",
     description: "Entrenamiento de fuerza específicamente diseñado para mujeres.",
-    price: 19000,
     location: "PowerGym Las Condes",
     status: "disponible",
     capacity: 12,
@@ -156,7 +151,6 @@ reservations_data = [
   {
     name: "Entrenamiento con Bandas",
     description: "Uso de bandas elásticas para desarrollo de fuerza y movilidad.",
-    price: 14000,
     location: "FitZone Ñuñoa",
     status: "disponible",
     capacity: 18,
@@ -171,7 +165,6 @@ reservations_data = [
   {
     name: "Spinning Intensivo Matutino",
     description: "Clase grupal de ciclismo indoor con música motivadora y rutinas variadas. Quema hasta 600 calorías.",
-    price: 15000,
     location: "CycleHub Santiago Centro",
     status: "disponible",
     capacity: 25,
@@ -184,7 +177,6 @@ reservations_data = [
   {
     name: "HIIT Extremo 30 Minutos",
     description: "Entrenamiento de alta intensidad por intervalos. Máxima quema de calorías en mínimo tiempo.",
-    price: 17000,
     location: "Energy Gym Providencia",
     status: "disponible",
     capacity: 20,
@@ -197,7 +189,6 @@ reservations_data = [
   {
     name: "Running Club Urbano",
     description: "Grupo de running por las calles de Santiago. Diferentes ritmos según nivel.",
-    price: 8000,
     location: "Parque Forestal (Salida)",
     status: "disponible",
     capacity: 30,
@@ -210,7 +201,6 @@ reservations_data = [
   {
     name: "Remo Indoor Challenge",
     description: "Clase de remo en máquina Concept2. Trabajo cardio y fuerza combinados.",
-    price: 16000,
     location: "RowFit La Reina",
     status: "disponible",
     capacity: 16,
@@ -223,7 +213,6 @@ reservations_data = [
   {
     name: "Cardio Dance Fitness",
     description: "Cardio divertido con coreografías simples. Alta quema calórica.",
-    price: 13000,
     location: "DanceFit Maipú",
     status: "disponible",
     capacity: 35,
@@ -236,7 +225,6 @@ reservations_data = [
   {
     name: "Ciclismo de Ruta Grupal",
     description: "Salida en bicicleta de ruta. 40-60km según nivel del grupo.",
-    price: 5000,
     location: "Costanera Center (Salida)",
     status: "disponible",
     capacity: 25,
@@ -249,7 +237,6 @@ reservations_data = [
   {
     name: "Step Aeróbico Clásico",
     description: "Clase de step con coreografías y alto gasto calórico.",
-    price: 12000,
     location: "RetroFit Vitacura",
     status: "disponible",
     capacity: 22,
@@ -264,7 +251,6 @@ reservations_data = [
   {
     name: "Hatha Yoga Básico",
     description: "Introducción al Hatha Yoga: posturas fundamentales, respiración y relajación.",
-    price: 12000,
     location: "Sofia Yoga Studio Providencia",
     status: "disponible",
     capacity: 18,
@@ -277,7 +263,6 @@ reservations_data = [
   {
     name: "Vinyasa Flow Intenso",
     description: "Yoga dinámico con secuencias fluidas sincronizadas con respiración.",
-    price: 15000,
     location: "Flow Yoga Las Condes",
     status: "disponible",
     capacity: 16,
@@ -290,7 +275,6 @@ reservations_data = [
   {
     name: "Pilates Reformer Avanzado",
     description: "Clase en máquina reformer para fortalecer core y mejorar postura.",
-    price: 25000,
     location: "Pilates Pro Vitacura",
     status: "disponible",
     capacity: 8,
@@ -303,7 +287,6 @@ reservations_data = [
   {
     name: "Yin Yoga Restaurativo",
     description: "Práctica suave con posturas prolongadas para relajación profunda.",
-    price: 14000,
     location: "Zen Studio Ñuñoa",
     status: "disponible",
     capacity: 14,
@@ -316,7 +299,6 @@ reservations_data = [
   {
     name: "Yoga Prenatal",
     description: "Yoga seguro y beneficioso para embarazadas en cualquier trimestre.",
-    price: 16000,
     location: "Mamá Yoga Centro",
     status: "disponible",
     capacity: 10,
@@ -329,7 +311,6 @@ reservations_data = [
   {
     name: "Pilates Mat Principiantes",
     description: "Pilates en colchoneta para fortalecer y elongar sin máquinas.",
-    price: 11000,
     location: "Studio Balance Providencia",
     status: "disponible",
     capacity: 20,
@@ -342,7 +323,6 @@ reservations_data = [
   {
     name: "Ashtanga Yoga Serie Primaria",
     description: "Secuencia tradicional de Ashtanga. Práctica exigente y meditativa.",
-    price: 17000,
     location: "Ashtanga Santiago Centro",
     status: "disponible",
     capacity: 12,
@@ -357,7 +337,6 @@ reservations_data = [
   {
     name: "Boxeo Técnico",
     description: "Fundamentos de boxeo: jab, cross, uppercut, defensa. Trabajo de saco y guantes.",
-    price: 18000,
     location: "Fight Club Independencia",
     status: "disponible",
     capacity: 16,
@@ -370,7 +349,6 @@ reservations_data = [
   {
     name: "Muay Thai Tradicional",
     description: "Arte marcial tailandés: puños, codos, rodillas y patadas.",
-    price: 20000,
     location: "Thai Boxing Santiago",
     status: "disponible",
     capacity: 14,
@@ -383,7 +361,6 @@ reservations_data = [
   {
     name: "Kickboxing Fitness",
     description: "Combinación de boxeo y patadas con enfoque fitness. Alta quema calórica.",
-    price: 16000,
     location: "Kick Studio Providencia",
     status: "disponible",
     capacity: 20,
@@ -396,7 +373,6 @@ reservations_data = [
   {
     name: "Defensa Personal Femenina",
     description: "Técnicas prácticas de defensa personal para mujeres. Empoderamiento y seguridad.",
-    price: 17000,
     location: "SafeGirls Gym Las Condes",
     status: "disponible",
     capacity: 18,
@@ -409,7 +385,6 @@ reservations_data = [
   {
     name: "MMA Principiantes",
     description: "Introducción a las artes marciales mixtas. Striking y grappling básico.",
-    price: 22000,
     location: "MMA Chile La Florida",
     status: "disponible",
     capacity: 12,
@@ -422,7 +397,6 @@ reservations_data = [
   {
     name: "Jiu-Jitsu Brasileño (Gi)",
     description: "Arte marcial de sumisión y control. Técnica sobre fuerza.",
-    price: 21000,
     location: "Gracie BJJ Ñuñoa",
     status: "disponible",
     capacity: 16,
@@ -437,7 +411,6 @@ reservations_data = [
   {
     name: "CrossFit WOD Diario",
     description: "Workout of the Day variable. Alta intensidad, funcionalidad y comunidad.",
-    price: 19000,
     location: "CrossFit Santiago Box",
     status: "disponible",
     capacity: 18,
@@ -450,7 +423,6 @@ reservations_data = [
   {
     name: "TRX Suspension Training",
     description: "Entrenamiento en suspensión para todo el cuerpo usando peso corporal.",
-    price: 16000,
     location: "TRX Studio Vitacura",
     status: "disponible",
     capacity: 15,
@@ -463,7 +435,6 @@ reservations_data = [
   {
     name: "Boot Camp Outdoor",
     description: "Entrenamiento militar al aire libre. Ejercicios funcionales variados.",
-    price: 14000,
     location: "Parque Araucano",
     status: "disponible",
     capacity: 25,
@@ -476,7 +447,6 @@ reservations_data = [
   {
     name: "Calistenia Avanzada",
     description: "Dominadas, fondos, muscle-ups, planchas. Maestría del peso corporal.",
-    price: 17000,
     location: "BarZone Parque Quinta Normal",
     status: "disponible",
     capacity: 12,
@@ -489,7 +459,6 @@ reservations_data = [
   {
     name: "Functional HIIT Circuit",
     description: "Circuito de estaciones funcionales con trabajo por intervalos.",
-    price: 15000,
     location: "FunctionalFit Providencia",
     status: "disponible",
     capacity: 20,
@@ -502,7 +471,6 @@ reservations_data = [
   {
     name: "Olympic Lifting",
     description: "Levantamientos olímpicos: snatch y clean & jerk. Técnica y potencia.",
-    price: 23000,
     location: "Weightlifting Academy Las Condes",
     status: "disponible",
     capacity: 10,
@@ -515,7 +483,6 @@ reservations_data = [
   {
     name: "Kettlebell Warriors",
     description: "Entrenamiento completo con pesas rusas. Fuerza y cardio combinados.",
-    price: 16000,
     location: "KB Studio Ñuñoa",
     status: "disponible",
     capacity: 14,
@@ -530,7 +497,6 @@ reservations_data = [
   {
     name: "Zumba Party Weekend",
     description: "Baile fitness con ritmos latinos. Diversión garantizada y alta quema calórica.",
-    price: 11000,
     location: "Zumba Chile Santiago Centro",
     status: "disponible",
     capacity: 40,
@@ -543,7 +509,6 @@ reservations_data = [
   {
     name: "Salsa y Bachata Social",
     description: "Aprende pasos básicos de salsa y bachata en ambiente social.",
-    price: 13000,
     location: "SalsaViva Providencia",
     status: "disponible",
     capacity: 30,
@@ -556,7 +521,6 @@ reservations_data = [
   {
     name: "Reggaeton Fitness",
     description: "Coreografías de reggaeton con movimientos fitness. Pura energía.",
-    price: 12000,
     location: "Urban Dance Studio Maipú",
     status: "disponible",
     capacity: 35,
@@ -569,7 +533,6 @@ reservations_data = [
   {
     name: "Hip Hop Choreography",
     description: "Aprende coreografías de hip hop. Estilo urbano y actitud.",
-    price: 14000,
     location: "StreetDance Academy Ñuñoa",
     status: "disponible",
     capacity: 25,
@@ -582,7 +545,6 @@ reservations_data = [
   {
     name: "Bailoterapia Mix",
     description: "Mezcla de todos los ritmos: salsa, pop, reggaeton, cumbia. Diversión pura.",
-    price: 10000,
     location: "DanceFit La Florida",
     status: "disponible",
     capacity: 45,
@@ -595,7 +557,6 @@ reservations_data = [
   {
     name: "Kpop Dance Class",
     description: "Aprende coreografías de tus grupos favoritos de Kpop.",
-    price: 13000,
     location: "Kpop Dance Chile Providencia",
     status: "disponible",
     capacity: 30,
@@ -610,7 +571,6 @@ reservations_data = [
   {
     name: "Natación Adultos Principiantes",
     description: "Clases de natación para adultos sin experiencia. Método progresivo.",
-    price: 22000,
     location: "Piscina Temperada Ñuñoa",
     status: "disponible",
     capacity: 12,
@@ -623,7 +583,6 @@ reservations_data = [
   {
     name: "Aquagym Intenso",
     description: "Gimnasia acuática de alta intensidad. Bajo impacto articular.",
-    price: 15000,
     location: "AquaFit Center Providencia",
     status: "disponible",
     capacity: 25,
@@ -636,7 +595,6 @@ reservations_data = [
   {
     name: "Natación Técnica - Perfeccionamiento",
     description: "Mejora tu técnica en los cuatro estilos. Para nadadores intermedios.",
-    price: 24000,
     location: "Club Natación Las Condes",
     status: "disponible",
     capacity: 10,
@@ -649,7 +607,6 @@ reservations_data = [
   {
     name: "Aqua Zumba",
     description: "Zumba en el agua. Diversión y ejercicio con bajo impacto.",
-    price: 14000,
     location: "Piscina Municipal La Reina",
     status: "disponible",
     capacity: 30,
@@ -662,7 +619,6 @@ reservations_data = [
   {
     name: "Hidroginástica Tercera Edad",
     description: "Ejercicio acuático suave diseñado para adultos mayores.",
-    price: 13000,
     location: "Piscina Senior Vitacura",
     status: "disponible",
     capacity: 20,
@@ -675,7 +631,6 @@ reservations_data = [
   {
     name: "Aqua Running",
     description: "Correr en agua profunda con chaleco de flotación. Cero impacto.",
-    price: 17000,
     location: "DeepWater Training Maipú",
     status: "disponible",
     capacity: 15,
@@ -690,7 +645,6 @@ reservations_data = [
   {
     name: "Meditación Mindfulness",
     description: "Práctica de meditación guiada para reducir estrés y mejorar concentración.",
-    price: 10000,
     location: "Zen Center Santiago",
     status: "disponible",
     capacity: 30,
@@ -703,7 +657,6 @@ reservations_data = [
   {
     name: "Masaje Terapéutico Deportivo",
     description: "Sesión individual de masaje para recuperación muscular.",
-    price: 35000,
     location: "Sports Therapy Vitacura",
     status: "disponible",
     capacity: 1,
@@ -716,7 +669,6 @@ reservations_data = [
   {
     name: "Stretching Profundo",
     description: "Clase de estiramientos prolongados para mejorar flexibilidad y relajación.",
-    price: 12000,
     location: "Flexibility Studio Providencia",
     status: "disponible",
     capacity: 20,
@@ -729,7 +681,6 @@ reservations_data = [
   {
     name: "Taller de Respiración",
     description: "Aprende técnicas de respiración para manejo de estrés y energía.",
-    price: 15000,
     location: "Breathwork Chile Las Condes",
     status: "disponible",
     capacity: 25,
@@ -742,7 +693,6 @@ reservations_data = [
   {
     name: "Yoga Nidra - Sueño Consciente",
     description: "Meditación guiada en posición horizontal. Relajación profunda.",
-    price: 13000,
     location: "Nidra Studio Ñuñoa",
     status: "disponible",
     capacity: 18,
@@ -755,7 +705,6 @@ reservations_data = [
   {
     name: "Foam Rolling & Movilidad",
     description: "Auto-masaje con rodillos y técnicas de movilidad articular.",
-    price: 11000,
     location: "Recovery Lab Maipú",
     status: "disponible",
     capacity: 16,
@@ -768,7 +717,6 @@ reservations_data = [
   {
     name: "Baño de Gong Sonoro",
     description: "Terapia de sonido con gongs y cuencos tibetanos. Experiencia única.",
-    price: 18000,
     location: "Sound Healing Santiago Centro",
     status: "disponible",
     capacity: 20,
@@ -938,7 +886,6 @@ reservations_data = [
   {
     name: "Spinning Intensivo Matutino",
     description: "Clase grupal de ciclismo indoor con música motivadora y rutinas variadas. Ideal para quemar calorías y mejorar resistencia cardiovascular.",
-    price: 15000,
     location: "Gimnasio SportLife Las Condes",
     status: "disponible",
     capacity: 20,
@@ -951,7 +898,6 @@ reservations_data = [
   {
     name: "Entrenamiento Personal Premium",
     description: "Sesión personalizada con coach certificado, incluye plan nutricional y evaluación física completa.",
-    price: 45000,
     location: "Energy Fitness Club Providencia",
     status: "disponible",
     capacity: 1,
@@ -964,7 +910,6 @@ reservations_data = [
   {
     name: "Boot Camp Outdoor Semanal",
     description: "Entrenamiento militar intensivo con ejercicios funcionales al aire libre durante toda la semana.",
-    price: 80000,
     location: "Parque Araucano Las Condes",
     status: "disponible",
     capacity: 15,
@@ -977,7 +922,6 @@ reservations_data = [
   {
     name: "Funcional Vespertino",
     description: "Entrenamiento funcional mixto con pesas rusas, bandas y peso corporal.",
-    price: 18000,
     location: "Energy Fitness Club Providencia",
     status: "disponible",
     capacity: 12,
@@ -990,7 +934,6 @@ reservations_data = [
   {
     name: "Stretching y Movilidad",
     description: "Clase enfocada en flexibilidad, movilidad articular y prevención de lesiones.",
-    price: 12000,
     location: "Energy Fitness Club Providencia",
     status: "pausada",
     capacity: 15,
@@ -1005,7 +948,6 @@ reservations_data = [
   {
     name: "Yoga Flow Multinivel",
     description: "Clase de yoga para todos los niveles con enfoque en respiración, flexibilidad y consciencia corporal.",
-    price: 12000,
     location: "Wellness Center Vitacura",
     status: "disponible",
     capacity: 18,
@@ -1018,7 +960,6 @@ reservations_data = [
   {
     name: "Pilates Reformer Avanzado",
     description: "Clase en máquina reformer para fortalecer y tonificar con énfasis en core y postura.",
-    price: 25000,
     location: "Body Tech La Dehesa",
     status: "disponible",
     capacity: 8,
@@ -1031,7 +972,6 @@ reservations_data = [
   {
     name: "Zumba Party Weekend",
     description: "Baile fitness con ritmos latinos y ejercicios cardiovasculares. Diversión garantizada!",
-    price: 10000,
     location: "SmartFit Santiago Centro",
     status: "disponible",
     capacity: 30,
@@ -1044,7 +984,6 @@ reservations_data = [
   {
     name: "Meditación Mindfulness",
     description: "Sesión guiada de meditación para reducir el estrés, mejorar concentración y bienestar emocional.",
-    price: 8000,
     location: "Zen Fitness Center Macul",
     status: "disponible",
     capacity: 25,
@@ -1057,7 +996,6 @@ reservations_data = [
   {
     name: "Terapia de Masajes Deportivos",
     description: "Sesión individual de masaje terapéutico para recuperación muscular y alivio de tensiones.",
-    price: 35000,
     location: "Wellness Center Vitacura",
     status: "disponible",
     capacity: 1,
@@ -1072,7 +1010,6 @@ reservations_data = [
   {
     name: "Natación Adultos Principiantes",
     description: "Clases de natación para adultos sin experiencia previa. Método progresivo y personalizado.",
-    price: 22000,
     location: "Piscina Municipal Ñuñoa",
     status: "disponible",
     capacity: 10,
@@ -1085,7 +1022,6 @@ reservations_data = [
   {
     name: "Tenis Intermedio",
     description: "Clases técnicas de tenis para jugadores con nivel básico consolidado.",
-    price: 28000,
     location: "Club Deportivo Manquehue",
     status: "disponible",
     capacity: 6,
@@ -1098,7 +1034,6 @@ reservations_data = [
   {
     name: "Padel Principiantes",
     description: "Introducción al padel: técnicas básicas, reglas y práctica en cancha.",
-    price: 20000,
     location: "Padel Arena La Reina",
     status: "disponible",
     capacity: 8,
@@ -1111,7 +1046,6 @@ reservations_data = [
   {
     name: "Entrenamiento Funcional HIIT",
     description: "Entrenamiento de alta intensidad por intervalos. Quema grasa y mejora condición física.",
-    price: 16000,
     location: "Sports Academy Providencia",
     status: "disponible",
     capacity: 14,
@@ -1124,7 +1058,6 @@ reservations_data = [
   {
     name: "Running Club Mensual",
     description: "Grupo de entrenamiento de running con plan estructurado para mejorar tiempos y resistencia.",
-    price: 50000,
     location: "Parque Bicentenario Vitacura",
     status: "disponible",
     capacity: 20,
@@ -1139,7 +1072,6 @@ reservations_data = [
   {
     name: "CrossFit WOD Diario",
     description: "Entrenamiento funcional de alta intensidad con coach especializado. Workout of the Day variable.",
-    price: 18000,
     location: "CrossFit Pro Box La Florida",
     status: "disponible",
     capacity: 16,
@@ -1152,7 +1084,6 @@ reservations_data = [
   {
     name: "Olympic Lifting Técnico",
     description: "Clase especializada en levantamiento olímpico: snatch y clean & jerk. Técnica y potencia.",
-    price: 22000,
     location: "CrossFit Pro Box La Florida",
     status: "disponible",
     capacity: 10,
@@ -1165,7 +1096,6 @@ reservations_data = [
   {
     name: "Gymnastics & Skills",
     description: "Clase enfocada en habilidades gimnásticas: handstands, muscle-ups, pistols, etc.",
-    price: 20000,
     location: "CrossFit Pro Box La Florida",
     status: "disponible",
     capacity: 12,
@@ -1178,7 +1108,6 @@ reservations_data = [
   {
     name: "Open Gym - Acceso Libre",
     description: "Acceso libre al box para entrenar por tu cuenta. Equipamiento completo disponible.",
-    price: 12000,
     location: "CrossFit Pro Box La Florida",
     status: "disponible",
     capacity: 20,
@@ -1191,7 +1120,6 @@ reservations_data = [
   {
     name: "CrossFit Programa Competencia",
     description: "Programa intensivo de 3 meses para atletas que quieren competir. Incluye programación avanzada.",
-    price: 250000,
     location: "CrossFit Pro Box La Florida",
     status: "no_disponible",
     capacity: 8,
@@ -1206,7 +1134,6 @@ reservations_data = [
   {
     name: "Hatha Yoga Básico",
     description: "Introducción al Hatha Yoga: posturas fundamentales, respiración y relajación.",
-    price: 11000,
     location: "Sofia Yoga Studio Providencia",
     status: "disponible",
     capacity: 16,
@@ -1219,7 +1146,6 @@ reservations_data = [
   {
     name: "Vinyasa Flow Intenso",
     description: "Yoga dinámico con secuencias fluidas sincronizadas con respiración. Nivel intermedio-avanzado.",
-    price: 14000,
     location: "Sofia Yoga Studio Providencia",
     status: "disponible",
     capacity: 14,
@@ -1232,7 +1158,6 @@ reservations_data = [
   {
     name: "Yin Yoga Restaurativo",
     description: "Práctica suave y profunda con posturas prolongadas para relajación y flexibilidad profunda.",
-    price: 13000,
     location: "Sofia Yoga Studio Providencia",
     status: "disponible",
     capacity: 12,
@@ -1245,7 +1170,6 @@ reservations_data = [
   {
     name: "Yoga Prenatal",
     description: "Yoga especialmente diseñado para embarazadas. Seguro y beneficioso para mamá y bebé.",
-    price: 15000,
     location: "Sofia Yoga Studio Providencia",
     status: "disponible",
     capacity: 8,
@@ -1258,7 +1182,6 @@ reservations_data = [
   {
     name: "Meditación Guiada Semanal",
     description: "Programa semanal de meditación con diferentes técnicas: vipassana, mindfulness, visualización.",
-    price: 40000,
     location: "Sofia Yoga Studio Providencia",
     status: "disponible",
     capacity: 20,
@@ -1271,7 +1194,6 @@ reservations_data = [
   {
     name: "Retiro de Yoga Fin de Semana",
     description: "Retiro de 2 días en la montaña: yoga, meditación, comida vegetariana y naturaleza.",
-    price: 120000,
     location: "Cajón del Maipo",
     status: "disponible",
     capacity: 15,
@@ -1286,7 +1208,6 @@ reservations_data = [
   {
     name: "TRX Full Body",
     description: "Entrenamiento en suspensión para trabajar todo el cuerpo con peso corporal.",
-    price: 15000,
     location: "Anytime Fitness Maipú",
     status: "disponible",
     capacity: 10,
@@ -1299,7 +1220,6 @@ reservations_data = [
   {
     name: "Boxeo Técnico",
     description: "Técnicas de boxeo, trabajo de saco y guantes. Mejora coordinación y cardio.",
-    price: 17000,
     location: "Fight Club Gym Independencia",
     status: "disponible",
     capacity: 12,
@@ -1312,7 +1232,6 @@ reservations_data = [
   {
     name: "Stretching Post-Entreno",
     description: "Clase corta de estiramientos profundos ideal después de entrenar.",
-    price: 8000,
     location: "Energy Fitness Club Providencia",
     status: "disponible",
     capacity: 15,
@@ -1325,7 +1244,6 @@ reservations_data = [
   {
     name: "Calistenia Básica",
     description: "Entrenamiento con peso corporal: dominadas, fondos, planchas y progresiones.",
-    price: 14000,
     location: "Parque Quinta Normal",
     status: "disponible",
     capacity: 15,
@@ -1338,7 +1256,6 @@ reservations_data = [
   {
     name: "Ciclismo de Ruta Grupal",
     description: "Salida grupal en bicicleta de ruta. 40-60km según nivel del grupo.",
-    price: 5000,
     location: "Salida desde Costanera Center",
     status: "disponible",
     capacity: 25,
@@ -1351,7 +1268,6 @@ reservations_data = [
   {
     name: "Aquagym",
     description: "Gimnasia acuática de bajo impacto. Ideal para todas las edades.",
-    price: 13000,
     location: "Piscina Municipal Ñuñoa",
     status: "disponible",
     capacity: 20,
@@ -1364,7 +1280,6 @@ reservations_data = [
   {
     name: "Entrenamiento Embarazadas",
     description: "Ejercicios seguros y efectivos para mujeres embarazadas. Fortalece y prepara para el parto.",
-    price: 18000,
     location: "Wellness Center Vitacura",
     status: "disponible",
     capacity: 8,
@@ -1377,7 +1292,6 @@ reservations_data = [
   {
     name: "Defensa Personal Femenina",
     description: "Técnicas prácticas de defensa personal para mujeres. Empoderamiento y seguridad.",
-    price: 16000,
     location: "Fight Club Gym Independencia",
     status: "disponible",
     capacity: 15,
@@ -1390,7 +1304,6 @@ reservations_data = [
   {
     name: "Bailoterapia Mix",
     description: "Mezcla de ritmos: salsa, reggaeton, pop. Diversión y ejercicio cardiovascular.",
-    price: 10000,
     location: "SmartFit Santiago Centro",
     status: "disponible",
     capacity: 35,
@@ -1403,7 +1316,6 @@ reservations_data = [
   {
     name: "Escalada Indoor Principiantes",
     description: "Introducción a la escalada deportiva en muro artificial. Técnicas básicas y seguridad.",
-    price: 24000,
     location: "Rocódromo Vertigo Las Condes",
     status: "disponible",
     capacity: 10,

@@ -10,7 +10,7 @@
           <% else %>
             <%= image_tag "default-image.png" %>
           <% end %>
-          <%= Reservation.find(id).name %> — precio: <%= Reservation.find(id).price %>
+          <%= Reservation.find(id).name %>
         </li>
       <% end %>
     </ul>

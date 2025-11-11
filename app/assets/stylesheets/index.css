@@ -1,13 +1,13 @@
 .top-bar {
-  background-color: #1a1a2e;
-  border-bottom: 1px solid #2d2d44;
+  background-color: #4a4a60;
+  border-bottom: 1px solid #5a5a70;
   padding: 20px 40px;
   margin: 0cm;
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: sticky;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
 }
 
 .top-bar span {
@@ -17,13 +17,14 @@
 
 /* Logo OnlyFruits */
 .logo {
-  font-size: 2rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, #a855f7 0%, #d946ef 50%, #ec4899 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-image {
+  height: 120px;
+  width: auto;
+  object-fit: contain;
 }
 
 /* Buscador principal */
@@ -38,8 +39,8 @@
   border-radius: 8px 0 0 8px;
   border: none;
   font-size: 1rem;
-  background: #23233a;
-  color: #f3f4f6;
+  background: #52526a;
+  color: #ffffff;
   outline: none;
   min-width: 260px;
 }
@@ -60,12 +61,32 @@
 .search-results {
   margin: 30px auto 20px auto;
   max-width: 1200px;
+  text-align: center;
 }
 .search-results h3 {
   color: #f3f4f6;
   font-size: 1.3rem;
   font-weight: 700;
   margin-bottom: 18px;
+}
+.btn-clear-filter {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  text-decoration: none;
+}
+.btn-clear-filter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
 }
 
 /* Contenedor de botones de autenticación */
@@ -74,6 +95,8 @@
   flex-direction: column;
   gap: 10px;
   align-items: flex-end;
+  /* Asegura que ambos botones tengan el mismo ancho y que el texto no haga wrap */
+  width: 320px;
 }
 
 /* Estilos para botones de autenticación */
@@ -88,9 +111,17 @@
   background: linear-gradient(135deg, #6b46c1 0%, #8b5cf6 100%);
   color: white;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex; /* Asegura mismo alto entre <button> y <a> */
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  box-sizing: border-box;
   min-width: 200px;
+  width: 100%;
+  white-space: nowrap; /* Evita salto de línea para mantener misma altura */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .btn-auth:hover {
@@ -159,7 +190,7 @@
 
 .modal-content {
   position: relative;
-  background: #1a1a2e;
+  background: #4a4a60;
   padding: 2rem;
   border-radius: 10px;
   width: 400px;
@@ -251,7 +282,7 @@
   position: absolute;
   top: 110%;
   right: 0; 
-  background: #1a1a2e;
+  background: #4a4a60;
   padding: 2rem;
   border-radius: 10px;
   width: 400px;
@@ -259,7 +290,7 @@
   opacity: 0;
   transition: opacity 0.3s;
   z-index: 1000;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .shopping-cart.show {

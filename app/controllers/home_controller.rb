@@ -2,22 +2,26 @@
 class HomeController < ApplicationController
   def index
     @searching = false
-    @search_results = []
+    @search_query = nil
     @search_error = nil
     begin
       if params[:q].present?
         @searching = true
-        query = params[:q].strip
-        if query.blank?
+        @search_query = params[:q].strip
+        if @search_query.blank?
           @search_error = "Debes ingresar una búsqueda válida"
+          @reservations = Reservation.where(status: 'disponible')
         else
-          @search_results = Reservation.where(status: 'disponible').where("name ILIKE ?", "%#{query}%")
-          if @search_results.empty?
-            @search_error = nil # Se maneja en la vista
+          # Filtrar reservas por nombre que coincidan con la búsqueda
+          @reservations = Reservation.where(status: 'disponible').where("name ILIKE ?", "%#{@search_query}%")
+          if @reservations.empty?
+            @search_error = "No se encontraron coincidencias para '#{@search_query}'"
           end
         end
+      else
+        @reservations = Reservation.where(status: 'disponible')
       end
-      @reservations = Reservation.where(status: 'disponible')
+      # Agrupar por categoría (filtrará automáticamente si hay búsqueda)
       @reservations_by_category = @reservations.group_by(&:reservation_type).sort
     rescue StandardError
       if @searching

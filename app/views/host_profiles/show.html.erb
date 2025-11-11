@@ -24,7 +24,6 @@
           <div class="p-4 reservation-details">
             <h3 class="text-xl font-bold mb-2"><%= r.name %></h3>
             <p class="text-gray-600">Capacidad: <%= r.capacity %> personas</p>
-            <p class="text-lg font-semibold text-gray-800 price">$<%= number_with_delimiter(r.price, delimiter: ".") %></p>
 
             <%= form_with model: r, url: reservation_path(r), method: :patch, local: true, class: "flex items-center gap-2 mt-4" do |f| %>
               <%= f.select :status, 

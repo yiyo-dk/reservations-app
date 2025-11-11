@@ -1,6 +1,8 @@
 <%# Top bar %>
 <div class="top-bar">
-  <div class="logo">OnlyFruits</div>
+  <div class="logo">
+    <%= image_tag "logo-onlyfruits.png", alt: "OnlyFruits", class: "logo-image" %>
+  </div>
   <% if current_user %>
   <span>Bienvenido <%= current_user.username %></span>
   <div class="button-group">
@@ -68,78 +70,23 @@
   <% end %>
 </div>
 
-<!-- Mostrar reservas agrupadas por categoría -->
-<% if @reservations_by_category.any? %>
-
-<% if defined?(@search_results) && @searching %>
+<!-- Mensaje informativo de búsqueda -->
+<% if @searching && @search_query.present? %>
   <% if @search_error %>
-    <div class="error-message"><%= @search_error %></div>
-  <% elsif @search_results.any? %>
-    <div class="search-results">
-      <h3>Resultados de búsqueda:</h3>
-      <div class="reservations-grid">
-        <% @search_results.each do |reservation| %>
-          <div class="reservation-card-carousel" data-href="<%= detailed_info_reservation_path(reservation) %>">
-            <div class="reservation-image-carousel">
-              <% if reservation.images.any? %>
-                <%= image_tag reservation.images.first.url %>
-              <% else %>
-                <%= image_tag "default-image.png" %>
-              <% end %>
-            </div>
-            <div class="reservation-details-carousel">
-              <h4><%= reservation.name %></h4>
-              <p><%= reservation.more_info %></p>
-              <p class="location">Ubicación: <%= reservation.location %></p>
-              <p class="capacity">Capacidad: <%= reservation.capacity %></p>
-              <p class="host">Por <%= reservation.host&.hostname %></p>
-              <div class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></div>
-              <div class="buttons-carousel">
-                <% if current_user %>
-                  <%= button_to add_item_shopping_cart_path,
-                        method: :post,
-                        params: { reservation_id: reservation.id },
-                        form: { data: { turbo_stream: true } },
-                        class: "btn-add-cart",
-                        title: "Agregar al carrito" do %>
-                    <span class="btn-icon">🛒</span>
-                    <span class="btn-text">Carrito</span>
-                  <% end %>
-
-                  <%= button_to reserve_reservation_path(reservation), method: :get, class: "btn-reserve-now" do %>
-                  <span class="btn-icon">⚡</span>
-                  <span class="btn-text">Reservar</span>
-                  <% end %>
-
-                  <%= button_to favorites_path,
-                        method: :post,
-                        params: { reservation_id: reservation.id },
-                        class: "btn-add-favorite",
-                        title: "Agregar a favoritos" do %>
-                    <span class="btn-icon">❤️</span>
-                    <span class="btn-text">Favoritos</span>
-                  <% end %>
-
-                  <%= link_to new_reservation_review_path(reservation), class: "btn-add-review", title: "Crear reseña" do %>
-                    <span class="btn-icon">⭐</span>
-                    <span class="btn-text">Reseña</span>
-                  <% end %>
-                <% else %>
-                  <button class="btn-open-login" id="openModalBtnSmall">
-                    <span class="btn-icon">🔐</span>
-                    <span class="btn-text">Inicia sesión para interactuar</span>
-                  </button>
-                <% end %>
-              </div>
-            </div>
-          </div>
-        <% end %>
-      </div>
+    <div class="error-message">
+      <%= @search_error %>
+      <%= link_to "Borrar filtro", root_path, class: "btn-clear-filter" %>
     </div>
   <% else %>
-    <div class="error-message">No se encontraron coincidencias</div>
+    <div class="search-results">
+      <h3>Mostrando resultados para: "<%= @search_query %>"</h3>
+      <%= link_to "Borrar filtro", root_path, class: "btn-clear-filter" %>
+    </div>
   <% end %>
 <% end %>
+
+<!-- Mostrar reservas agrupadas por categoría (filtradas si hay búsqueda) -->
+<% if @reservations_by_category.any? %>
   <% @reservations_by_category.each do |category, reservations| %>
     <div class="category-section">
       <div class="category-header">
@@ -182,7 +129,6 @@
                     <p class="location"><i><%= reservation.location %></i></p>
                     <p class="capacity">👥 <%= reservation.capacity %> personas</p>
                     <p class="host">Por <%= reservation.host.hostname %></p>
-                    <p class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></p>
                     <div class="buttons-carousel">
                       <% if current_user %>
                         <%= button_to add_item_shopping_cart_path, method: :post, params: { reservation_id: reservation.id }, class: "btn-add-cart", title: "Agregar al carrito" do %>

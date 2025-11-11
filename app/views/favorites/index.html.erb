@@ -24,7 +24,6 @@
             <p class="location"><i><%= reservation.location %></i></p>
             <p class="capacity">👥 <%= reservation.capacity %> personas</p>
             <p class="host">Por <%= reservation.host.hostname %></p>
-            <p class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></p>
             <div class="buttons-carousel">
               <% if current_user %>
                   <%= button_to add_item_shopping_cart_path, method: :post, params: { reservation_id: reservation.id }, class: "btn-add-cart", title: "Agregar al carrito" do %>

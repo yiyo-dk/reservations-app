@@ -30,7 +30,7 @@ class Reservation < ApplicationRecord
   validates :status, presence: true
   validates :reservation_type, presence: true
   validate :dates_consistency
-  validates :capacity, :price, numericality: { only_integer: true }, allow_nil: true
+  validates :capacity, numericality: { only_integer: true }, allow_nil: true
 
   private
 
