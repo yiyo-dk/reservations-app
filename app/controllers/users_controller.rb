@@ -8,11 +8,17 @@ class UsersController < ApplicationController
   def create
     @user = User.new(user_params)
     if @user.save
+      session[:user_id] = @user.id
       flash[:alert] = "Usuario creado exitosamente."
       redirect_to root_path
     else
-      flash[:alert] = @user.errors.full_messages.join(", ")
-      redirect_to new_user_path
+      # Renderiza la vista de home con el modal abierto mostrando errores
+      @searching = false
+      @search_query = nil
+      @search_error = nil
+      @reservations = Reservation.where(status: 'disponible')
+      @reservations_by_category = @reservations.group_by(&:reservation_type).sort
+      render 'home/index', status: :unprocessable_entity
     end
   end
 

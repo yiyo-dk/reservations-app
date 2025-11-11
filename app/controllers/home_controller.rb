@@ -1,6 +1,7 @@
 
 class HomeController < ApplicationController
   def index
+    @user = User.new  # Para el formulario de registro
     @searching = false
     @search_query = nil
     @search_error = nil
