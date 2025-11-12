@@ -23,6 +23,12 @@ class ReservationsController < ApplicationController
   def create
     @reservation = current_host.reservations.build(reservation_params)
     if @reservation.save
+      # Crear imágenes si se proporcionaron URLs
+      if params[:reservation][:image_urls].present?
+        params[:reservation][:image_urls].reject(&:blank?).each do |url|
+          @reservation.images.create(url: url)
+        end
+      end
       redirect_to host_profile_path, notice: "Reserva creada correctamente"
     else
       render :new, status: :unprocessable_entity
