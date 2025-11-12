@@ -1,12 +1,17 @@
+<%# ---- LÍNEA MODIFICADA AQUÍ ---- %>
+<%# Añadimos un 'id' para que el create.turbo_stream.erb pueda resetearlo %>
 <%= form_with model: [chat, message],
               url: chat_messages_path(chat),
-              local: false do |form| %>
+              local: false, 
+              id: "new_message_form_#{chat.id}" do |form| 
+%>
   <div class="flex gap-2">
     <%= form.text_area :content,
         placeholder: "Tu mensaje...",
         class: "flex-1 rounded-md border-gray-300 focus:ring-indigo-500 focus:border-indigo-500",
         rows: 1,
-        required: true %>
+        required: true,
+        autofocus: true %> <%# Añadí autofocus para mejor UX %>
     <%= form.submit "Enviar", class: "px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700" %>
   </div>
 <% end %>

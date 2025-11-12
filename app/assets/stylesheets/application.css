@@ -23,7 +23,7 @@ body {
   color: #e5e7eb;
   min-height: 100vh;
 }
-
+/*Chat */
 
 
 /* Modo oscuro */
@@ -40,4 +40,11 @@ body {
 .carousel .slides > .slide { display: none; }
 .carousel .slides > .slide[data-active] { display: block; }
 .carousel img { max-width: 100%; height: auto; display: block; }
+/* app/assets/stylesheets/application.css */
 
+
+/* * AQUÍ es donde importas tus propios archivos
+ * para que Tailwind también los procese.
+ */
+@import "chat"; 
+/* @import "otro_archivo_tuyo"; */

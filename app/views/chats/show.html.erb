@@ -3,21 +3,22 @@
     
     <div class="px-6 py-4 border-b text-center">
       <h1 class="text-lg font-semibold">Reserva: <%= @chat.reservation.name %></h1>
-      <h2 class="text-md text-gray-700">
-        Conversando con:
-        <span class="font-semibold text-indigo-600">
-          <%= current_host ? @chat.user.username : @chat.host.hostname %>
-        </span>
-      </h2>
-      <%= link_to "Volver a Mis Reservas",
-          current_host ? host_reservations_path : user_reservations_path,
-          class: "text-sm text-blue-600 hover:underline" %>
     </div>
 
-    <div id="<%= dom_id(@chat, :messages) %>" class="flex-1 p-4 overflow-y-auto bg-gray-50">
+    <%# ---- LÍNEAS MODIFICADAS AQUÍ ---- %>
+    <% current_sender = current_host || current_user %>
+    <div id="<%= dom_id(@chat, :messages) %>" 
+         class="flex-1 p-4 overflow-y-auto bg-gray-50 space-y-4 **flex flex-col**"
+         data-controller="scroll chat-styling"
+         data-action="turbo:after-stream-render->scroll#onMessageAdded turbo:after-stream-render->chat-styling#styleMessages"
+         data-chat-styling-current-sender-id-value="<%= current_sender.id %>"
+         data-chat-styling-current-sender-type-value="<%= current_sender.class.name %>">
+      <%# ------------------------------- %>
+
       <%= turbo_stream_from @chat %>
       <% if @messages.any? %>
-        <%= render @messages, current_user: (current_host || current_user) %>
+        <%# 'render @messages' usará el _message.html.erb de arriba %>
+        <%= render @messages %>
       <% else %>
         <p class="text-center text-gray-500">No hay mensajes todavía.</p>
       <% end %>

@@ -1,7 +1,11 @@
-<div id="<%= dom_id(message) %>" class="message <%= message_css(message) %>">
-  <p>
-    <strong><%= message.sender_name %>:</strong>
-    <%= message.content %>
-  </p>
-  <small><%= message.created_at.strftime("%H:%M") %></small>
+<%# Ya no llamamos a message_css. 
+   En su lugar, añadimos data-attributes con la info del remitente %>
+<div id="<%= dom_id(message) %>" 
+     class="message p-3 rounded-lg max-w-xs" 
+     data-sender-id="<%= message.sender_id %>"
+     data-sender-type="<%= message.sender.class.name %>">
+  
+  <p class="font-semibold text-sm mb-1"><%= message.sender_name %></p>
+  <p class="text-base"><%= message.content %></p>
+  <small class="text-xs text-gray-500"><%= message.created_at.strftime("%H:%M") %></small>
 </div>
