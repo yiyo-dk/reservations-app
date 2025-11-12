@@ -2,7 +2,13 @@ module MessagesHelper
   def message_class(message, current_user)
     message.sender == current_user ? "message-sent" : "message-received"
   end
+  def message_css(message)
+    # Polimórfico:
+    message.sender.is_a?(Host) ? "message-sent" : "message-received"
 
+    # O con user/host directos:
+    # message.host_id.present? ? "message-sent" : "message-received"
+  end
   def message_sender_name(message)
     sender = message.sender
     return "Sistema" unless sender

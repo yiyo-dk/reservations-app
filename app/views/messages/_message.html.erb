@@ -1,6 +1,6 @@
-<div id="<%= dom_id(message) %>" class="message <%= message_class(message, current_user) %>">
+<div id="<%= dom_id(message) %>" class="message <%= message_css(message) %>">
   <p>
-    <strong><%= message_sender_name(message) %>:</strong>
+    <strong><%= message.sender_name %>:</strong>
     <%= message.content %>
   </p>
   <small><%= message.created_at.strftime("%H:%M") %></small>
