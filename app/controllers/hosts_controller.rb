@@ -9,8 +9,9 @@ class HostsController < ApplicationController
       session[:host_id] = @host.id  # lo logueamos automáticamente
       redirect_to reservations_path, notice: "Cuenta de host creada con éxito"
     else
-      flash.now[:alert] = "Hubo un error al crear la cuenta"
-      render :new, status: :unprocessable_entity
+      # Guardar errores en flash para mostrarlos en el modal
+      flash[:host_errors] = @host.errors.full_messages
+      redirect_to root_path(open_host_register: true)
     end
   end
 

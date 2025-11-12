@@ -57,7 +57,7 @@
 <% else %>
   <div class="auth-buttons">
     <button id="openModalBtn" class="btn-auth">Inicia Sesión/Regístrate</button>
-    <%= link_to "Soy Host", host_reservations_path, class: "btn-auth btn-host" %>
+    <button id="openHostModalBtn" class="btn-auth btn-host">Soy Host</button>
   </div>
 <% end %>
 
@@ -279,6 +279,20 @@
       <%= render 'users/form' %>
     </div>
   </div>
+</div>
 
+<div id="hostModal" class="modal">
+  <div class="modal-content">
+    <button id="closeHostModalBtn" class="close-button">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="times"><path fill="#6563FF" d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"></path>
+      </svg>
+    </button>
+    <div id="hostLoginForm">
+      <%= render 'host_sessions/form_login' %>
+    </div>
+    <div id="hostRegisterForm" style="display: none;">
+      <%= render 'hosts/form' %>
+    </div>
+  </div>
 </div>
 

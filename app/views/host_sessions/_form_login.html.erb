@@ -1,0 +1,26 @@
+<div class="auth-card">
+  <h2>Iniciar sesión como Host</h2>
+  
+  <% if flash[:alert] %>
+    <div class="login-error" style="display: block;">
+      <h3><%= flash[:alert] %></h3>
+    </div>
+  <% end %>
+  
+  <div id="hostLoginError" class="login-error" style="display: none;">
+    <h3>Ocurrió un error</h3>
+  </div>
+  
+  <%= form_with url: host_session_path, method: :post, data: { turbo: false } do |f| %>
+    <div>
+      <%= f.label :email, "Correo electrónico", class: "form-label" %>
+      <%= f.email_field :email, placeholder: "Email", class: "input-form" %>
+    </div>
+    <div>
+      <%= f.label :password, "Contraseña", class: "form-label" %>
+      <%= f.password_field :password, placeholder: "Contraseña", class: "input-form" %>
+    </div>
+    <%= f.submit "Iniciar sesión", class: "submit-form", id: "hostLoginButton" %>
+  <% end %>
+  <p class="auth-switch">¿No tienes una cuenta? <a href="#" id="showHostRegisterForm" class="auth-link">Regístrate aquí</a></p>
+</div>
