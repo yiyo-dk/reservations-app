@@ -112,8 +112,8 @@ class ReservationsController < ApplicationController
     # Cargar la reserva según el tipo de usuario
     if current_user
       @reservation = current_user.reservations.find(params[:id])
-     else
-       redirect_to root_path, alert: "Debes iniciar sesión para actualizar la reserva"
+    else
+      redirect_to root_path, alert: "Debes iniciar sesión para actualizar la reserva"
       return
     end
 
