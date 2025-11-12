@@ -6,7 +6,7 @@ class Chat < ApplicationRecord
 
   # Un chat tiene muchos mensajes
   has_many :messages, dependent: :destroy
-
+  #after_create_commit -> {broadcast_append_to chat}
   # Validar que solo se crea si el user está asociado a la reservation (Opcional, pero buena práctica)
   # validate :user_must_be_associated_with_reservation
 

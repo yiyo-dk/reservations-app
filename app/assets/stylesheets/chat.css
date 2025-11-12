@@ -1,0 +1,35 @@
+/* app/assets/stylesheets/chat.css */
+
+.message-sent {
+  /* Apariencia: Azul, texto blanco */
+  background-color: #4f46e5; /* Color similar a 'bg-indigo-600' */
+  color: white;
+  
+  /* Alineación: A la derecha */
+  align-self: flex-end; 
+  
+  /* Estilos base (puedes ajustarlos) */
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  max-width: 80%; /* Ocupa máximo el 80% del ancho */
+  word-wrap: break-word; /* Para que el texto no se salga */
+}
+
+.message-received {
+  /* Apariencia: Gris claro, texto oscuro */
+  background-color: #e5e7eb; /* Color similar a 'bg-gray-200' */
+  color: #111827; /* Color similar a 'text-gray-900' */
+  
+  /* Alineación: A la izquierda */
+  align-self: flex-start;
+  
+  /* Estilos base (puedes ajustarlos) */
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  max-width: 80%;
+  word-wrap: break-word;
+}
+#messages-container {
+  display: flex;
+  flex-direction: column;
+}

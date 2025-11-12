@@ -328,7 +328,7 @@ DEPENDENCIES
   pg (>= 1.4)
   puma (>= 5.0)
   rails (~> 7.1.5, >= 7.1.5.2)
-  redis (~> 5.2)
+  redis
   rubocop
   selenium-webdriver
   simplecov

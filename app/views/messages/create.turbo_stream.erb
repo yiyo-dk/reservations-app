@@ -1,0 +1,9 @@
+<%# 1. Añade el mensaje a la lista (para el remitente) %>
+<%= turbo_stream.append dom_id(@chat, :messages), 
+      partial: "messages/message", 
+      locals: { message: @message } %>
+
+<%# 2. Resetea el formulario (para el remitente) %>
+<%= turbo_stream.replace dom_id(@chat, "form"), 
+      partial: "messages/form", 
+      locals: { chat: @chat, message: Message.new } %>

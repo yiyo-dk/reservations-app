@@ -1,17 +1,51 @@
 class Message < ApplicationRecord
+  # == MÓDULOS INCLUIDOS ==
+
+  # (BORRAMOS LA LÍNEA 'include Turbo::Streams::Broadcasts' DE AQUÍ)
+  # (¡Generaba un conflicto!)
+
+  # ESTA ES LA ÚNICA QUE NECESITAMOS: Nos da acceso al helper 'dom_id'
+  include ActionView::RecordIdentifier 
+
+  # == RELACIONES ==
   belongs_to :chat
-  # Define el remitente como polimórfico (Host o User)
   belongs_to :sender, polymorphic: true
+  
+  # == VALIDACIONES ==
+  validates :content, presence: true 
+  
+  # == CALLBACK ==
+  # (Seguimos usando nuestro método explícito)
+  after_create_commit :broadcast_new_message
 
-  validates :content, presence: true
+  # == MÉTODOS DE INSTANCIA ==
+  def sender_name
+    case sender
+    when User then sender.username
+    when Host then sender.hostname
+    else "Anon"
+    end
+  end
+  
+  private
 
-  # Turbo Streams: Transmitir el nuevo mensaje al canal del chat
-  after_create_commit do
+  def broadcast_new_message
+    
+    # 1. Definimos el canal (El objeto Chat)
+    streamable = self.chat
+    
+    # 2. Definimos el ID del DIV
+    #    (Esto funciona gracias al 'include ActionView::RecordIdentifier')
+    target_div = dom_id(self.chat, :messages) 
+
+    # 3. Enviamos el broadcast
+    #    Esto ahora usará el 'broadcast_append_to' heredado
+    #    de ApplicationRecord, que SÍ funciona.
     broadcast_append_to(
-      self.chat, # El canal es el propio objeto Chat (usando su ID)
-      target: "chat_#{chat.id}_messages", # El ID del contenedor en el HTML
-      partial: "messages/message",
-      locals: { message: self, current_user: sender } # O el usuario actual para diferenciar
+      streamable,
+      target: target_div,            # Apunta a 'chat_1_messages'
+      partial: "messages/message",  # Renderiza este parcial
+      locals: { message: self }     # Pásale este mensaje al parcial
     )
   end
 end

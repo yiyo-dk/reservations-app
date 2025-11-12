@@ -1,16 +1,15 @@
-<%= form_with model: [chat, message], url: chat_messages_path(chat), data: { turbo: false, turbo_frame: "_top" } do |form| %>
-  <div>
-    <%= form.label :content, "Tu Mensaje" %>
-    <%= form.text_area :content, required: true %>
-  </div>
-  <% if message.errors.any? %>
-    <div style="color: red;">
-      <% message.errors.full_messages.each do |error| %>
-        <p><%= error %></p>
-      <% end %>
-    </div>
-  <% end %>
-  <div>
-    <%= form.submit "Enviar Mensaje" %>
+<%# CAMBIO: Añadimos un ID único al formulario %>
+<%= form_with model: [chat, message],
+              url: chat_messages_path(chat),
+              local: false,
+              id: dom_id(chat, "form") do |form| %>
+
+  <div class="flex gap-2">
+    <%= form.text_area :content,
+        placeholder: "Tu mensaje...",
+        class: "flex-1 rounded-md border-gray-300 focus:ring-indigo-500 focus:border-indigo-500",
+        rows: 1,
+        required: true %>
+    <%= form.submit "Enviar", class: "px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700" %>
   </div>
 <% end %>
