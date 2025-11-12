@@ -82,42 +82,16 @@
                 </p>
               </div>
 
-              <!-- Botones de acción -->
+              <!-- Botón de quitar favorito -->
               <% if current_user %>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 1rem;">
-                  <%= button_to add_item_shopping_cart_path, method: :post, params: { reservation_id: reservation.id }, 
-                      style: "background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.9rem; transition: all 0.3s ease;",
-                      onmouseover: "this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(102, 126, 234, 0.4)';",
-                      onmouseout: "this.style.transform='scale(1)'; this.style.boxShadow='none';",
-                      onclick: "event.stopPropagation();",
-                      title: "Agregar al carrito" do %>
-                    🛒 Carrito
-                  <% end %>
-
-                  <%= button_to reserve_reservation_path(reservation), method: :get,
-                      style: "background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.9rem; transition: all 0.3s ease;",
-                      onmouseover: "this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(245, 87, 108, 0.4)';",
-                      onmouseout: "this.style.transform='scale(1)'; this.style.boxShadow='none';",
-                      onclick: "event.stopPropagation();" do %>
-                    ⚡ Reservar
-                  <% end %>
-
+                <div style="margin-top: 1rem;">
                   <%= button_to favorite_path(fav), method: :delete,
-                      style: "background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.5); color: #fca5a5; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.9rem; transition: all 0.3s ease;",
-                      onmouseover: "this.style.background='rgba(239, 68, 68, 0.3)'; this.style.transform='scale(1.05)';",
+                      style: "width: 100%; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.5); color: #fca5a5; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; transition: all 0.3s ease;",
+                      onmouseover: "this.style.background='rgba(239, 68, 68, 0.3)'; this.style.transform='scale(1.02)';",
                       onmouseout: "this.style.background='rgba(239, 68, 68, 0.2)'; this.style.transform='scale(1)';",
                       onclick: "event.stopPropagation();",
                       title: "Quitar de favoritos" do %>
                     🗑️ Quitar
-                  <% end %>
-
-                  <%= link_to new_reservation_review_path(reservation),
-                      style: "background: rgba(251, 191, 36, 0.2); border: 1px solid rgba(251, 191, 36, 0.5); color: #fcd34d; padding: 10px; border-radius: 8px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.9rem; transition: all 0.3s ease;",
-                      onmouseover: "this.style.background='rgba(251, 191, 36, 0.3)'; this.style.transform='scale(1.05)';",
-                      onmouseout: "this.style.background='rgba(251, 191, 36, 0.2)'; this.style.transform='scale(1)';",
-                      onclick: "event.stopPropagation();",
-                      title: "Crear reseña" do %>
-                    ⭐ Reseña
                   <% end %>
                 </div>
               <% else %>

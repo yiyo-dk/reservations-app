@@ -347,18 +347,12 @@
               <% end %>
             </div>
 
-            <%# Botones de contacto y reseña %>
+            <%# Botón de contacto %>
             <div class="contact-section">
               <%= button_to "💬 Contactar Host",
                   chats_path(chat: { reservation_id: reservation.id, user_id: current_user.id }),
                   method: :post,
                   class: "btn-contact" %>
-              
-              <%= button_to "⭐ Reseñar al Host",
-                    new_host_review_host_path(reservation.host),
-                    method: :get,
-                    class: "btn-review",
-                    title: "Reseñar al host" %>
             </div>
           </div>
         </div>
