@@ -5,7 +5,8 @@ class Reservation < ApplicationRecord
 
   belongs_to :host, class_name: "Host"
   has_many :images, dependent: :destroy
-  has_many :reviews
+  has_many :reviews, dependent: :destroy
+  has_many :histories, dependent: :nullify
   has_many :user_reservations, dependent: :destroy
   has_many :users, through: :user_reservations
   # Favorited by users
@@ -30,7 +31,7 @@ class Reservation < ApplicationRecord
   validates :status, presence: true
   validates :reservation_type, presence: true
   validate :dates_consistency
-  validates :capacity, :price, numericality: { only_integer: true }, allow_nil: true
+  validates :capacity, numericality: { only_integer: true }, allow_nil: true
 
   private
 

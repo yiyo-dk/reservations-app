@@ -1,22 +1,303 @@
-<div class="checkout">
-  <% if @shopping_cart.blank? %>
-    <span>El carrito está vacío</span>
-  <% else %>
-    <ul>
-      <% @shopping_cart.each do |id, qty| %>
-        <li class="checkout-item">
-          <% if Reservation.find(id).images.any? %>
-            <%= image_tag Reservation.find(id).images.first.url %>
-          <% else %>
-            <%= image_tag "default-image.png" %>
-          <% end %>
-          <%= Reservation.find(id).name %> — precio: <%= Reservation.find(id).price %>
-        </li>
-      <% end %>
-    </ul>
-  <% end %>
+<style>
+  .checkout-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e1e3f 0%, #303063 100%);
+    padding: 40px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .checkout-header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+  }
+
+  .checkout-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .checkout-header p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .checkout-content {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .empty-cart {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 60px 40px;
+    text-align: center;
+    color: white;
+    border: 2px solid rgba(168, 85, 247, 0.3);
+  }
+
+  .empty-cart-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+  }
+
+  .empty-cart h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #a855f7;
+  }
+
+  .empty-cart p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 30px;
+  }
+
+  .reservations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+
+  .reservation-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(168, 85, 247, 0.2);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  .reservation-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 12px 48px rgba(168, 85, 247, 0.3);
+  }
+
+  .reservation-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .reservation-info {
+    padding: 20px;
+    color: white;
+  }
+
+  .reservation-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #a855f7;
+  }
+
+  .reservation-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .reservation-detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .reservation-detail-icon {
+    width: 20px;
+    text-align: center;
+  }
+
+  .checkout-summary {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 2px solid rgba(168, 85, 247, 0.3);
+    color: white;
+  }
+
+  .summary-header {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #a855f7;
+    text-align: center;
+  }
+
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 1.1rem;
+  }
+
+  .summary-item:last-child {
+    border-bottom: none;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #a855f7;
+  }
+
+  .checkout-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-checkout {
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-primary-checkout {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  .btn-primary-checkout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+  }
+
+  .btn-success-checkout {
+    background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+    color: white;
+  }
+
+  .btn-success-checkout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(168, 85, 247, 0.5);
+  }
+
+  @media (max-width: 768px) {
+    .checkout-header h1 {
+      font-size: 2rem;
+    }
+
+    .reservations-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .checkout-actions {
+      flex-direction: column;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<div class="checkout-container">
+  <div class="checkout-header">
+    <h1>🛒 Confirmar Reservas</h1>
+    <p>Revisa tu selección antes de confirmar</p>
+  </div>
+
+  <div class="checkout-content">
+    <% if @shopping_cart.blank? %>
+      <div class="empty-cart">
+        <div class="empty-cart-icon">🛒</div>
+        <h2>Tu carrito está vacío</h2>
+        <p>Aún no has agregado ninguna reserva al carrito</p>
+        <%= button_to "Explorar Actividades", root_path, method: :get, class: "btn-checkout btn-primary-checkout" %>
+      </div>
+    <% else %>
+      <div class="reservations-grid">
+        <% @shopping_cart.each do |id, qty| %>
+          <% reservation = Reservation.find(id) %>
+          <div class="reservation-card">
+            <% if reservation.images.any? %>
+              <%= image_tag reservation.images.first.url, class: "reservation-image", alt: reservation.name %>
+            <% else %>
+              <div class="reservation-image"></div>
+            <% end %>
+            <div class="reservation-info">
+              <div class="reservation-name"><%= reservation.name %></div>
+              <div class="reservation-details">
+                <% if reservation.location.present? %>
+                  <div class="reservation-detail">
+                    <span class="reservation-detail-icon">📍</span>
+                    <span><%= reservation.location %></span>
+                  </div>
+                <% end %>
+                <div class="reservation-detail">
+                  <span class="reservation-detail-icon">📅</span>
+                  <span>
+                    <% if reservation.start_date.present? %>
+                      <%= reservation.start_date.strftime("%d/%m/%Y") %>
+                      <% if reservation.end_date.present? && reservation.end_date != reservation.start_date %>
+                        - <%= reservation.end_date.strftime("%d/%m/%Y") %>
+                      <% end %>
+                    <% else %>
+                      Fecha a coordinar
+                    <% end %>
+                  </span>
+                </div>
+                <% if reservation.capacity.present? %>
+                  <div class="reservation-detail">
+                    <span class="reservation-detail-icon">👥</span>
+                    <span><%= reservation.capacity %> personas</span>
+                  </div>
+                <% end %>
+                <div class="reservation-detail">
+                  <span class="reservation-detail-icon">🏷️</span>
+                  <span><%= reservation.reservation_type&.humanize || "Sin categoría" %></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="checkout-summary">
+        <div class="summary-header">📋 Resumen de Reserva</div>
+        <div class="summary-item">
+          <span>Total de actividades:</span>
+          <span><%= @shopping_cart.count %></span>
+        </div>
+        <div class="summary-item">
+          <span>Total a reservar:</span>
+          <span><%= @shopping_cart.count %> <%= @shopping_cart.count == 1 ? 'actividad' : 'actividades' %></span>
+        </div>
+      </div>
+
+      <div class="checkout-actions">
+        <%= button_to root_path, method: :get, class: "btn-checkout btn-primary-checkout" do %>
+          <span>← Volver al inicio</span>
+        <% end %>
+        <%= button_to reserve_shopping_cart_reservations_path, method: :post, class: "btn-checkout btn-success-checkout" do %>
+          <span>✓ Confirmar Reservas</span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
 </div>
-<%= button_to "Volver al inicio", root_path, method: :get, class: "btn btn-primary" %>
-<% if not @shopping_cart.blank? %>
-  <%= button_to "Reservar", reserve_shopping_cart_reservations_path, method: :post, class: "btn btn-success" %>
-<% end %>

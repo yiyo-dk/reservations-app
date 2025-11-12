@@ -8,11 +8,17 @@ class UsersController < ApplicationController
   def create
     @user = User.new(user_params)
     if @user.save
+      session[:user_id] = @user.id
       flash[:alert] = "Usuario creado exitosamente."
       redirect_to root_path
     else
-      flash[:alert] = @user.errors.full_messages.join(", ")
-      redirect_to new_user_path
+      # Renderiza la vista de home con el modal abierto mostrando errores
+      @searching = false
+      @search_query = nil
+      @search_error = nil
+      @reservations = Reservation.where(status: 'disponible')
+      @reservations_by_category = @reservations.group_by(&:reservation_type).sort
+      render 'home/index', status: :unprocessable_entity
     end
   end
 
@@ -39,8 +45,11 @@ class UsersController < ApplicationController
 
   # Solo para edición, permitimos password opcional
   def user_params_edit
-    permitted = [:username, :email]
-    permitted << :password if params[:user][:password].present?
+    permitted = [:username, :email, :profile_picture_url]
+    if params[:user][:password].present?
+      permitted << :password
+      permitted << :password_confirmation
+    end
     params.require(:user).permit(permitted)
   end
 

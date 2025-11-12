@@ -1,27 +1,53 @@
-<div class="container mx-auto p-4">
-  <h1 class="text-2xl font-bold mb-4">Reseñar a <%= @host.hostname %></h1>
-  <div class="mb-4">
-    <%= link_to "Volver",
-          "javascript:history.back()",
-          class: "bg-gray-500 text-white px-3 py-2 rounded hover:bg-gray-600 font-semibold" %>
+<div style="min-height: 100vh; background-color: #303063; padding: 40px 20px;">
+  <div style="max-width: 700px; margin: 0 auto;">
+    <!-- Card principal con gradiente -->
+    <div class="auth-card" style="margin-bottom: 20px;">
+      <h2 style="color: #ffffff; font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; text-align: center;">
+        Reseñar a <%= @host.hostname %>
+      </h2>
+      <p style="text-align: center; color: #a0a0bb; margin-bottom: 2rem; font-size: 0.95rem;">
+        Comparte tu experiencia con este anfitrión
+      </p>
+
+      <%= form_with(model: [@host, @review_host], local: true) do |f| %>
+        <div style="margin-bottom: 1.5rem;">
+          <%= f.label :title, "Título de la reseña", class: "form-label" %>
+          <%= f.text_field :title, 
+              placeholder: "Ej: Excelente anfitrión, muy atento", 
+              class: "input-form",
+              style: "width: 100%; box-sizing: border-box;" %>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <%= f.label :description, "Descripción", class: "form-label" %>
+          <%= f.text_area :description, 
+              placeholder: "Cuéntanos sobre tu experiencia con este anfitrión...", 
+              class: "input-form",
+              rows: 6,
+              style: "width: 100%; box-sizing: border-box; resize: vertical; min-height: 120px;" %>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <%= f.label :rating, "Calificación (1-5 estrellas)", class: "form-label" %>
+          <div style="display: flex; align-items: center; gap: 15px;">
+            <%= f.number_field :rating, 
+                in: 1..5, 
+                class: "input-form",
+                style: "width: 100px; box-sizing: border-box; text-align: center; font-size: 1.2rem; font-weight: 600;" %>
+            <span style="color: #fbbf24; font-size: 1.5rem;">★</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 15px; justify-content: space-between;">
+          <%= link_to "Volver",
+                "javascript:history.back()",
+                class: "btn-clear-filter",
+                style: "flex: 1; text-align: center; padding: 14px 20px; margin: 0; display: inline-block; box-sizing: border-box;" %>
+          <%= f.submit "Enviar reseña", 
+              class: "submit-form",
+              style: "flex: 1; margin: 0;" %>
+        </div>
+      <% end %>
+    </div>
   </div>
-
-  <%= form_with(model: [@host, @review_host], local: true) do |f| %>
-    <div class="mb-2">
-      <%= f.label :title, class: "block font-semibold" %>
-      <%= f.text_field :title, class: "w-full border p-2 rounded" %>
-    </div>
-
-    <div class="mb-2">
-      <%= f.label :description, class: "block font-semibold" %>
-      <%= f.text_area :description, class: "w-full border p-2 rounded" %>
-    </div>
-
-    <div class="mb-4">
-      <%= f.label :rating, class: "block font-semibold" %>
-      <%= f.number_field :rating, in: 1..5, class: "w-24 border p-1 rounded" %>
-    </div>
-
-    <%= f.submit "Enviar reseña", class: "bg-yellow-500 text-white px-4 py-2 rounded" %>
-  <% end %>
 </div>

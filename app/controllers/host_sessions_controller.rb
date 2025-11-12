@@ -10,8 +10,8 @@ class HostSessionsController < ApplicationController
       session[:host_id] = host.id
       redirect_to host_profile_path, notice: "Sesión iniciada como host"
     else
-      flash.now[:alert] = "Correo o contraseña incorrectos"
-      render :new, status: :unprocessable_entity
+      flash[:host_login_error] = "Correo o contraseña incorrectos"
+      redirect_to root_path(open_host_login: true)
     end
   end
 

@@ -1,36 +1,4 @@
-<h2>Registro de Host</h2>
-
-<% if @host.errors.any? %>
-  <div class="bg-red-200 text-red-700 p-2 rounded mb-4">
-    <h3>Se encontraron <%= @host.errors.count %> errores:</h3>
-    <ul>
-      <% @host.errors.full_messages.each do |msg| %>
-        <li><%= msg %></li>
-      <% end %>
-    </ul>
-  </div>
-<% end %>
-
-<%= form_with model: @host, local: true do |f| %>
-  <div>
-    <%= f.label :hostname, "Nombre del host" %><br>
-    <%= f.text_field :hostname, required: true %>
-  </div>
-
-  <div>
-    <%= f.label :email, "Correo electrónico" %><br>
-    <%= f.email_field :email, required: true %>
-  </div>
-
-  <div>
-    <%= f.label :password, "Contraseña" %><br>
-    <%= f.password_field :password, required: true %>
-  </div>
-
-  <div>
-    <%= f.label :password_confirmation, "Confirmar contraseña" %><br>
-    <%= f.password_field :password_confirmation, required: true %>
-  </div>
-
-  <%= f.submit "Crear cuenta", class: "bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 mt-2" %>
-<% end %>
+<script>
+  // Redirigir a home con parámetro para abrir modal de host register
+  window.location.href = '/?open_host_register=true';
+</script>

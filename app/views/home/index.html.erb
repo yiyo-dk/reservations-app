@@ -1,20 +1,38 @@
 <%# Top bar %>
 <div class="top-bar">
-  <div class="logo">OnlyFruits</div>
+  <div class="logo">
+    <%= image_tag "logo-onlyfruits.png", alt: "OnlyFruits", class: "logo-image" %>
+  </div>
   <% if current_user %>
-  <span>Bienvenido <%= current_user.username %></span>
+  <div class="welcome-message">
+    <% if current_user.profile_picture_url.present? %>
+      <img src="<%= current_user.profile_picture_url %>" alt="Foto de perfil">
+    <% end %>
+    <span class="welcome-username">¡Bienvenido, <%= current_user.username %>!</span>
+  </div>
   <div class="button-group">
-    <!-- Botón para ir al perfil -->
-    
-    <%= link_to "Ver mis Reservas", user_reservations_path, 
-        class: "bg-purple-500 text-white px-3 py-1 rounded hover:bg-purple-600 mr-2" %>
+    <!-- Botón Ver mis Reservas -->
+    <%= link_to user_reservations_path, class: "icon-button user-action-button", title: "Ver mis reservas" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="calendar-check">
+        <path fill="#6563FF" d="M18,4.48a1.5,1.5,0,0,0,0-3A1.5,1.5,0,0,0,18,4.48Zm-6,7a1,1,0,0,0-1,1v6a1,1,0,0,0,2,0v-6A1,1,0,0,0,12,11.48Zm-6,10a1,1,0,0,0-1,1,1,1,0,0,0,2,0A1,1,0,0,0,6,21.48Zm9.71-4.71a1,1,0,0,0-1.42,0l-3,3a1,1,0,0,0-.21.33,1,1,0,0,0,0,.76,1,1,0,0,0,.21.33,1,1,0,0,0,1.42,0l3-3A1,1,0,0,0,15.71,16.77ZM21,7.48v13a1,1,0,0,1-1,1H4a1,1,0,0,1-1-1v-13a1,1,0,0,1,1-1H6v2a1,1,0,0,0,2,0v-2h8v2a1,1,0,0,0,2,0v-2h2A1,1,0,0,1,21,7.48ZM6,4.48a1.5,1.5,0,0,0,0-3A1.5,1.5,0,0,0,6,4.48Zm14,0h-2a1,1,0,0,0-2,0H8a1,1,0,0,0-2,0H4a3,3,0,0,0-3,3v13a3,3,0,0,0,3,3H20a3,3,0,0,0,3-3v-13A3,3,0,0,0,20,4.48Z"></path>
+      </svg>
+    <% end %>
 
-    <%= link_to "Ver Historial de Reservas", histories_path, class: "btn btn-primary" %>
+    <!-- Botón Ver Historial de Reservas -->
+    <%= link_to histories_path, class: "icon-button user-action-button", title: "Ver historial de reservas" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="history">
+        <path fill="#6563FF" d="M12,2A10,10,0,0,0,5.12,4.77V3a1,1,0,0,0-2,0V7.5a1,1,0,0,0,1,1H8.62a1,1,0,0,0,0-2H6.22A8,8,0,1,1,4,12a1,1,0,0,0-2,0A10,10,0,1,0,12,2Zm0,6a1,1,0,0,0-1,1v3a1,1,0,0,0,1,1h2a1,1,0,0,0,0-2H13V9A1,1,0,0,0,12,8Z"></path>
+      </svg>
+    <% end %>
 
-    <%= link_to "Configurar perfil", edit_user_path(current_user),
-          class: "bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600" %>
+    <!-- Botón Configurar perfil -->
+    <%= link_to edit_user_path(current_user), class: "icon-button user-action-button icon-button-separator", title: "Configurar perfil" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="user-circle">
+        <path fill="#6563FF" d="M12,2A10,10,0,0,0,4.65,18.76h0a10,10,0,0,0,14.7,0h0A10,10,0,0,0,12,2Zm0,18a8,8,0,0,1-5.55-2.25,6,6,0,0,1,11.1,0A8,8,0,0,1,12,20ZM10,10a2,2,0,1,1,2,2A2,2,0,0,1,10,10Zm8.91,6A8,8,0,0,0,15,12.62a4,4,0,1,0-6,0A8,8,0,0,0,5.09,16A7.92,7.92,0,0,1,4,12a8,8,0,0,1,16,0A7.92,7.92,0,0,1,18.91,16Z"></path>
+      </svg>
+    <% end %>
 
-    <button id="openCartBtn" class="shop-button">
+    <button id="openCartBtn" class="shop-button" title="Ver carrito de compras">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="shopping-cart-alt"><path fill="#6563FF" d="M21.5,15a3,3,0,0,0-1.9-2.78l1.87-7a1,1,0,0,0-.18-.87A1,1,0,0,0,20.5,4H6.8L6.47,2.74A1,1,0,0,0,5.5,2h-2V4H4.73l2.48,9.26a1,1,0,0,0,1,.74H18.5a1,1,0,0,1,0,2H5.5a1,1,0,0,0,0,2H6.68a3,3,0,1,0,5.64,0h2.36a3,3,0,1,0,5.82,1,2.94,2.94,0,0,0-.4-1.47A3,3,0,0,0,21.5,15Zm-3.91-3H9L7.34,6H19.2ZM9.5,20a1,1,0,1,1,1-1A1,1,0,0,1,9.5,20Zm8,0a1,1,0,1,1,1-1A1,1,0,0,1,17.5,20Z"></path></svg>
     </button>
 
@@ -22,7 +40,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="heart"><path fill="#6563FF" d="M20.16,5A6.29,6.29,0,0,0,12,4.36a6.27,6.27,0,0,0-8.16,9.48l6.21,6.22a2.78,2.78,0,0,0,3.9,0l6.21-6.22A6.27,6.27,0,0,0,20.16,5Zm-1.41,7.46-6.21,6.21a.76.76,0,0,1-1.08,0L5.25,12.43a4.29,4.29,0,0,1,0-6,4.27,4.27,0,0,1,6,0,1,1,0,0,0,1.42,0,4.27,4.27,0,0,1,6,0A4.29,4.29,0,0,1,18.75,12.43Z"></path></svg>
     <% end %>
 
-    <%= button_to logout_path, method: :delete, class: "logout-button" do %>
+    <%= button_to logout_path, method: :delete, class: "logout-button", title: "Cerrar sesión" do %>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="signout">
         <path fill="#6563FF" d="M4,12a1,1,0,0,0,1,1h7.59l-2.3,2.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0l4-4a1,1,0,0,0,.21-.33,1,1,0,0,0,0-.76,1,1,0,0,0-.21-.33l-4-4a1,1,0,1,0-1.42,1.42L12.59,11H5A1,1,0,0,0,4,12ZM17,2H7A3,3,0,0,0,4,5V8A1,1,0,0,0,6,8V5A1,1,0,0,1,7,4H17a1,1,0,0,1,1,1V19a1,1,0,0,1-1,1H7a1,1,0,0,1-1-1V16a1,1,0,0,0-2,0v3a3,3,0,0,0,3,3H17a3,3,0,0,0,3-3V5A3,3,0,0,0,17,2Z"></path>
       </svg>
@@ -37,7 +55,7 @@
 <% else %>
   <div class="auth-buttons">
     <button id="openModalBtn" class="btn-auth">Inicia Sesión/Regístrate</button>
-    <%= link_to "Soy Host", host_reservations_path, class: "btn-auth btn-host" %>
+    <button id="openHostModalBtn" class="btn-auth btn-host">Soy Host</button>
   </div>
 <% end %>
 
@@ -68,78 +86,23 @@
   <% end %>
 </div>
 
-<!-- Mostrar reservas agrupadas por categoría -->
-<% if @reservations_by_category.any? %>
-
-<% if defined?(@search_results) && @searching %>
+<!-- Mensaje informativo de búsqueda -->
+<% if @searching && @search_query.present? %>
   <% if @search_error %>
-    <div class="error-message"><%= @search_error %></div>
-  <% elsif @search_results.any? %>
-    <div class="search-results">
-      <h3>Resultados de búsqueda:</h3>
-      <div class="reservations-grid">
-        <% @search_results.each do |reservation| %>
-          <div class="reservation-card-carousel" data-href="<%= detailed_info_reservation_path(reservation) %>">
-            <div class="reservation-image-carousel">
-              <% if reservation.images.any? %>
-                <%= image_tag reservation.images.first.url %>
-              <% else %>
-                <%= image_tag "default-image.png" %>
-              <% end %>
-            </div>
-            <div class="reservation-details-carousel">
-              <h4><%= reservation.name %></h4>
-              <p><%= reservation.more_info %></p>
-              <p class="location">Ubicación: <%= reservation.location %></p>
-              <p class="capacity">Capacidad: <%= reservation.capacity %></p>
-              <p class="host">Por <%= reservation.host&.hostname %></p>
-              <div class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></div>
-              <div class="buttons-carousel">
-                <% if current_user %>
-                  <%= button_to add_item_shopping_cart_path,
-                        method: :post,
-                        params: { reservation_id: reservation.id },
-                        form: { data: { turbo_stream: true } },
-                        class: "btn-add-cart",
-                        title: "Agregar al carrito" do %>
-                    <span class="btn-icon">🛒</span>
-                    <span class="btn-text">Carrito</span>
-                  <% end %>
-
-                  <%= button_to reserve_reservation_path(reservation), method: :get, class: "btn-reserve-now" do %>
-                  <span class="btn-icon">⚡</span>
-                  <span class="btn-text">Reservar</span>
-                  <% end %>
-
-                  <%= button_to favorites_path,
-                        method: :post,
-                        params: { reservation_id: reservation.id },
-                        class: "btn-add-favorite",
-                        title: "Agregar a favoritos" do %>
-                    <span class="btn-icon">❤️</span>
-                    <span class="btn-text">Favoritos</span>
-                  <% end %>
-
-                  <%= link_to new_reservation_review_path(reservation), class: "btn-add-review", title: "Crear reseña" do %>
-                    <span class="btn-icon">⭐</span>
-                    <span class="btn-text">Reseña</span>
-                  <% end %>
-                <% else %>
-                  <button class="btn-open-login" id="openModalBtnSmall">
-                    <span class="btn-icon">🔐</span>
-                    <span class="btn-text">Inicia sesión para interactuar</span>
-                  </button>
-                <% end %>
-              </div>
-            </div>
-          </div>
-        <% end %>
-      </div>
+    <div class="error-message">
+      <%= @search_error %>
+      <%= link_to "Borrar filtro", root_path, class: "btn-clear-filter" %>
     </div>
   <% else %>
-    <div class="error-message">No se encontraron coincidencias</div>
+    <div class="search-results">
+      <h3>Mostrando resultados para: "<%= @search_query %>"</h3>
+      <%= link_to "Borrar filtro", root_path, class: "btn-clear-filter" %>
+    </div>
   <% end %>
 <% end %>
+
+<!-- Mostrar reservas agrupadas por categoría (filtradas si hay búsqueda) -->
+<% if @reservations_by_category.any? %>
   <% @reservations_by_category.each do |category, reservations| %>
     <div class="category-section">
       <div class="category-header">
@@ -182,7 +145,6 @@
                     <p class="location"><i><%= reservation.location %></i></p>
                     <p class="capacity">👥 <%= reservation.capacity %> personas</p>
                     <p class="host">Por <%= reservation.host.hostname %></p>
-                    <p class="price-carousel">$<%= number_with_delimiter(reservation.price, delimiter: ".") %></p>
                     <div class="buttons-carousel">
                       <% if current_user %>
                         <%= button_to add_item_shopping_cart_path, method: :post, params: { reservation_id: reservation.id }, class: "btn-add-cart", title: "Agregar al carrito" do %>
@@ -315,6 +277,20 @@
       <%= render 'users/form' %>
     </div>
   </div>
+</div>
 
+<div id="hostModal" class="modal">
+  <div class="modal-content">
+    <button id="closeHostModalBtn" class="close-button">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="times"><path fill="#6563FF" d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"></path>
+      </svg>
+    </button>
+    <div id="hostLoginForm">
+      <%= render 'host_sessions/form_login' %>
+    </div>
+    <div id="hostRegisterForm" style="display: none;">
+      <%= render 'hosts/form' %>
+    </div>
+  </div>
 </div>
 

@@ -19,8 +19,8 @@ Rails.application.routes.draw do
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Reservation host 
-  get "host_reservations", to: "reservations#host_index", as: "host_reservations"
+  # Reservation host (redirige a perfil del host)
+  get "host_reservations", to: redirect('/host_profile')
   get 'user_reservations', to: 'reservations#user_index', as: 'user_reservations'
   # Para usuarios (reagendar)
   patch 'reservations/:id/update_date', to: 'reservations#update_date', as: :update_date_reservation
@@ -44,7 +44,7 @@ Rails.application.routes.draw do
     resources :review_hosts, only: [:new, :create]
   end
   # Host profile
-  resource :host_profile, only: [:show]
+  resource :host_profile, only: [:show, :edit, :update]
   # Usuarios y login de usuarios
   resources :users, only: [:new, :create, :destroy, :edit, :update]
   resources :sessions, only: [:new, :create]
