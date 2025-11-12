@@ -14,11 +14,34 @@ class HostProfilesController < ApplicationController
     @review_hosts = @host.review_hosts.includes(:user).order(created_at: :desc)
   end
 
+  def edit
+    @host = current_host
+  end
+
+  def update
+    @host = current_host
+    if @host.update(host_params_edit)
+      redirect_to host_profile_path, notice: "Tu perfil se actualizó correctamente."
+    else
+      flash.now[:alert] = @host.errors.full_messages.join(", ")
+      render :edit
+    end
+  end
+
   private
 
   def require_host_logged_in
     unless current_host
       redirect_to new_host_sessions_path, alert: "Debes iniciar sesión primero"
     end
+  end
+
+  def host_params_edit
+    permitted = [:hostname, :email, :profile_picture_url]
+    if params[:host][:password].present?
+      permitted << :password
+      permitted << :password_confirmation
+    end
+    params.require(:host).permit(permitted)
   end
 end

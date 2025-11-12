@@ -44,7 +44,7 @@ Rails.application.routes.draw do
     resources :review_hosts, only: [:new, :create]
   end
   # Host profile
-  resource :host_profile, only: [:show]
+  resource :host_profile, only: [:show, :edit, :update]
   # Usuarios y login de usuarios
   resources :users, only: [:new, :create, :destroy, :edit, :update]
   resources :sessions, only: [:new, :create]
