@@ -8,7 +8,8 @@ class Host < ApplicationRecord
   has_many :reservations, dependent: :destroy
   has_many :review_hosts, dependent: :destroy
 
-  validates :hostname, presence: { message: "El nombre de host no puede estar vacío" }
+  validates :hostname, presence: { message: "El nombre de host no puede estar vacío" },
+                       length: { maximum: 30, message: "El nombre de host no puede tener más de 30 caracteres" }
 
   validates :email, presence: { message: "El correo electrónico no puede estar vacío" },
                     format: { with: URI::MailTo::EMAIL_REGEXP, 
