@@ -45,8 +45,11 @@ class UsersController < ApplicationController
 
   # Solo para edición, permitimos password opcional
   def user_params_edit
-    permitted = [:username, :email]
-    permitted << :password if params[:user][:password].present?
+    permitted = [:username, :email, :profile_picture_url]
+    if params[:user][:password].present?
+      permitted << :password
+      permitted << :password_confirmation
+    end
     params.require(:user).permit(permitted)
   end
 

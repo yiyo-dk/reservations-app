@@ -24,5 +24,10 @@ class User < ApplicationRecord
                     presence: { message: "El correo electrónico no puede estar vacío" }
 
   validates :password, presence: { message: "La contraseña no puede estar vacía" },
-                       length: { minimum: 6, message: "La contraseña debe tener al menos 6 caracteres" }
+                       length: { minimum: 6, message: "La contraseña debe tener al menos 6 caracteres" },
+                       on: :create
+
+  validates :password, length: { minimum: 6, message: "La contraseña debe tener al menos 6 caracteres" },
+                       allow_blank: true,
+                       on: :update
 end

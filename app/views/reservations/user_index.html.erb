@@ -28,22 +28,32 @@
   }
 
   .btn-back-home {
-    display: inline-block;
-    padding: 12px 28px;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    background: linear-gradient(135deg, #52526a 0%, #3a3a52 100%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     text-decoration: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
   }
 
   .btn-back-home:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(82, 82, 106, 0.4);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  }
+
+  .btn-back-home svg {
+    transition: transform 0.3s ease;
+  }
+
+  .btn-back-home:hover svg {
+    transform: translateX(-4px);
   }
 
   .reservations-grid {
@@ -265,9 +275,18 @@
 </style>
 
 <div class="user-reservations-container">
+  <!-- Botón Volver arriba a la izquierda -->
+  <div style="margin-bottom: 1.5rem;">
+    <%= link_to root_path, class: "btn-back-home" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Volver al Inicio
+    <% end %>
+  </div>
+
   <div class="user-reservations-header">
     <h1 class="user-reservations-title">💪 Mis Reservas Activas</h1>
-    <%= link_to "← Volver al Inicio", root_path, class: "btn-back-home" %>
   </div>
 
   <% if @reservations.any? %>

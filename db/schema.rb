@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_11_11_204214) do
+ActiveRecord::Schema[7.1].define(version: 2025_11_12_170218) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -41,6 +41,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_11_11_204214) do
     t.date "end_date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "reservation_id"
+    t.index ["reservation_id"], name: "index_histories_on_reservation_id"
     t.index ["user_id"], name: "index_histories_on_user_id"
   end
 
@@ -143,6 +145,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_11_11_204214) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "profile_picture_url"
   end
 
   add_foreign_key "chats", "hosts"
@@ -150,6 +153,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_11_11_204214) do
   add_foreign_key "chats", "users"
   add_foreign_key "favorites", "reservations", column: "res_id"
   add_foreign_key "favorites", "users", column: "id_user"
+  add_foreign_key "histories", "reservations"
   add_foreign_key "histories", "users"
   add_foreign_key "images", "reservations"
   add_foreign_key "messages", "chats"

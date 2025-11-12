@@ -1,18 +1,119 @@
-<%= form_with(model: [@reservation, Review.new], local: true) do |f| %>
-  <div>
-    <%= f.label :title %>
-    <%= f.text_field :title %>
-  </div>
+<div style="min-height: 100vh; background-color: #303063; padding: 40px 20px;">
+  <div style="max-width: 700px; margin: 0 auto;">
+    
+    <!-- Botón Volver al Inicio -->
+    <div style="margin-bottom: 1.5rem;">
+      <%= link_to root_path, class: "btn-back-home" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Volver al Inicio
+      <% end %>
+    </div>
 
-  <div>
-    <%= f.label :description %>
-    <%= f.text_area :description %>
-  </div>
+    <!-- Card principal con gradiente -->
+    <div class="auth-card" style="margin-bottom: 20px;">
+      <h2 style="color: #ffffff; font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; text-align: center;">
+        ⭐ Reseñar Actividad
+      </h2>
+      <p style="text-align: center; color: #a0a0bb; margin-bottom: 2rem; font-size: 0.95rem;">
+        Comparte tu experiencia con <%= @reservation.name %>
+      </p>
 
-  <div>
-    <%= f.label :rating %>
-    <%= f.number_field :rating, in: 1..5 %>
-  </div>
+      <%= form_with(model: [@reservation, Review.new], local: true) do |f| %>
+        <div style="margin-bottom: 1.5rem;">
+          <%= f.label :title, "Título de la reseña", class: "form-label" %>
+          <span style="color: #ef4444; margin-left: 4px;">*</span>
+          <%= f.text_field :title, 
+              placeholder: "Ej: Excelente clase de yoga", 
+              class: "input-form",
+              required: true,
+              style: "width: 100%; box-sizing: border-box;" %>
+          <small style="color: #a0a0bb; font-size: 0.85rem; display: block; margin-top: 0.25rem;">
+            Campo obligatorio
+          </small>
+        </div>
 
-  <%= f.submit "Enviar reseña" %>
-<% end %>
+        <div style="margin-bottom: 1.5rem;">
+          <%= f.label :description, "Descripción (opcional)", class: "form-label" %>
+          <%= f.text_area :description, 
+              placeholder: "Cuéntanos más sobre tu experiencia...", 
+              class: "input-form",
+              rows: 6,
+              style: "width: 100%; box-sizing: border-box; resize: vertical; min-height: 120px;" %>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <%= f.label :rating, "Calificación (1-5 estrellas)", class: "form-label" %>
+          <span style="color: #ef4444; margin-left: 4px;">*</span>
+          <div style="display: flex; align-items: center; gap: 15px;">
+            <%= f.number_field :rating, 
+                in: 1..5, 
+                class: "input-form",
+                required: true,
+                style: "width: 100px; box-sizing: border-box; text-align: center; font-size: 1.2rem; font-weight: 600;" %>
+            <div style="display: flex; gap: 5px; font-size: 1.5rem;">
+              <span style="color: #fbbf24;">★</span>
+              <span style="color: #fbbf24;">★</span>
+              <span style="color: #fbbf24;">★</span>
+              <span style="color: #fbbf24;">★</span>
+              <span style="color: #fbbf24;">★</span>
+            </div>
+          </div>
+          <small style="color: #a0a0bb; font-size: 0.85rem; display: block; margin-top: 0.25rem;">
+            Campo obligatorio - Mínimo 1, Máximo 5
+          </small>
+        </div>
+
+        <div style="display: flex; gap: 15px; justify-content: space-between;">
+          <%= link_to "Cancelar",
+                root_path,
+                class: "btn-clear-filter",
+                style: "flex: 1; text-align: center; padding: 14px 20px; margin: 0; display: inline-block; box-sizing: border-box;" %>
+          <%= f.submit "Enviar reseña", 
+              class: "submit-form",
+              style: "flex: 1; margin: 0;" %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Nota informativa -->
+    <div style="background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 10px; padding: 1rem; text-align: center;">
+      <p style="color: #d0d0e0; margin: 0; font-size: 0.9rem;">
+        <span style="color: #ef4444; font-weight: 600;">*</span> Campos obligatorios
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .btn-back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  }
+
+  .btn-back-home:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  }
+
+  .btn-back-home svg {
+    transition: transform 0.3s ease;
+  }
+
+  .btn-back-home:hover svg {
+    transform: translateX(-4px);
+  }
+</style>

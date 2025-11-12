@@ -1,27 +1,100 @@
-<h1>Historial de Reservas</h1>
-
-<% if @histories.any? %>
-  <table>
-    <thead>
-      <tr>
-        <th>Nombre</th>
-        <th>Tipo</th>
-        <th>Inicio</th>
-        <th>Fin</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @histories.each do |h| %>
-        <tr>
-          <td><%= h.name %></td>
-          <td><%= h.reservation_type %></td>
-          <td><%= h.start_date.strftime('%d-%m-%Y') %></td>
-          <td><%= h.end_date.strftime('%d-%m-%Y') %></td>
-        </tr>
+<div style="min-height: 100vh; background-color: #303063; padding: 40px 20px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    
+    <!-- Botón Volver al Inicio -->
+    <div style="margin-bottom: 1.5rem;">
+      <%= link_to root_path, class: "btn-back-home" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Volver al Inicio
       <% end %>
-    </tbody>
-  </table>
-<% else %>
-  <p>No tienes reservas en tu historial.</p>
-<% end %>
+    </div>
+
+    <!-- Encabezado -->
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h1 style="color: #ffffff; font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">
+        Historial de Reservas
+      </h1>
+      <p style="color: #a0a0bb; font-size: 1rem;">
+        Revisa todas tus reservas anteriores
+      </p>
+    </div>
+
+    <% if @histories.any? %>
+      <!-- Contenedor de cards de reservas -->
+      <div style="display: grid; gap: 20px;">
+        <% @histories.each do |h| %>
+          <div class="auth-card" style="padding: 0; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: 250px 1fr; gap: 0;">
+              
+              <!-- Imagen de la reserva -->
+              <div style="position: relative; height: 200px; overflow: hidden; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <% if h.reservation&.images&.first %>
+                  <%= image_tag h.reservation.images.first.url, 
+                      style: "width: 100%; height: 100%; object-fit: cover;",
+                      alt: h.name %>
+                <% else %>
+                  <!-- Placeholder cuando no hay imagen -->
+                  <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                    🏃
+                  </div>
+                <% end %>
+              </div>
+
+              <!-- Información de la reserva -->
+              <div style="padding: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; align-items: center;">
+                
+                <!-- Nombre de la reserva -->
+                <div>
+                  <div class="form-label" style="margin-bottom: 0.25rem; font-size: 0.85rem;">Nombre</div>
+                  <div style="color: #ffffff; font-size: 1.1rem; font-weight: 600;">
+                    <%= h.name %>
+                  </div>
+                </div>
+
+                <!-- Tipo de reserva -->
+                <div>
+                  <div class="form-label" style="margin-bottom: 0.25rem; font-size: 0.85rem;">Tipo</div>
+                  <div style="color: #a855f7; font-size: 1rem; font-weight: 600;">
+                    <%= h.reservation_type %>
+                  </div>
+                </div>
+
+                <!-- Fecha de inicio -->
+                <div>
+                  <div class="form-label" style="margin-bottom: 0.25rem; font-size: 0.85rem;">Fecha de inicio</div>
+                  <div style="color: #ffffff; font-size: 1rem;">
+                    <%= h.start_date.strftime('%d-%m-%Y') %>
+                  </div>
+                </div>
+
+                <!-- Fecha de fin -->
+                <div>
+                  <div class="form-label" style="margin-bottom: 0.25rem; font-size: 0.85rem;">Fecha de fin</div>
+                  <div style="color: #ffffff; font-size: 1rem;">
+                    <%= h.end_date.strftime('%d-%m-%Y') %>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <!-- Mensaje cuando no hay historial -->
+      <div class="auth-card" style="text-align: center; padding: 3rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">📋</div>
+        <h3 style="color: #ffffff; font-size: 1.5rem; margin-bottom: 0.5rem;">
+          No tienes reservas en tu historial
+        </h3>
+        <p style="color: #a0a0bb; font-size: 1rem;">
+          Cuando realices reservas, aparecerán aquí
+        </p>
+      </div>
+    <% end %>
+
+  </div>
+</div>
 

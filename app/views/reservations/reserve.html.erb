@@ -1,17 +1,149 @@
-<div class="checkout">
-  <div class="checkout-item">
-    <% if @reservation.images.any? %>
-      <%= image_tag @reservation.images.first.url, alt: @reservation.name %>
-    <% else %>
-      <%= image_tag "default-image.png", alt: "Imagen por defecto" %>
-    <% end %>
-    <h2><%= @reservation.name %></h2>
-    <p><strong>Capacidad:</strong> <%= @reservation.capacity %> personas</p>
-    <p><strong>Estado:</strong> <%= @reservation.status %></p>
+<div style="min-height: 100vh; background-color: #303063; padding: 40px 20px;">
+  <div style="max-width: 800px; margin: 0 auto;">
+    
+    <!-- Botón Volver al Inicio -->
+    <div style="margin-bottom: 1.5rem;">
+      <%= link_to root_path, class: "btn-back-home" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Volver al Inicio
+      <% end %>
+    </div>
+
+    <!-- Card principal -->
+    <div class="auth-card" style="padding: 0; overflow: hidden;">
+      
+      <!-- Encabezado con gradiente -->
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem; text-align: center;">
+        <h1 style="color: #ffffff; font-size: 2rem; font-weight: 700; margin: 0;">
+          ⚡ Confirmar Reserva
+        </h1>
+        <p style="color: rgba(255, 255, 255, 0.9); margin-top: 0.5rem; font-size: 1rem;">
+          Estás a un paso de reservar esta actividad
+        </p>
+      </div>
+
+      <!-- Contenido de la reserva -->
+      <div style="padding: 2rem;">
+        
+        <!-- Imagen de la reserva -->
+        <div style="margin-bottom: 2rem; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
+          <% if @reservation.images.any? %>
+            <%= image_tag @reservation.images.first.url, 
+                alt: @reservation.name,
+                style: "width: 100%; height: 300px; object-fit: cover; display: block;" %>
+          <% else %>
+            <%= image_tag "default-image.png", 
+                alt: "Imagen por defecto",
+                style: "width: 100%; height: 300px; object-fit: cover; display: block;" %>
+          <% end %>
+        </div>
+
+        <!-- Información de la reserva -->
+        <div style="margin-bottom: 2rem;">
+          <h2 style="color: #ffffff; font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center;">
+            <%= @reservation.name %>
+          </h2>
+
+          <div style="display: grid; gap: 1rem;">
+            <!-- Capacidad -->
+            <div style="background: rgba(102, 126, 234, 0.1); padding: 1rem; border-radius: 10px; border-left: 4px solid #667eea;">
+              <div class="form-label" style="margin-bottom: 0.25rem; font-size: 0.85rem;">👥 Capacidad</div>
+              <div style="color: #ffffff; font-size: 1.1rem; font-weight: 600;">
+                <%= @reservation.capacity %> personas
+              </div>
+            </div>
+
+            <!-- Estado -->
+            <div style="background: rgba(168, 85, 247, 0.1); padding: 1rem; border-radius: 10px; border-left: 4px solid #a855f7;">
+              <div class="form-label" style="margin-bottom: 0.25rem; font-size: 0.85rem;">📊 Estado</div>
+              <div style="color: #a855f7; font-size: 1.1rem; font-weight: 600; text-transform: capitalize;">
+                <%= @reservation.status %>
+              </div>
+            </div>
+
+            <% if @reservation.start_date && @reservation.end_date %>
+              <!-- Fechas -->
+              <div style="background: rgba(217, 70, 239, 0.1); padding: 1rem; border-radius: 10px; border-left: 4px solid #d946ef;">
+                <div class="form-label" style="margin-bottom: 0.5rem; font-size: 0.85rem;">📅 Fechas</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div>
+                    <div style="color: #d0d0e0; font-size: 0.85rem;">Inicio</div>
+                    <div style="color: #ffffff; font-size: 1rem; font-weight: 600;">
+                      <%= @reservation.start_date.strftime('%d/%m/%Y') %>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="color: #d0d0e0; font-size: 0.85rem;">Fin</div>
+                    <div style="color: #ffffff; font-size: 1rem; font-weight: 600;">
+                      <%= @reservation.end_date.strftime('%d/%m/%Y') %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- Nota informativa -->
+        <div style="background: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.3); border-radius: 10px; padding: 1rem; margin-bottom: 2rem;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 1.5rem;">ℹ️</span>
+            <p style="color: #ffc107; margin: 0; font-size: 0.95rem;">
+              Tu reserva quedará <strong>pendiente de confirmación</strong> por el anfitrión
+            </p>
+          </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+          <%= button_to "Cancelar", root_path, 
+              method: :get, 
+              class: "btn-clear-filter",
+              style: "width: 100%; text-align: center; padding: 14px 20px; margin: 0; display: inline-block; box-sizing: border-box;" %>
+          
+          <%= button_to reserve_reservation_path(@reservation), 
+              method: :post, 
+              class: "submit-form",
+              style: "width: 100%; margin: 0; background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);" do %>
+            <span style="font-size: 1.1rem;">✅ Confirmar Reserva</span>
+          <% end %>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </div>
 
-<div class="actions">
-  <%= button_to "Volver al inicio", root_path, method: :get, class: "btn btn-primary" %>
-  <%= button_to "Reservar", reserve_reservation_path(@reservation), method: :post, class: "btn btn-success" %>
-</div>
+<style>
+  .btn-back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  }
+
+  .btn-back-home:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  }
+
+  .btn-back-home svg {
+    transition: transform 0.3s ease;
+  }
+
+  .btn-back-home:hover svg {
+    transform: translateX(-4px);
+  }
+</style>

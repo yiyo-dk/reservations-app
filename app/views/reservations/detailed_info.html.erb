@@ -152,9 +152,17 @@
           <div class="review-card">
             <div class="review-header">
               <div class="review-user">
-                <div class="user-avatar">
-                  <%= review.user.username.first.upcase %>
-                </div>
+                <% if review.user.profile_picture_url.present? %>
+                  <div class="user-avatar" style="background: none; padding: 0;">
+                    <img src="<%= review.user.profile_picture_url %>" 
+                         alt="<%= review.user.username %>" 
+                         style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                  </div>
+                <% else %>
+                  <div class="user-avatar">
+                    <%= review.user.username.first.upcase %>
+                  </div>
+                <% end %>
                 <div class="user-info">
                   <h4 class="review-title"><%= review.title %></h4>
                   <p class="review-username">@<%= review.user.username %></p>
