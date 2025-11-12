@@ -1,12 +1,9 @@
-<%# 1. Agrega el nuevo mensaje a la lista. 
-   Esto dispara el 'turbo:after-stream-render' en show.html.erb,
-   que llama a nuestro scroll_controller. %>
+<%# 1. Añade el mensaje a la lista (para el remitente) %>
 <%= turbo_stream.append dom_id(@chat, :messages), 
-              partial: "messages/message", 
-              locals: { message: @message } %>
+      partial: "messages/message", 
+      locals: { message: @message } %>
 
-<%# 2. Resetea el formulario reemplazándolo por uno nuevo y vacío.
-   Apunta al ID que pusimos en _form.html.erb %>
-<%= turbo_stream.replace "new_message_form_#{@chat.id}", 
-              partial: "messages/form", 
-              locals: { chat: @chat, message: Message.new } %>
+<%# 2. Resetea el formulario (para el remitente) %>
+<%= turbo_stream.replace dom_id(@chat, "form"), 
+      partial: "messages/form", 
+      locals: { chat: @chat, message: Message.new } %>
