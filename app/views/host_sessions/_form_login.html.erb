@@ -1,9 +1,9 @@
 <div class="auth-card">
   <h2>Iniciar sesión como Host</h2>
   
-  <% if flash[:alert] %>
-    <div class="login-error" style="display: block;">
-      <h3><%= flash[:alert] %></h3>
+  <% if flash[:host_login_error] %>
+    <div class="login-error host-login-error-flash" style="display: block;">
+      <h3><%= flash[:host_login_error] %></h3>
     </div>
   <% end %>
   

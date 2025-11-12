@@ -60,8 +60,8 @@ document.addEventListener("turbo:load", () => {
     hostRegisterForm.style.display = 'block';
   }
 
-  // Abrir modal automáticamente si hay errores de login (desde flash)
-  const hostLoginError = hostLoginForm ? hostLoginForm.querySelector('.login-error[style*="display: block"]') : null;
+  // Abrir modal automáticamente si hay errores de login (desde flash específico de host)
+  const hostLoginError = hostLoginForm ? hostLoginForm.querySelector('.host-login-error-flash') : null;
   if (hostLoginError && hostModal && hostLoginForm) {
     hostModal.classList.add('show');
     hostLoginForm.style.display = 'block';
