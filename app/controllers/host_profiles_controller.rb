@@ -1,5 +1,5 @@
 class HostProfilesController < ApplicationController
-  before_action :require_host_logged_in
+  before_action :require_host_logged_in, except: [:super_admin_edit, :super_admin_update]
 
   def show
     @host = current_host
@@ -18,6 +18,9 @@ class HostProfilesController < ApplicationController
     @host = current_host
   end
 
+  def super_admin_edit
+    @host = Host.find(params[:id])
+  end
   def update
     @host = current_host
     if @host.update(host_params_edit)
@@ -28,11 +31,21 @@ class HostProfilesController < ApplicationController
     end
   end
 
+  def super_admin_update
+    @host = Host.find(params[:id])
+    if @host.update(host_params_edit)
+      redirect_to super_admins_path, notice: "El perfil del host se actualizó correctamente."
+    else
+      flash.now[:alert] = @host.errors.full_messages.join(", ")
+      render :super_admin_edit
+    end
+  end
+
   private
 
   def require_host_logged_in
     unless current_host
-      redirect_to new_host_sessions_path, alert: "Debes iniciar sesión primero"
+      redirect_to new_host_session_path, alert: "Debes iniciar sesión primero"
     end
   end
 

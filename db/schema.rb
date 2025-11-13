@@ -114,6 +114,13 @@ ActiveRecord::Schema[7.1].define(version: 2025_11_13_174457) do
     t.index ["user_id"], name: "index_reviews_on_user_id"
   end
 
+  create_table "super_admins", force: :cascade do |t|
+    t.string "email"
+    t.string "password_digest"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "user_reservations", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "reservation_id", null: false

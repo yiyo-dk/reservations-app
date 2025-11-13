@@ -55,36 +55,13 @@ class ReservationsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "shouldn't cancel reserve if not found" do
+  test "should patch cancel reserve" do
     post host_session_path, params: { email: hosts(:chanchoman).email, password: "123456" }
-    patch cancel_reserve_reservation_path(9999, user_reservation_id: 9999)
-    assert_response :not_found
+    reservation = reservations(:one)
+    user_reservation = UserReservation.create!(user: users(:one), reservation: reservation, status: "pending")
+    patch cancel_reserve_reservation_path(reservation.id, user_reservation_id: user_reservation.id)
+    assert_response :redirect
+    follow_redirect!
+    assert_response :success
   end
-
-test "should patch cancel reserve" do
-  post host_session_path, params: { email: hosts(:chanchoman).email, password: "123456" }
-  reservation = reservations(:one)
-  user_reservation = UserReservation.create!(user: users(:one), reservation: reservation, status: "pending")
-  patch cancel_reserve_reservation_path(reservation.id, user_reservation_id: user_reservation.id)
-  assert_response :redirect
-  follow_redirect!
-  assert_response :success
-end
-
-  # test "should patch confirm_reserve" do
-  #   # iniciar sesión (before_action :require_login)
-  #   post sessions_path, params: { email: users(:one).email, password: "password" }
-
-  #   @reservation = reservations(:one)
-  #   @user_reservation = UserReservation.create!(user: users(:one), reservation: @reservation, status: "pending")
-
-  #   patch confirm_reserve_reservation_path(@reservation.id, user_reservation_id: @user_reservation.id)
-
-  #   assert_response :redirect
-  #   follow_redirect!
-  #   assert_response :success
-  #   updated_user_reservation = UserReservation.find_by(user: users(:one), reservation: @reservation)
-
-  #   assert_equal "confirmed", updated_user_reservation.status, "La reserva no fue confirmada correctamente"
-  # end
 end

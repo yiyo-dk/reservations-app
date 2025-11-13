@@ -6,6 +6,12 @@ Reservation.destroy_all
 Host.destroy_all
 User.destroy_all
 
+puts "Creando SuperAdmin..."
+SuperAdmin.create!(
+  email: "admin@gmail.com",
+  password: "123456"
+)
+
 # Crear hosts de prueba
 puts "Creando hosts..."
 

@@ -9,6 +9,8 @@ class User < ApplicationRecord
   # reseñas a hosts
   has_many :review_hosts, dependent: :destroy
 
+  has_many :reviews, dependent: :destroy
+
   has_many :user_reservations, dependent: :destroy
   has_many :reservations, through: :user_reservations
   # Favorites

@@ -1,10 +1,10 @@
 class ReservationsController < ApplicationController
   before_action :require_login, 
                 except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index, :update_date, :update_date, 
-                         :update]
+                         :update, :destroy_super_admin]
   before_action :set_host, 
                 except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index, :update_date, :update_date, 
-                         :update]
+                         :update, :destroy_super_admin]
 
   def index
     @reservations = @host.reservations
@@ -132,7 +132,8 @@ class ReservationsController < ApplicationController
       if @reservation.update(reservation_params)
         redirect_to host_profile_path, notice: "Reserva actualizada correctamente"
       else
-        redirect_to host_profile_path, alert: "No se pudo actualizar la reserva: #{@reservation.errors.full_messages.join(', ')}"
+        redirect_to host_profile_path, 
+                    alert: "No se pudo actualizar la reserva: #{@reservation.errors.full_messages.join(', ')}"
       end
     elsif current_user
       # Los usuarios actualizan sus UserReservation, no la Reservation directamente
@@ -151,6 +152,12 @@ class ReservationsController < ApplicationController
     @reservation = current_host.reservations.find(params[:id])
     @reservation.destroy
     redirect_to host_profile_path, notice: "Reserva eliminada correctamente"
+  end
+
+  def destroy_super_admin
+    @reservation = Reservation.find(params[:id])
+    @reservation.destroy
+    redirect_to super_admins_path, notice: "Reserva eliminada correctamente"
   end
 
   private

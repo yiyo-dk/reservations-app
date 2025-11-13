@@ -1,0 +1,85 @@
+<h1>Panel de SuperAdmin</h1>
+<%= button_to 'Cerrar sesión', super_admin_sessions_path, method: :delete %>
+<div class="super-admin-tables">
+  <div class="table-section">
+    <h2>Usuarios</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Creado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+          <tr>
+            <td><%= user.id %></td>
+            <td><%= user.email %></td>
+            <td><%= user.created_at %></td>
+            <td><%= button_to 'Eliminar', user, method: :delete, data: { confirm: '¿Estás seguro?' } %></td>
+            <td><%= link_to 'Editar', super_admin_edit_user_path(user), style: "margin-left:8px" %></td>
+          </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="table-section">
+    <h2>Hosts</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Creado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @hosts.each do |host| %>
+          <tr>
+            <td><%= host.id %></td>
+            <td><%= host.email %></td>
+            <td><%= host.created_at %></td>
+            <td>
+              <%= button_to 'Eliminar', host, method: :delete, data: { confirm: '¿Estás seguro?' }, form: { style: "display:inline" } %>
+              <%= link_to 'Editar', super_admin_edit_host_profile_path(host.id), style: "margin-left:8px" %>
+            </td>
+          </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="table-section">
+    <h2>Reservas</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Host</th>
+            <th>Creado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @reservations.each do |reservation| %>
+          <tr>
+            <td><%= reservation.id %></td>
+            <td><%= reservation.host&.email %></td>
+            <td><%= reservation.created_at %></td>
+            <td><%= button_to 'Eliminar', destroy_super_admin_reservation_path(reservation), method: :delete, data: { confirm: '¿Estás seguro?' } %></td>
+          </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -37,6 +37,29 @@ class UsersController < ApplicationController
     end
   end
 
+  def edit_super_admin
+    @user = User.find(params[:id])
+  end
+
+  def update_super_admin
+    @user = User.find(params[:id])
+    if @user.update(user_params_edit)
+      redirect_to super_admins_path, notice: "Usuario actualizado exitosamente."
+    else
+      flash.now[:alert] = @user.errors.full_messages.join(", ")
+      render :edit_super_admin
+    end
+  end
+
+  def destroy
+    @user = User.find(params[:id])
+    if @user.destroy
+      redirect_to super_admins_path, notice: "Usuario eliminado exitosamente."
+    else
+      redirect_to super_admins_path, alert: "No se pudo eliminar el usuario."
+    end
+  end
+
   private
 
   def user_params
