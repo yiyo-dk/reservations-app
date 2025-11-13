@@ -41,10 +41,13 @@ Rails.application.configure do
 
   # Mount Action Cable outside main process or domain.
   # config.action_cable.mount_path = nil
-  config.action_cable.url = ENV.fetch("CABLE_URL", "wss://#{ENV.fetch('RENDER_EXTERNAL_HOSTNAME', 'localhost')}/cable")
+  config.action_cable.url = ENV["CABLE_URL"]
+
   config.action_cable.allowed_request_origins = [
-    /https?:\/\/#{ENV.fetch('RENDER_EXTERNAL_HOSTNAME', 'localhost')}/
+    %r{https://.*onrender\.com},
+    %r{http://.*onrender\.com}
   ]
+
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
   # Can be used together with config.force_ssl for Strict-Transport-Security and secure cookies.
