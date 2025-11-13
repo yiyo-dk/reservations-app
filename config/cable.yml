@@ -1,7 +1,6 @@
 development:
-  adapter: redis
-  url: redis://localhost:6379/1 # URL estándar de Redis local
-  channel_prefix: iic2143_project_development # Le ponemos un prefijo propio
+  adapter: async
+  # Usando async para desarrollo local (no requiere Redis)
 
 test:
   adapter: test

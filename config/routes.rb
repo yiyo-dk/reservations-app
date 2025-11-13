@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  # ActionCable endpoint para WebSockets
+  mount ActionCable.server => '/cable'
+  
   get 'histories/index'
   get 'messages/create'
   get 'messages/_message_params'
