@@ -16,8 +16,8 @@ class UserReservation < ApplicationRecord
       reservation: reservation,
       name: reservation.name,
       reservation_type: reservation.reservation_type,
-      start_date: reservation.start_date,
-      end_date: reservation.end_date
+      date: reservation.date,
+      time: reservation.time
     )
   end
 end

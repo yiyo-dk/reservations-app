@@ -35,7 +35,7 @@ class ReservationsController < ApplicationController
     end
   end
   def user_index
-    @reservations = current_user.reservations.includes(:host, :images).order(start_date: :desc)
+    @reservations = current_user.reservations.includes(:host, :images).order(date: :desc)
   end
   def reserve_shopping_cart
     shopping_cart = session[:shopping_cart] || {}
@@ -117,8 +117,8 @@ class ReservationsController < ApplicationController
       return
     end
 
-    # Solo permite actualizar start_date y end_date
-    if @reservation.update(reservation_params.slice(:start_date, :end_date))
+    # Solo permite actualizar date y time
+    if @reservation.update(reservation_params.slice(:date, :time))
       redirect_to user_reservations_path, notice: 'Reserva reagendada con éxito.'
     else
       flash.now[:alert] = "Error al reagendar: #{@reservation.errors.full_messages.join(', ')}"
@@ -138,7 +138,7 @@ class ReservationsController < ApplicationController
     elsif current_user
       # Los usuarios actualizan sus UserReservation, no la Reservation directamente
       @user_reservation = current_user.user_reservations.find_by(reservation_id: params[:id])
-      if @user_reservation&.reservation&.update(reservation_params.slice(:start_date, :end_date))
+      if @user_reservation&.reservation&.update(reservation_params.slice(:date, :time))
         redirect_to user_reservations_path, notice: 'Reserva actualizada con éxito.'
       else
         redirect_to user_reservations_path, alert: "No se pudo actualizar la reserva"
@@ -177,7 +177,7 @@ class ReservationsController < ApplicationController
   end
 
   def reservation_params
-    params.require(:reservation).permit(:name, :status, :capacity, :reservation_type, :start_date, :end_date, 
+    params.require(:reservation).permit(:name, :status, :capacity, :reservation_type, :date, :time, 
                                         :more_info)
   end
 end

@@ -15,13 +15,13 @@
 
   <%= form_with model: @reservation, url: update_date_reservation_path(@reservation), method: :patch, local: true do |form| %>
     <div class="mb-4">
-      <%= form.label :start_date, "Nueva Fecha de Inicio", class: "block text-gray-700 font-bold mb-2" %>
-      <%= form.date_field :start_date, value: @reservation.start_date, class: "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" %>
+      <%= form.label :date, "Nueva Fecha", class: "block text-gray-700 font-bold mb-2" %>
+      <%= form.date_field :date, value: @reservation.date, class: "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" %>
     </div>
 
     <div class="mb-6">
-      <%= form.label :end_date, "Nueva Fecha de Fin", class: "block text-gray-700 font-bold mb-2" %>
-      <%= form.date_field :end_date, value: @reservation.end_date, class: "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" %>
+      <%= form.label :time, "Nueva Hora", class: "block text-gray-700 font-bold mb-2" %>
+      <%= form.time_field :time, value: @reservation.time, class: "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" %>
     </div>
 
     <div class="flex items-center justify-between">

@@ -1,7 +1,7 @@
 class HistoriesController < ApplicationController
 
   def index
-    @histories = current_user.histories.order(start_date: :desc)
+    @histories = current_user.histories.order(date: :desc)
   end
 end
 
