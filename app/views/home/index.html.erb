@@ -25,6 +25,13 @@
       </svg>
     <% end %>
 
+    <!-- Botón Mis Chats -->
+    <%= link_to chats_path, class: "icon-button user-action-button", title: "Ver mis conversaciones" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="chat">
+        <path fill="#6563FF" d="M20,2H4A3,3,0,0,0,1,5V15a3,3,0,0,0,3,3H16.59l3.7,3.71A1,1,0,0,0,21,22a.84.84,0,0,0,.38-.08A1,1,0,0,0,22,21V5A3,3,0,0,0,20,2Zm1,16.59-2.29-2.3A1,1,0,0,0,18,16H4a1,1,0,0,1-1-1V5A1,1,0,0,1,4,4H20a1,1,0,0,1,1,1Z"></path>
+      </svg>
+    <% end %>
+
     <!-- Botón Configurar perfil -->
     <%= link_to edit_user_path(current_user), class: "icon-button user-action-button icon-button-separator", title: "Configurar perfil" do %>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="user-circle">

@@ -1,15 +1,21 @@
-<%# CAMBIO: Añadimos un ID único al formulario %>
+<%# Formulario para enviar mensajes %>
 <%= form_with model: [chat, message],
               url: chat_messages_path(chat),
               local: false,
-              id: dom_id(chat, "form") do |form| %>
+              id: dom_id(chat, "form"),
+              class: "message-form",
+              data: { controller: "message-form", action: "turbo:submit-end->message-form#resetForm" } do |form| %>
 
-  <div class="flex gap-2">
+  <div class="message-form-wrapper">
     <%= form.text_area :content,
-        placeholder: "Tu mensaje...",
-        class: "flex-1 rounded-md border-gray-300 focus:ring-indigo-500 focus:border-indigo-500",
+        placeholder: "Escribe tu mensaje...",
+        class: "message-input",
         rows: 1,
-        required: true %>
-    <%= form.submit "Enviar", class: "px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700" %>
+        required: true,
+        data: { 
+          message_form_target: "input",
+          action: "input->message-form#resize"
+        } %>
+    <%= form.submit "Enviar", class: "message-send-button", data: { message_form_target: "submit" } %>
   </div>
 <% end %>
