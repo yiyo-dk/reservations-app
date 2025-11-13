@@ -5,6 +5,7 @@ Image.destroy_all
 Reservation.destroy_all
 Host.destroy_all
 User.destroy_all
+SuperAdmin.destroy_all
 
 puts "Creando SuperAdmin..."
 SuperAdmin.create!(
