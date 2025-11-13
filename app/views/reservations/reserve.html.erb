@@ -63,21 +63,21 @@
               </div>
             </div>
 
-            <% if @reservation.start_date && @reservation.end_date %>
-              <!-- Fechas -->
+            <% if @reservation.date && @reservation.time %>
+              <!-- Fecha y hora -->
               <div style="background: rgba(217, 70, 239, 0.1); padding: 1rem; border-radius: 10px; border-left: 4px solid #d946ef;">
-                <div class="form-label" style="margin-bottom: 0.5rem; font-size: 0.85rem;">📅 Fechas</div>
+                <div class="form-label" style="margin-bottom: 0.5rem; font-size: 0.85rem;">📅 Fecha y Hora</div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                   <div>
-                    <div style="color: #d0d0e0; font-size: 0.85rem;">Inicio</div>
+                    <div style="color: #d0d0e0; font-size: 0.85rem;">Fecha</div>
                     <div style="color: #ffffff; font-size: 1rem; font-weight: 600;">
-                      <%= @reservation.start_date.strftime('%d/%m/%Y') %>
+                      <%= @reservation.date.strftime('%d/%m/%Y') %>
                     </div>
                   </div>
                   <div>
-                    <div style="color: #d0d0e0; font-size: 0.85rem;">Fin</div>
+                    <div style="color: #d0d0e0; font-size: 0.85rem;">Hora</div>
                     <div style="color: #ffffff; font-size: 1rem; font-weight: 600;">
-                      <%= @reservation.end_date.strftime('%d/%m/%Y') %>
+                      <%= @reservation.time.strftime('%H:%M') %>
                     </div>
                   </div>
                 </div>

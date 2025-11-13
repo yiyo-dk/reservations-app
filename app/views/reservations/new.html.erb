@@ -88,22 +88,22 @@
               style: "width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 10px; padding: 12px; color: #ffffff; font-size: 0.95rem; cursor: pointer;" %>
         </div>
 
-        <!-- Fechas -->
+        <!-- Fecha y Hora -->
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
-          <!-- Fecha inicio -->
+          <!-- Fecha -->
           <div>
-            <%= f.label :start_date, "📅 Fecha de Inicio", class: "form-label", style: "color: #d0d0e0; font-weight: 600; display: block; margin-bottom: 0.5rem; font-size: 1rem;" %>
+            <%= f.label :date, "📅 Fecha", class: "form-label", style: "color: #d0d0e0; font-weight: 600; display: block; margin-bottom: 0.5rem; font-size: 1rem;" %>
             <span style="color: #ef4444; margin-left: 4px;">*</span>
-            <%= f.date_field :start_date, 
+            <%= f.date_field :date, 
                 required: true,
                 style: "width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 10px; padding: 12px; color: #ffffff; font-size: 0.95rem;" %>
           </div>
 
-          <!-- Fecha fin -->
+          <!-- Hora -->
           <div>
-            <%= f.label :end_date, "📅 Fecha de Fin", class: "form-label", style: "color: #d0d0e0; font-weight: 600; display: block; margin-bottom: 0.5rem; font-size: 1rem;" %>
+            <%= f.label :time, "⏰ Hora", class: "form-label", style: "color: #d0d0e0; font-weight: 600; display: block; margin-bottom: 0.5rem; font-size: 1rem;" %>
             <span style="color: #ef4444; margin-left: 4px;">*</span>
-            <%= f.date_field :end_date, 
+            <%= f.time_field :time, 
                 required: true,
                 style: "width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 10px; padding: 12px; color: #ffffff; font-size: 0.95rem;" %>
           </div>
@@ -180,7 +180,7 @@
       </div>
       <ul style="color: #a0a0bb; font-size: 0.85rem; margin: 0.5rem 0 0 2rem; padding: 0;">
         <li>Usa un nombre claro y descriptivo</li>
-        <li>Define bien las fechas de inicio y fin</li>
+        <li>Define bien la fecha y hora de la actividad</li>
         <li>Agrega imágenes atractivas de la actividad</li>
         <li>Incluye toda la información relevante en la descripción</li>
         <li>Los campos marcados con <span style="color: #ef4444;">*</span> son obligatorios</li>

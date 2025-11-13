@@ -67,7 +67,7 @@
           <div class="info-value"><%= @reservation&.reservation_type&.humanize || "N/A" %></div>
         </div>
 
-        <div class="info-item full-width">
+        <div class="info-item">
           <div class="info-label">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -75,13 +75,20 @@
               <line x1="8" y1="2" x2="8" y2="6"></line>
               <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
-            Fechas disponibles
+            Fecha
           </div>
-          <div class="info-value date-range">
-            <span class="date-start"><%= @reservation&.start_date&.strftime("%d/%m/%Y") || "N/A" %></span>
-            <span class="date-separator">→</span>
-            <span class="date-end"><%= @reservation&.end_date&.strftime("%d/%m/%Y") || "N/A" %></span>
+          <div class="info-value"><%= @reservation&.date&.strftime("%d/%m/%Y") || "N/A" %></div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Hora
           </div>
+          <div class="info-value"><%= @reservation&.time&.strftime("%H:%M") || "N/A" %></div>
         </div>
 
         <% if @reservation&.more_info.present? %>

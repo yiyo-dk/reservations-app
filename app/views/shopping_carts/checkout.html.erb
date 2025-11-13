@@ -252,13 +252,20 @@
                 <div class="reservation-detail">
                   <span class="reservation-detail-icon">📅</span>
                   <span>
-                    <% if reservation.start_date.present? %>
-                      <%= reservation.start_date.strftime("%d/%m/%Y") %>
-                      <% if reservation.end_date.present? && reservation.end_date != reservation.start_date %>
-                        - <%= reservation.end_date.strftime("%d/%m/%Y") %>
-                      <% end %>
+                    <% if reservation.date.present? %>
+                      <%= reservation.date.strftime("%d/%m/%Y") %>
                     <% else %>
                       Fecha a coordinar
+                    <% end %>
+                  </span>
+                </div>
+                <div class="reservation-detail">
+                  <span class="reservation-detail-icon">⏰</span>
+                  <span>
+                    <% if reservation.time.present? %>
+                      <%= reservation.time.strftime("%H:%M") %>
+                    <% else %>
+                      Hora a coordinar
                     <% end %>
                   </span>
                 </div>

@@ -61,19 +61,19 @@
                   </div>
                 </div>
 
-                <!-- Fecha de inicio -->
+                <!-- Fecha -->
                 <div>
-                  <div class="form-label" style="margin-bottom: 0.25rem; font-size: 0.85rem;">Fecha de inicio</div>
+                  <div class="form-label" style="margin-bottom: 0.25rem; font-size: 0.85rem;">Fecha</div>
                   <div style="color: #ffffff; font-size: 1rem;">
-                    <%= h.start_date.strftime('%d-%m-%Y') %>
+                    <%= h.date.strftime('%d-%m-%Y') %>
                   </div>
                 </div>
 
-                <!-- Fecha de fin -->
+                <!-- Hora -->
                 <div>
-                  <div class="form-label" style="margin-bottom: 0.25rem; font-size: 0.85rem;">Fecha de fin</div>
+                  <div class="form-label" style="margin-bottom: 0.25rem; font-size: 0.85rem;">Hora</div>
                   <div style="color: #ffffff; font-size: 1rem;">
-                    <%= h.end_date.strftime('%d-%m-%Y') %>
+                    <%= h.time.strftime('%H:%M') %>
                   </div>
                 </div>
 

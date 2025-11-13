@@ -310,12 +310,12 @@
             
             <div class="reservation-detail">
               <span class="reservation-detail-icon">📅</span>
-              <span><strong>Inicio:</strong> <%= reservation.start_date.strftime('%d/%m/%Y') if reservation.start_date %></span>
+              <span><strong>Fecha:</strong> <%= reservation.date.strftime('%d/%m/%Y') if reservation.date %></span>
             </div>
             
             <div class="reservation-detail">
-              <span class="reservation-detail-icon">📆</span>
-              <span><strong>Fin:</strong> <%= reservation.end_date.strftime('%d/%m/%Y') if reservation.end_date %></span>
+              <span class="reservation-detail-icon">⏰</span>
+              <span><strong>Hora:</strong> <%= reservation.time.strftime('%H:%M') if reservation.time %></span>
             </div>
             
             <div class="reservation-detail">
@@ -327,7 +327,7 @@
           <%# Sección de Acciones %>
           <div class="reservation-actions">
             <div class="reschedule-section">
-              <%# Formulario inline para reagendar fechas %>
+              <%# Formulario inline para reagendar fecha y hora %>
               <% if reservation.disponible_status? && current_user %>
                 <%= form_with model: reservation,
                               url: update_date_reservation_path(reservation),
@@ -335,10 +335,10 @@
                               local: true,
                               class: "reschedule-form" do |f| %>
                   <div class="date-inputs">
-                    <%= f.date_field :start_date, value: reservation.start_date, class: "date-input" %>
-                    <%= f.date_field :end_date, value: reservation.end_date, class: "date-input" %>
+                    <%= f.date_field :date, value: reservation.date, class: "date-input", placeholder: "Fecha" %>
+                    <%= f.time_field :time, value: reservation.time, class: "date-input", placeholder: "Hora" %>
                   </div>
-                  <%= f.submit "🔄 Reagendar Fechas", class: "btn-reschedule" %>
+                  <%= f.submit "🔄 Reagendar", class: "btn-reschedule" %>
                 <% end %>
               <% elsif !reservation.disponible_status? %>
                 <span class="btn-disabled">

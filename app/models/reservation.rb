@@ -30,22 +30,14 @@ class Reservation < ApplicationRecord
   validates :name, presence: true
   validates :status, presence: true
   validates :reservation_type, presence: true
-  validate :dates_consistency
+  validates :date, presence: true
+  validates :time, presence: true
   validates :capacity, numericality: { only_integer: true }, allow_nil: true
 
   private
 
   def dates_consistency
-    return if start_date.blank? && end_date.blank?
-
-    if start_date.blank? || end_date.blank?
-      errors.add(:base, "Ambas fechas de inicio y fin deben estar presentes")
-      return
-    end
-
-    if end_date < start_date
-      errors.add(:end_date, "debe ser posterior o igual a la fecha de inicio")
-    end
+    # Ya no necesitamos esta validación con el nuevo modelo
   end
 end
 
