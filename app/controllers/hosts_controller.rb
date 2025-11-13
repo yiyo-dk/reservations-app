@@ -16,6 +16,15 @@ class HostsController < ApplicationController
     end
   end
 
+  def destroy
+    @host = Host.find(params[:id])
+    if @host.destroy
+      redirect_to super_admins_path, notice: "Host eliminado exitosamente."
+    else
+      redirect_to super_admins_path, alert: "No se pudo eliminar el host."
+    end
+  end
+
   private
 
   def host_params

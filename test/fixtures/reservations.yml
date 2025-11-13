@@ -9,7 +9,6 @@ one:
   end_date: 2024-07-10
   capacity: 1
   location: micasa
-  price: 100
   host: alice
 
 two:
@@ -21,5 +20,4 @@ two:
   end_date: 2024-07-10
   capacity: 1
   location: el campo
-  price: 1001
   host: chanchoman
