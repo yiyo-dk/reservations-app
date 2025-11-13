@@ -326,27 +326,6 @@
 
           <%# Sección de Acciones %>
           <div class="reservation-actions">
-            <div class="reschedule-section">
-              <%# Formulario inline para reagendar fecha y hora %>
-              <% if reservation.disponible_status? && current_user %>
-                <%= form_with model: reservation,
-                              url: update_date_reservation_path(reservation),
-                              method: :patch,
-                              local: true,
-                              class: "reschedule-form" do |f| %>
-                  <div class="date-inputs">
-                    <%= f.date_field :date, value: reservation.date, class: "date-input", placeholder: "Fecha" %>
-                    <%= f.time_field :time, value: reservation.time, class: "date-input", placeholder: "Hora" %>
-                  </div>
-                  <%= f.submit "🔄 Reagendar", class: "btn-reschedule" %>
-                <% end %>
-              <% elsif !reservation.disponible_status? %>
-                <span class="btn-disabled">
-                  🚫 No se puede reagendar (<%= reservation.status.capitalize %>)
-                </span>
-              <% end %>
-            </div>
-
             <%# Botón de contacto %>
             <div class="contact-section">
               <%= button_to "💬 Contactar Host",
