@@ -1,101 +1,168 @@
-<div class="container mx-auto p-4">
-  <h1 class="text-3xl font-bold mb-6">Perfil del Host</h1>
-
-  <div class="bg-white shadow-md rounded-lg p-6 mb-8">
-    <p class="mb-2"><strong>Nombre de host:</strong> <%= @host.hostname %></p>
-    <p><strong>Email:</strong> <%= @host.email %></p>
+<div style="min-height: 100vh; background: linear-gradient(135deg, #1e1e3f 0%, #303063 100%); padding: 2rem;">
+  
+  <!-- Header del Host -->
+  <div style="background: linear-gradient(145deg, #3a3a52 0%, #2d2d44 100%); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1);">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div style="display: flex; align-items: center; gap: 1.5rem;">
+        <!-- Foto de perfil del host -->
+        <% if @host.profile_picture_url.present? %>
+          <img src="<%= @host.profile_picture_url %>" 
+               alt="Foto de perfil de <%= @host.hostname %>" 
+               style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);">
+        <% else %>
+          <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%); display: flex; align-items: center; justify-content: center; border: 3px solid rgba(102, 126, 234, 0.5);">
+            <span style="font-size: 40px; opacity: 0.7;">🏠</span>
+          </div>
+        <% end %>
+        
+        <!-- Información del host -->
+        <div>
+          <h1 style="color: #ffffff; font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            Perfil del Host
+          </h1>
+          <p style="color: #d0d0e0; font-size: 1.1rem; margin: 0.25rem 0;">
+            <strong>Nombre:</strong> <%= @host.hostname %>
+          </p>
+          <p style="color: #d0d0e0; font-size: 1rem; margin: 0.25rem 0;">
+            <strong>Email:</strong> <%= @host.email %>
+          </p>
+        </div>
+      </div>
+      
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <%= link_to edit_host_profile_path, style: "background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); transition: all 0.3s ease; text-decoration: none; display: inline-flex; align-items: center;" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 20px; height: 20px; display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+            <path fill="currentColor" d="M21,12a1,1,0,0,0-1,1v6a1,1,0,0,1-1,1H5a1,1,0,0,1-1-1V5A1,1,0,0,1,5,4h6a1,1,0,0,0,0-2H5A3,3,0,0,0,2,5V19a3,3,0,0,0,3,3H19a3,3,0,0,0,3-3V13A1,1,0,0,0,21,12ZM6,12.76V17a1,1,0,0,0,1,1h4.24a1,1,0,0,0,.71-.29l6.92-6.93h0L21.71,8a1,1,0,0,0,0-1.42L17.47,2.29a1,1,0,0,0-1.42,0L13.23,5.12h0L6.29,12.05A1,1,0,0,0,6,12.76ZM16.76,4.41l2.83,2.83L18.17,8.66,15.34,5.83ZM8,13.17l5.93-5.93,2.83,2.83L10.83,16H8Z"></path>
+          </svg>
+          Editar Perfil
+        <% end %>
+        
+        <%= button_to host_session_path, method: :delete, style: "background: rgba(239, 68, 68, 0.2); color: #f87171; padding: 0.75rem 1.5rem; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 20px; height: 20px; display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+            <path fill="currentColor" d="M4,12a1,1,0,0,0,1,1h7.59l-2.3,2.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0l4-4a1,1,0,0,0,.21-.33,1,1,0,0,0,0-.76,1,1,0,0,0-.21-.33l-4-4a1,1,0,1,0-1.42,1.42L12.59,11H5A1,1,0,0,0,4,12ZM17,2H7A3,3,0,0,0,4,5V8A1,1,0,0,0,6,8V5A1,1,0,0,1,7,4H17a1,1,0,0,1,1,1V19a1,1,0,0,1-1,1H7a1,1,0,0,1-1-1V16a1,1,0,0,0-2,0v3a3,3,0,0,0,3,3H17a3,3,0,0,0,3-3V5A3,3,0,0,0,17,2Z"></path>
+          </svg>
+          Cerrar Sesión
+        <% end %>
+      </div>
+    </div>
   </div>
 
-  <h2 class="text-2xl font-semibold mb-4">Mis Reservas</h2>
-  <%= link_to "Agregar Reserva", new_reservation_path, class: "bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 mb-6 inline-block" %>
-
-  <% if @host.reservations.any? %>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reservations-grid">
-      <% @host.reservations.each do |r| %>
-        <div class="bg-white shadow-lg rounded-lg overflow-hidden reservation-card">
-          <div class="h-48 overflow-hidden reservation-image">
-            <% if r.images.any? %>
-              <%= image_tag r.images.first.url, class: "w-full h-full object-cover" %>
-            <% else %>
-              <%= image_tag "default-image.png", class: "w-full h-full object-cover" %>
-            <% end %>
-          </div>
-          
-          <div class="p-4 reservation-details">
-            <h3 class="text-xl font-bold mb-2"><%= r.name %></h3>
-            <p class="text-gray-600">Capacidad: <%= r.capacity %> personas</p>
-            <p class="text-lg font-semibold text-gray-800 price">$<%= number_with_delimiter(r.price, delimiter: ".") %></p>
-
-            <%= form_with model: r, url: reservation_path(r), method: :patch, local: true, class: "flex items-center gap-2 mt-4" do |f| %>
-              <%= f.select :status, 
-                  options_for_select(
-                    [["Disponible", "disponible"],
-                     ["No disponible", "no_disponible"],
-                     ["Pausada", "pausada"]],
-                    r.status
-                  ),
-                  {}, 
-                  class: "border border-gray-300 rounded px-2 py-1 text-sm"
-              %>
-              <%= f.submit "Guardar", class: "bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600 cursor-pointer" %>
-            <% end %>
-
-            <% if r.users.any? %>
-              <div class="mt-4 pt-4 border-t border-gray-200">
-                <p class="font-bold text-gray-700 mb-2">Iniciar Chat con Usuarios:</p>
-                <% r.users.each do |user| %>
-                  <div class="flex items-center justify-between my-2 p-2 bg-gray-50 rounded">
-                    <span class="text-sm font-medium"><%= user.username %></span>
-                    
-                    <%= button_to "Chatear", 
-                        chats_path(chat: { reservation_id: r.id, user_id: user.id }),
-                        method: :post,
-                        class: "bg-indigo-500 text-white px-3 py-1 text-xs rounded hover:bg-indigo-600 cursor-pointer" %>
-                  </div>
-                <% end %>
-              </div>
-            <% else %>
-              <p class="text-gray-500 text-sm mt-4 pt-4 border-t border-gray-200">Esta reserva no tiene usuarios asociados todavía.</p>
-            <% end %>
-            <%= button_to "Eliminar", reservation_path(r),
-                  method: :delete,
-                  data: { confirm: "¿Seguro que deseas eliminar esta reserva?" },
-                  class: "bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 mt-4 text-sm inline-block w-full cursor-pointer" %>
-
-          </div>
-        </div>
+  <!-- Sección Mis Reservas -->
+  <div style="background: linear-gradient(145deg, #3a3a52 0%, #2d2d44 100%); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <h2 style="color: #ffffff; font-size: 1.8rem; font-weight: 700; margin: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+        Mis Reservas
+      </h2>
+      <%= link_to new_reservation_path, style: "background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); transition: all 0.3s ease; display: inline-block;" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 20px; height: 20px; display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+          <path fill="currentColor" d="M19,11H13V5a1,1,0,0,0-2,0v6H5a1,1,0,0,0,0,2h6v6a1,1,0,0,0,2,0V13h6a1,1,0,0,0,0-2Z"></path>
+        </svg>
+        Agregar Reserva
       <% end %>
     </div>
-  <% else %>
-    <p class="text-gray-600">No tienes reservas todavía.</p>
-  <% end %>
 
-  <%= button_to "Cerrar sesión", host_session_path, method: :delete,
-        class: "bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800 mt-8 inline-block cursor-pointer" %>
-</div>
-<h3>Reservas pendientes</h3>
-<%= render partial: 'reservations/confirm_reservations', locals: { pending_user_reservations: @pending_user_reservations } %>
+    <% if @host.reservations.any? %>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
+        <% @host.reservations.each do |r| %>
+          <div style="background: rgba(102, 126, 234, 0.1); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); border: 1px solid rgba(102, 126, 234, 0.2); transition: all 0.3s ease;">
+            <div style="height: 220px; overflow: hidden; position: relative;">
+              <% if r.images.any? %>
+                <%= image_tag r.images.first.url, style: "width: 100%; height: 100%; object-fit: cover;" %>
+              <% else %>
+                <%= image_tag "default-image.png", style: "width: 100%; height: 100%; object-fit: cover;" %>
+              <% end %>
+            </div>
+            
+            <div style="padding: 1.5rem;">
+              <h3 style="color: #ffffff; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;"><%= r.name %></h3>
+              <p style="color: #d0d0e0; margin-bottom: 1rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle; margin-right: 0.25rem;">
+                  <path fill="currentColor" d="M12,12.5a3.5,3.5,0,1,1,3.5-3.5A3.5,3.5,0,0,1,12,12.5Zm0-5a1.5,1.5,0,1,0,1.5,1.5A1.5,1.5,0,0,0,12,7.5ZM12,2A10,10,0,0,0,2,12a9.89,9.89,0,0,0,2.26,6.33l-2,2a1,1,0,0,0-.21,1.09A1,1,0,0,0,3,22H12A10,10,0,0,0,12,2Zm0,18H5.41l.93-.93a1,1,0,0,0,0-1.42A8,8,0,1,1,12,20Z"></path>
+                </svg>
+                Capacidad: <%= r.capacity %> personas
+              </p>
 
-<%= button_to "Cerrar sesión", host_session_path, method: :delete,
-      class: "bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800 mt-4 inline-block" %>
+              <%= form_with model: r, url: reservation_path(r), method: :patch, local: true, data: { turbo: false }, style: "display: flex; gap: 0.5rem; margin-bottom: 1rem;" do |f| %>
+                <%= f.select :status, 
+                    options_for_select(
+                      [["Disponible", "disponible"],
+                       ["No disponible", "no_disponible"],
+                       ["Pausada", "pausada"]],
+                      r.status
+                    ),
+                    {}, 
+                    style: "flex: 1; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 6px; padding: 0.5rem; color: #ffffff; font-size: 0.9rem;"
+                %>
+                <%= f.submit "Guardar", style: "background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 0.5rem 1rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem;" %>
+              <% end %>
 
-<div class="mt-8">
-  <h3 class="text-2xl font-semibold mb-4">Reseñas recibidas</h3>
-  <% if @review_hosts.present? %>
-    <div class="grid grid-cols-1 gap-4">
-      <% @review_hosts.each do |rh| %>
-        <div class="bg-white shadow rounded p-4 border border-gray-200">
-          <div class="flex items-center justify-between">
-            <h4 class="text-lg font-bold"><%= rh.title %></h4>
-            <div class="text-sm text-gray-600">por <%= rh.user&.username || 'Usuario eliminado' %></div>
+              <% if r.users.any? %>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                  <p style="color: #ffffff; font-weight: 700; margin-bottom: 0.75rem; font-size: 0.9rem;">Usuarios inscritos:</p>
+                  <% r.users.each do |user| %>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; padding: 0.5rem; background: rgba(255, 255, 255, 0.05); border-radius: 6px;">
+                      <span style="color: #d0d0e0; font-size: 0.85rem; font-weight: 500;"><%= user.username %></span>
+                      
+                      <%= button_to chats_path(chat: { reservation_id: r.id, user_id: user.id }), method: :post, style: "background: rgba(99, 102, 241, 0.3); color: #a5b4fc; padding: 0.4rem 0.8rem; border: 1px solid rgba(99, 102, 241, 0.5); border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600;" do %>
+                        💬 Chatear
+                      <% end %>
+                    </div>
+                  <% end %>
+                </div>
+              <% else %>
+                <p style="color: #9ca3af; font-size: 0.85rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">Esta reserva no tiene usuarios asociados todavía.</p>
+              <% end %>
+
+              <%= button_to reservation_path(r), method: :delete, data: { confirm: "¿Seguro que deseas eliminar esta reserva?" }, style: "width: 100%; background: rgba(239, 68, 68, 0.2); color: #f87171; padding: 0.65rem; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 1rem; font-size: 0.9rem;" do %>
+                🗑️ Eliminar
+              <% end %>
+            </div>
           </div>
-          <div class="mt-2 text-yellow-600 font-semibold">Rating: <%= rh.rating || 'N/A' %>/5</div>
-          <p class="mt-2 text-gray-700"><%= rh.description %></p>
-          <div class="mt-2 text-xs text-gray-500">Fecha: <%= l(rh.created_at, format: :short) %></div>
-        </div>
-      <% end %>
-    </div>
-  <% else %>
-    <p class="text-gray-600">Aún no hay reseñas para este host.</p>
-  <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p style="color: #9ca3af; text-align: center; padding: 2rem;">No tienes reservas todavía.</p>
+    <% end %>
+  </div>
+
+  <!-- Sección Reservas Pendientes -->
+  <div style="background: linear-gradient(145deg, #3a3a52 0%, #2d2d44 100%); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1);">
+    <h2 style="color: #ffffff; font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+      Reservas Pendientes
+    </h2>
+    
+    <% if @pending_user_reservations.blank? %>
+      <p style="color: #9ca3af; text-align: center; padding: 2rem;">No hay reservas pendientes</p>
+    <% else %>
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <% @pending_user_reservations.each do |ur| %>
+          <div style="background: rgba(102, 126, 234, 0.1); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(102, 126, 234, 0.2); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div style="flex: 1;">
+              <h3 style="color: #ffffff; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">
+                <%= ur.reservation&.name || "Reserva sin nombre" %>
+              </h3>
+              <p style="color: #d0d0e0; margin: 0;">
+                <strong>Usuario:</strong> <%= ur.user&.username || "sin usuario" %> (<%= ur.user&.email || "sin email" %>)
+              </p>
+            </div>
+            
+            <div style="display: flex; gap: 0.75rem;">
+              <%= button_to confirm_reserve_reservation_path(id: ur.reservation&.id, user_reservation_id: ur.id), method: :patch, form: { data: { turbo_stream: true } }, style: "background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 0.65rem 1.25rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 20px; height: 20px; display: inline-block; vertical-align: middle;">
+                  <path fill="currentColor" d="M18.71,7.21a1,1,0,0,0-1.42,0L9.84,14.67,6.71,11.53A1,1,0,1,0,5.29,13l3.84,3.84a1,1,0,0,0,1.42,0l8.16-8.16A1,1,0,0,0,18.71,7.21Z"></path>
+                </svg>
+              <% end %>
+
+              <%= button_to cancel_reserve_reservation_path(id: ur.reservation&.id, user_reservation_id: ur.id), method: :patch, form: { data: { turbo_stream: true } }, style: "background: rgba(239, 68, 68, 0.2); color: #f87171; padding: 0.65rem 1.25rem; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; font-weight: 600; cursor: pointer;" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 20px; height: 20px; display: inline-block; vertical-align: middle;">
+                  <path fill="currentColor" d="M13.41,12l4.3-4.29a1,1,0,1,0-1.42-1.42L12,10.59,7.71,6.29A1,1,0,0,0,6.29,7.71L10.59,12l-4.3,4.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l4.29,4.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"></path>
+                </svg>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
 </div>

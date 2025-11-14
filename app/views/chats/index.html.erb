@@ -1,2 +1,97 @@
-<h1>Chats#index</h1>
-<p>Find me in app/views/chats/index.html.erb</p>
+<div class="chat-container">
+  <!-- Botón volver -->
+  <div class="back-button-container">
+    <%= link_to root_path, class: "btn-back-home" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      Volver al Inicio
+    <% end %>
+  </div>
+
+  <!-- Título de la página -->
+  <div class="detail-header">
+    <h1 class="detail-title">
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      Mis Conversaciones
+    </h1>
+  </div>
+
+  <% if @chats.any? %>
+    <div class="chats-grid">
+      <% @chats.each do |chat| %>
+        <div class="chat-list-card">
+          <%= link_to chat_path(chat), class: "chat-list-link" do %>
+            <div class="chat-list-header">
+              <% if current_host %>
+                <%# Usuario con quien habla el host %>
+                <% other_user = chat.user %>
+                <div class="chat-list-profile">
+                  <% if other_user.profile_picture_url.present? %>
+                    <img src="<%= other_user.profile_picture_url %>" alt="<%= other_user.username %>">
+                  <% else %>
+                    <div class="chat-list-profile-initial">
+                      <%= other_user.username.first.upcase %>
+                    </div>
+                  <% end %>
+                </div>
+              <% else %>
+                <%# Host con quien habla el usuario %>
+                <% other_host = chat.host %>
+                <div class="chat-list-profile">
+                  <% if other_host.profile_picture_url.present? %>
+                    <img src="<%= other_host.profile_picture_url %>" alt="<%= other_host.hostname %>">
+                  <% else %>
+                    <div class="chat-list-profile-initial">
+                      <%= other_host.hostname.first.upcase %>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
+              
+              <div class="chat-list-info">
+                <h3 class="chat-list-title"><%= chat.reservation.name %></h3>
+                <p class="chat-list-subtitle">
+                  <% if current_host %>
+                    Con: <%= chat.user.username %>
+                  <% else %>
+                    Con: <%= chat.host.hostname %>
+                  <% end %>
+                </p>
+              </div>
+            </div>
+            
+            <% if chat.messages.any? %>
+              <div class="chat-list-last-message">
+                <p class="last-message-text">
+                  <%= truncate(chat.messages.last.content, length: 80) %>
+                </p>
+                <small class="last-message-time">
+                  <%= chat.messages.last.created_at.strftime("%d/%m/%Y %H:%M") %>
+                </small>
+              </div>
+            <% else %>
+              <p class="chat-list-no-messages">No hay mensajes todavía</p>
+            <% end %>
+            
+            <div class="chat-list-arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="no-reviews">
+      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <p>No tienes conversaciones activas</p>
+      <p class="no-reviews-subtitle">Las conversaciones aparecerán aquí cuando tengas reservas activas</p>
+    </div>
+  <% end %>
+</div>

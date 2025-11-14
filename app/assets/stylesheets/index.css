@@ -1,13 +1,15 @@
 .top-bar {
-  background-color: #1a1a2e;
-  border-bottom: 1px solid #2d2d44;
+  background-color: #242457;
+  border-bottom: 1px solid #242457;
   padding: 20px 40px;
   margin: 0cm;
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: sticky;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  top: 0;
+  z-index: 9999;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
 }
 
 .top-bar span {
@@ -17,13 +19,14 @@
 
 /* Logo OnlyFruits */
 .logo {
-  font-size: 2rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, #a855f7 0%, #d946ef 50%, #ec4899 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-image {
+  height: 150px;
+  width: auto;
+  object-fit: contain;
 }
 
 /* Buscador principal */
@@ -38,8 +41,8 @@
   border-radius: 8px 0 0 8px;
   border: none;
   font-size: 1rem;
-  background: #23233a;
-  color: #f3f4f6;
+  background: #52526a;
+  color: #ffffff;
   outline: none;
   min-width: 260px;
 }
@@ -60,12 +63,32 @@
 .search-results {
   margin: 30px auto 20px auto;
   max-width: 1200px;
+  text-align: center;
 }
 .search-results h3 {
   color: #f3f4f6;
   font-size: 1.3rem;
   font-weight: 700;
   margin-bottom: 18px;
+}
+.btn-clear-filter {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  text-decoration: none;
+}
+.btn-clear-filter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
 }
 
 /* Contenedor de botones de autenticación */
@@ -74,6 +97,8 @@
   flex-direction: column;
   gap: 10px;
   align-items: flex-end;
+  /* Asegura que ambos botones tengan el mismo ancho y que el texto no haga wrap */
+  width: 320px;
 }
 
 /* Estilos para botones de autenticación */
@@ -88,9 +113,17 @@
   background: linear-gradient(135deg, #6b46c1 0%, #8b5cf6 100%);
   color: white;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex; /* Asegura mismo alto entre <button> y <a> */
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  box-sizing: border-box;
   min-width: 200px;
+  width: 100%;
+  white-space: nowrap; /* Evita salto de línea para mantener misma altura */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .btn-auth:hover {
@@ -131,9 +164,94 @@
 
 .button-group {
   display: flex;
-  gap: 5px;
+  gap: 0;
   align-items: center;
   position: relative; /* Needed for absolute positioning of cart modal */
+  z-index: 10001; /* Ensure button group is above other content */
+}
+
+/* Mensaje de bienvenida */
+.welcome-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 30px;
+  gap: 15px;
+}
+
+.welcome-message img {
+  width: 80px !important;
+  height: 80px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4), 0 0 20px rgba(168, 85, 247, 0.2) !important;
+  
+  transition: all 0.3s ease;
+}
+
+.welcome-message img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6), 0 0 30px rgba(168, 85, 247, 0.3) !important;
+  border-color: rgba(236, 72, 153, 0.8);
+}
+
+.welcome-username {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #d946ef 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-shadow: 0 2px 10px rgba(168, 85, 247, 0.3);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  animation: shimmer 3s ease-in-out infinite;
+  background-size: 200% auto;
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* Botones con iconos (estilo consistente) */
+.icon-button {
+  display: flex;
+  background: none;
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.user-action-button {
+  margin-right: 10px;
+}
+
+.icon-button-separator {
+  margin-right: 0;
+}
+
+.icon-button svg {
+  width: 48px;
+  height: 48px;
+  transition: transform 0.3s ease-in-out;
+  display: block;
+}
+
+.icon-button:hover svg {
+  transform: scale(1.1);
 }
 
 .modal {
@@ -154,50 +272,206 @@
 .modal.show {
   visibility: visible;
   opacity: 1;
-  z-index: 1000;
+  z-index: 10000;
 }
 
 .modal-content {
   position: relative;
-  background: #1a1a2e;
-  padding: 2rem;
+  background: #4a4a60;
+  padding: 1.5rem;
   border-radius: 10px;
-  width: 400px;
+  width: 450px;
+  max-width: 90vw;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  background: linear-gradient(145deg, #3a3a52 0%, #2d2d44 100%);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.auth-card h2 {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #d0d0e0;
+  font-size: 0.95rem;
+}
+
+.auth-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.auth-link:hover {
+  color: #764ba2;
+  text-decoration: underline;
 }
 
 .input-form {
   width: 100%;
-  padding: 5px 5px 10px 5px;
+  padding: 12px 15px;
   outline: 0;
-  border: 1px solid rgba(105, 105, 105, 0.397);
+  border: 1px solid rgba(102, 126, 234, 0.3);
   border-radius: 10px;
   margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
-.submit-form{
-  margin-left: 3px;
+.input-form:focus {
+  border-color: #667eea;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input-form::placeholder {
+  color: #a0a0bb;
+}
+
+.form-label {
+  display: block;
+  color: #d0d0e0;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.submit-form {
+  margin-top: 1rem;
   width: 100%;
+  padding: 14px 20px;
   outline: 0;
   cursor: pointer;
-  background-color: rgba(40, 133, 226, 0.46);
-  border: 1px solid rgba(105, 105, 105, 0.397);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  box-sizing: border-box;
+}
+
+.submit-form:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.submit-form:active {
+  transform: translateY(0);
+}
+
+.auth-card input[type="checkbox"] {
+  margin-right: 0.5rem;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+.auth-card label[for="user_remember_me"],
+.auth-card label[for="remember_me"] {
+  color: #d0d0e0;
+  font-weight: 400;
+  cursor: pointer;
+  display: inline;
+}
+
+.login-error {
+  background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+  color: white;
+  padding: 1rem;
   border-radius: 10px;
+  margin-bottom: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(238, 9, 121, 0.3);
+}
+
+.login-error h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.registration-errors {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.25rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.registration-errors h3 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.registration-errors ul {
+  margin: 0;
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+.registration-errors li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.registration-errors li:last-child {
+  margin-bottom: 0;
 }
 
 .close-button{
   position: absolute;
-  top: 0px;
-  right: 0px;
-  background: none;
+  top: 10px;
+  right: 10px;
+  background: rgba(102, 126, 234, 0.1);
   border: none;
   cursor: pointer;
-  padding: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-button:hover {
+  background: rgba(102, 126, 234, 0.2);
+  transform: rotate(90deg);
 }
 
 .close-button svg{
-  width: 48px;
-  height: 48px;
-  fill: #333;
+  width: 32px;
+  height: 32px;
+  fill: #667eea;
 }
 
 .alert{
@@ -226,9 +500,18 @@
   border: none;
   cursor: pointer;
   align-items: center;
+  justify-content: center;
   height: 48px;
   overflow: visible;
-  padding: 0;             
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+  position: relative;
+}
+
+#cart {
+  position: relative;
+  z-index: 10002;
 }
 
 .logout-button svg,
@@ -238,6 +521,7 @@
   width: 48px;
   height: 48px;
   transition: transform 0.3s ease-in-out;
+  display: block;
 }
 
 .logout-button:hover svg,
@@ -251,20 +535,47 @@
   position: absolute;
   top: 110%;
   right: 0; 
-  background: #1a1a2e;
+  background: #4a4a60;
   padding: 2rem;
   border-radius: 10px;
   width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
   visibility: hidden;
   opacity: 0;
   transition: opacity 0.3s;
-  z-index: 1000;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10000;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 .shopping-cart.show {
   visibility: visible;
   opacity: 1;
+}
+
+.shopping-cart ul {
+  max-height: 50vh;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  padding-right: 0.5rem;
+}
+
+.shopping-cart ul::-webkit-scrollbar {
+  width: 8px;
+}
+
+.shopping-cart ul::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.shopping-cart ul::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.6);
+  border-radius: 10px;
+}
+
+.shopping-cart ul::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.8);
 }
 
 .cart-item {

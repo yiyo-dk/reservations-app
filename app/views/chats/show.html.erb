@@ -1,55 +1,85 @@
-<%# Contenedor principal para centrar la caja del chat vertical y horizontalmente %>
-<div class="flex justify-center items-center min-h-screen bg-gray-100 p-4">
+<div class="chat-container">
+  <!-- Botón volver -->
+  <div class="back-button-container">
+    <%= link_to chats_path, class: "btn-back-home" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      Volver a Mis Chats
+    <% end %>
+  </div>
 
-  <%# La "cajita" del chat con tamaño fijo y estructura interna %>
-  <div class="w-full max-w-2xl bg-white rounded-xl shadow-lg border border-gray-200 flex flex-col h-[70vh] max-h-[600px]"> 
-    <%# Usamos h-[70vh] para altura relativa a la ventana y max-h-[600px] como límite %>
-
-    <%# 1. Encabezado del chat (No cambia mucho, solo dentro de la caja) %>
-    <div class="px-6 py-4 border-b border-gray-200 flex-shrink-0"> 
-      <%# flex-shrink-0 evita que el header se encoja %>
-      <h1 class="text-lg font-semibold text-center mb-2">
-        Reserva: <%= @chat.reservation.name %>
-      </h1>
-      <h2 class="text-md text-center text-gray-700">
-        Conversando con:
-        <span class="font-semibold text-indigo-600">
+  <div class="chat-main-wrapper">
+    <div class="chat-box">
+      <!-- Header del chat -->
+      <div class="chat-header">
+        <div class="chat-header-content">
           <% if current_host %>
-            <%= @chat.user.username %>
+            <%# Usuario con quien habla el host %>
+            <% other_user = @chat.user %>
+            <div class="chat-profile-picture">
+              <% if other_user.profile_picture_url.present? %>
+                <img src="<%= other_user.profile_picture_url %>" alt="<%= other_user.username %>">
+              <% else %>
+                <div class="chat-profile-initial">
+                  <%= other_user.username.first.upcase %>
+                </div>
+              <% end %>
+            </div>
           <% else %>
-            <%= @chat.host.hostname %>
+            <%# Host con quien habla el usuario %>
+            <% other_host = @chat.host %>
+            <div class="chat-profile-picture">
+              <% if other_host.profile_picture_url.present? %>
+                <img src="<%= other_host.profile_picture_url %>" alt="<%= other_host.hostname %>">
+              <% else %>
+                <div class="chat-profile-initial">
+                  <%= other_host.hostname.first.upcase %>
+                </div>
+              <% end %>
+            </div>
           <% end %>
-        </span>
-      </h2>
-      <%# Botón de regreso (opcionalmente puedes moverlo fuera de la caja si prefieres) %>
-      <div class="mt-2 text-center">
-        <% if current_host %>
-          <%= link_to "Volver a Mis Reservas", host_reservations_path, class: "text-sm text-blue-600 hover:underline" %>
-        <% elsif current_user %>
-          <%= link_to "Volver a Mis Reservas", user_reservations_path, class: "text-sm text-blue-600 hover:underline" %>
+          
+          <div class="chat-header-info">
+            <h1 class="chat-title">Reserva: <%= @chat.reservation.name %></h1>
+            <p class="chat-subtitle">
+              <% if current_host %>
+                Conversación con <%= @chat.user.username %>
+              <% else %>
+                Conversación con <%= @chat.host.hostname %>
+              <% end %>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Área de mensajes -->
+      <% current_sender = current_host || current_user %>
+      <div id="<%= dom_id(@chat, :messages) %>" 
+           class="chat-messages-area"
+           data-controller="scroll chat-styling"
+           data-action="turbo:after-stream-render->scroll#onMessageAdded turbo:after-stream-render->chat-styling#styleMessages"
+           data-chat-styling-current-sender-id-value="<%= current_sender.id %>"
+           data-chat-styling-current-sender-type-value="<%= current_sender.class.name %>">
+
+        <%= turbo_stream_from @chat %>
+        <% if @messages.any? %>
+          <%= render @messages %>
+        <% else %>
+          <div class="no-messages">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <p>No hay mensajes todavía.</p>
+            <p class="no-messages-subtitle">¡Inicia la conversación!</p>
+          </div>
         <% end %>
       </div>
+      
+      <!-- Formulario de mensajes -->
+      <div class="chat-input-area">
+        <%= render "messages/form", chat: @chat, message: @message %>
+      </div>
     </div>
-
-    <%# 2. Contenedor de mensajes (Este es el que tendrá scroll interno) %>
-    <%# flex-1 hace que ocupe el espacio vertical restante %>
-    <%# overflow-y-auto añade el scroll vertical solo cuando es necesario %>
-    <div id="<%= dom_id(@chat, :messages) %>" class="flex-1 p-4 overflow-y-auto bg-gray-50">
-      <%= turbo_stream_from @chat %>
-      <% if @messages.any? %>
-        <% @messages.each do |message| %>
-          <%= render "messages/message", message: message, current_user: (current_host || current_user) %>
-        <% end %>
-      <% else %>
-         <p class="text-center text-gray-500">No hay mensajes todavía.</p>
-      <% end %>
-    </div>
-
-    <%# 3. Formulario de envío (Fijo en la parte inferior de la caja) %>
-    <div id="message_form" class="px-6 py-4 border-t border-gray-200 bg-gray-100 flex-shrink-0"> 
-      <%# flex-shrink-0 evita que el form se encoja %>
-      <%= render "messages/form", chat: @chat, message: @message %>
-    </div>
-
-  </div> <%# Fin de la "cajita" del chat %>
-</div> <%# Fin del contenedor de centrado %>
+  </div>
+</div>

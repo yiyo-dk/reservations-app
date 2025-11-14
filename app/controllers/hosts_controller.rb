@@ -6,11 +6,22 @@ class HostsController < ApplicationController
   def create
     @host = Host.new(host_params)
     if @host.save
-      session[:host_id] = @host.id  # lo logueamos automáticamente
-      redirect_to reservations_path, notice: "Cuenta de host creada con éxito"
+      # No iniciamos sesión automáticamente si queremos redirigir sin login
+      # session[:host_id] = @host.id  
+      redirect_to root_path, notice: "Cuenta de host creada con éxito. Por favor, inicia sesión."
     else
-      flash.now[:alert] = "Hubo un error al crear la cuenta"
-      render :new, status: :unprocessable_entity
+      # Guardar errores en flash para mostrarlos en el modal
+      flash[:host_errors] = @host.errors.full_messages
+      redirect_to root_path(open_host_register: true)
+    end
+  end
+
+  def destroy
+    @host = Host.find(params[:id])
+    if @host.destroy
+      redirect_to super_admins_path, notice: "Host eliminado exitosamente."
+    else
+      redirect_to super_admins_path, alert: "No se pudo eliminar el host."
     end
   end
 

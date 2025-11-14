@@ -1,5 +1,6 @@
 development:
   adapter: async
+  # Usando async para desarrollo local (no requiere Redis)
 
 test:
   adapter: test

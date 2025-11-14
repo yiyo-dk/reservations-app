@@ -1,0 +1,72 @@
+/* Contenedor: 3 columnas en fila, se ajustan y pueden bajar en pantallas pequeñas */
+.super-admin-tables {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.table-section {
+  flex: 1 1 320px;
+  max-width: 32%;
+  min-width: 260px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #ddd; 
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.table-section h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Wrapper con límite de alto y scroll independiente por tabla */
+.table-scroll {
+  max-height: 420px; 
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tabla ocupa todo el ancho del contenedor */
+.table-section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Celdas */
+.table-section th,
+.table-section td {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+/* Cabecera pegajosa al hacer scroll dentro de la caja */
+.table-section thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Ajustes finos */
+.table-section tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 900px) {
+  .table-section {
+    max-width: 100%;
+    width: 100%;
+  }
+  .table-scroll {
+    max-height: 320px;
+  }
+}

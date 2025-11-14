@@ -8,11 +8,17 @@ class UsersController < ApplicationController
   def create
     @user = User.new(user_params)
     if @user.save
+      session[:user_id] = @user.id
       flash[:alert] = "Usuario creado exitosamente."
       redirect_to root_path
     else
-      flash[:alert] = @user.errors.full_messages.join(", ")
-      redirect_to new_user_path
+      # Renderiza la vista de home con el modal abierto mostrando errores
+      @searching = false
+      @search_query = nil
+      @search_error = nil
+      @reservations = Reservation.where(status: 'disponible')
+      @reservations_by_category = @reservations.group_by(&:reservation_type).sort
+      render 'home/index', status: :unprocessable_entity
     end
   end
 
@@ -31,6 +37,29 @@ class UsersController < ApplicationController
     end
   end
 
+  def edit_super_admin
+    @user = User.find(params[:id])
+  end
+
+  def update_super_admin
+    @user = User.find(params[:id])
+    if @user.update(user_params_edit)
+      redirect_to super_admins_path, notice: "Usuario actualizado exitosamente."
+    else
+      flash.now[:alert] = @user.errors.full_messages.join(", ")
+      render :edit_super_admin
+    end
+  end
+
+  def destroy
+    @user = User.find(params[:id])
+    if @user.destroy
+      redirect_to super_admins_path, notice: "Usuario eliminado exitosamente."
+    else
+      redirect_to super_admins_path, alert: "No se pudo eliminar el usuario."
+    end
+  end
+
   private
 
   def user_params
@@ -39,8 +68,11 @@ class UsersController < ApplicationController
 
   # Solo para edición, permitimos password opcional
   def user_params_edit
-    permitted = [:username, :email]
-    permitted << :password if params[:user][:password].present?
+    permitted = [:username, :email, :profile_picture_url]
+    if params[:user][:password].present?
+      permitted << :password
+      permitted << :password_confirmation
+    end
     params.require(:user).permit(permitted)
   end
 

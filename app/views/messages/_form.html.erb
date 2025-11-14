@@ -1,16 +1,21 @@
-<%= form_with model: [chat, message], url: chat_messages_path(chat), data: { turbo: false, turbo_frame: "_top" } do |form| %>
-  <div>
-    <%= form.label :content, "Tu Mensaje" %>
-    <%= form.text_area :content, required: true %>
-  </div>
-  <% if message.errors.any? %>
-    <div style="color: red;">
-      <% message.errors.full_messages.each do |error| %>
-        <p><%= error %></p>
-      <% end %>
-    </div>
-  <% end %>
-  <div>
-    <%= form.submit "Enviar Mensaje" %>
+<%# Formulario para enviar mensajes %>
+<%= form_with model: [chat, message],
+              url: chat_messages_path(chat),
+              local: false,
+              id: dom_id(chat, "form"),
+              class: "message-form",
+              data: { controller: "message-form", action: "turbo:submit-end->message-form#resetForm" } do |form| %>
+
+  <div class="message-form-wrapper">
+    <%= form.text_area :content,
+        placeholder: "Escribe tu mensaje...",
+        class: "message-input",
+        rows: 1,
+        required: true,
+        data: { 
+          message_form_target: "input",
+          action: "input->message-form#resize"
+        } %>
+    <%= form.submit "Enviar", class: "message-send-button", data: { message_form_target: "submit" } %>
   </div>
 <% end %>

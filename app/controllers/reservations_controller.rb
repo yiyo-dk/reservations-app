@@ -1,10 +1,10 @@
 class ReservationsController < ApplicationController
   before_action :require_login, 
                 except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index, :update_date, :update_date, 
-                         :update]
+                         :update, :destroy_super_admin]
   before_action :set_host, 
                 except: [:reserve_shopping_cart, :reserve, :detailed_info, :user_index, :update_date, :update_date, 
-                         :update]
+                         :update, :destroy_super_admin]
 
   def index
     @reservations = @host.reservations
@@ -23,13 +23,19 @@ class ReservationsController < ApplicationController
   def create
     @reservation = current_host.reservations.build(reservation_params)
     if @reservation.save
-      redirect_to host_reservations_path, notice: "Reserva creada correctamente"
+      # Crear imágenes si se proporcionaron URLs
+      if params[:reservation][:image_urls].present?
+        params[:reservation][:image_urls].reject(&:blank?).each do |url|
+          @reservation.images.create(url: url)
+        end
+      end
+      redirect_to host_profile_path, notice: "Reserva creada correctamente"
     else
       render :new, status: :unprocessable_entity
     end
   end
   def user_index
-    @reservations = current_user.reservations.includes(:host, :images).order(start_date: :desc)
+    @reservations = current_user.reservations.includes(:host, :images).order(date: :desc)
   end
   def reserve_shopping_cart
     shopping_cart = session[:shopping_cart] || {}
@@ -72,14 +78,14 @@ class ReservationsController < ApplicationController
     @user_reservation = UserReservation.find_by(id: params[:user_reservation_id])
 
     if @user_reservation.nil?
-      redirect_to host_reservations_path, alert: "No se encontró la reserva."
+      redirect_to host_profile_path, alert: "No se encontró la reserva."
       return
     end
 
     if @user_reservation.update(status: "confirmed")
-      redirect_to host_reservations_path, notice: "Reserva confirmada"
+      redirect_to host_profile_path, notice: "Reserva confirmada"
     else
-      redirect_to host_reservations_path, alert: "No se pudo actualizar la reserva"
+      redirect_to host_profile_path, alert: "No se pudo actualizar la reserva"
     end
   end
 
@@ -87,14 +93,14 @@ class ReservationsController < ApplicationController
     @user_reservation = UserReservation.find_by(id: params[:user_reservation_id])
 
     if @user_reservation.nil?
-      redirect_to host_reservations_path, alert: "No se encontró la reserva."
+      redirect_to host_profile_path, alert: "No se encontró la reserva."
       return
     end
 
     if @user_reservation.update(status: "cancelled")
-      redirect_to host_reservations_path, notice: "Reserva cancelada"
+      redirect_to host_profile_path, notice: "Reserva cancelada"
     else
-      redirect_to host_reservations_path, alert: "No se pudo actualizar la reserva"
+      redirect_to host_profile_path, alert: "No se pudo actualizar la reserva"
 
     end
   end
@@ -106,13 +112,13 @@ class ReservationsController < ApplicationController
     # Cargar la reserva según el tipo de usuario
     if current_user
       @reservation = current_user.reservations.find(params[:id])
-     else
-       redirect_to root_path, alert: "Debes iniciar sesión para actualizar la reserva"
+    else
+      redirect_to root_path, alert: "Debes iniciar sesión para actualizar la reserva"
       return
     end
 
-    # Solo permite actualizar start_date y end_date
-    if @reservation.update(reservation_params.slice(:start_date, :end_date))
+    # Solo permite actualizar date y time
+    if @reservation.update(reservation_params.slice(:date, :time))
       redirect_to user_reservations_path, notice: 'Reserva reagendada con éxito.'
     else
       flash.now[:alert] = "Error al reagendar: #{@reservation.errors.full_messages.join(', ')}"
@@ -121,23 +127,37 @@ class ReservationsController < ApplicationController
   end
 
   def update
-    if current_user
-      @reservation = current_user.reservations.find(params[:user_id])
-      
-    elsif current_host
+    if current_host
       @reservation = current_host.reservations.find(params[:id])
       if @reservation.update(reservation_params)
-        redirect_to host_reservations_path, notice: "Disponibilidad actualizada correctamente"
+        redirect_to host_profile_path, notice: "Reserva actualizada correctamente"
       else
-        redirect_to host_reservations_path, alert: "No se pudo actualizar la reserva"
+        redirect_to host_profile_path, 
+                    alert: "No se pudo actualizar la reserva: #{@reservation.errors.full_messages.join(', ')}"
       end
+    elsif current_user
+      # Los usuarios actualizan sus UserReservation, no la Reservation directamente
+      @user_reservation = current_user.user_reservations.find_by(reservation_id: params[:id])
+      if @user_reservation&.reservation&.update(reservation_params.slice(:date, :time))
+        redirect_to user_reservations_path, notice: 'Reserva actualizada con éxito.'
+      else
+        redirect_to user_reservations_path, alert: "No se pudo actualizar la reserva"
+      end
+    else
+      redirect_to root_path, alert: "Debes iniciar sesión"
     end
   end
 
   def destroy
     @reservation = current_host.reservations.find(params[:id])
     @reservation.destroy
-    redirect_to host_reservations_path, notice: "Reserva eliminada correctamente"
+    redirect_to host_profile_path, notice: "Reserva eliminada correctamente"
+  end
+
+  def destroy_super_admin
+    @reservation = Reservation.find(params[:id])
+    @reservation.destroy
+    redirect_to super_admins_path, notice: "Reserva eliminada correctamente"
   end
 
   private
@@ -157,7 +177,7 @@ class ReservationsController < ApplicationController
   end
 
   def reservation_params
-    params.require(:reservation).permit(:name, :status, :capacity, :price, :reservation_type, :start_date, :end_date, 
+    params.require(:reservation).permit(:name, :status, :capacity, :reservation_type, :date, :time, 
                                         :more_info)
   end
 end

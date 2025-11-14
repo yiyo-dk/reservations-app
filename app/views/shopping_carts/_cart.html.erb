@@ -5,7 +5,7 @@
     <ul>
       <% shopping_cart.each do |id, qty| %>
         <li class="cart-item">
-          <%= Reservation.find(id).name %> — precio: <%= Reservation.find(id).price %>
+          <%= Reservation.find(id).name %>
           <%= button_to remove_item_shopping_cart_path(product_id: id),
                         method: :delete,
                         form: { data: { turbo_stream: true } },

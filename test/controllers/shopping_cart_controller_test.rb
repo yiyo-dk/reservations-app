@@ -28,4 +28,5 @@ class ShoppingCartsControllerTest < ActionDispatch::IntegrationTest
     delete clear_shopping_cart_path
     assert_empty session[:shopping_cart]
   end
+
 end
