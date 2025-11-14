@@ -9,8 +9,9 @@ class SuperAdminSessionsController < ApplicationController
       session[:super_admin_id] = @super_admin.id
       redirect_to super_admins_path
     else
+      @super_admin ||= SuperAdmin.new(email: params[:email])
       flash.now[:alert] = "Correo o contraseña incorrectos"
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 

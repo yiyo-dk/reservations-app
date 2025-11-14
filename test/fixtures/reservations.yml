@@ -5,8 +5,8 @@ one:
   description: para hacer super ejercicio
   status: disponible
   reservation_type: fuerza
-  start_date: 2024-07-01
-  end_date: 2024-07-10
+  date: 2024-07-01
+  time: "14:00:00"
   capacity: 1
   location: micasa
   host: alice
@@ -16,8 +16,8 @@ two:
   description: para hacer karate como un cerdo
   status: disponible
   reservation_type: fuerza
-  start_date: 2024-07-01
-  end_date: 2024-07-10
+  date: 2024-07-01
+  time: "14:00:00"
   capacity: 1
   location: el campo
   host: chanchoman

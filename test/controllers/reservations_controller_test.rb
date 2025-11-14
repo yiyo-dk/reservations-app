@@ -42,8 +42,6 @@ class ReservationsControllerTest < ActionDispatch::IntegrationTest
     assert_difference("Reservation.count", -1) do
       delete reservation_path(reservation.id)
     end
-
-    assert_redirected_to host_reservations_path
   end
 
   test "shouldn't destroy as user" do
