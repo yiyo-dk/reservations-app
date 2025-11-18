@@ -4,6 +4,10 @@
   <div style="background: linear-gradient(145deg, #3a3a52 0%, #2d2d44 100%); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1);">
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
       <div style="display: flex; align-items: center; gap: 1.5rem;">
+        <div class="logo">
+          <%= image_tag "logo-onlyfruits.png", alt: "OnlyFruits", class: "logo-image" %>
+        </div>
+
         <!-- Foto de perfil del host -->
         <% if @host.profile_picture_url.present? %>
           <img src="<%= @host.profile_picture_url %>" 
@@ -17,11 +21,11 @@
         
         <!-- Información del host -->
         <div>
-          <h1 style="color: #ffffff; font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-            Perfil del Host
+          <h1 style="color: #ffffff; font-size: 2rem; font-weight: 800; margin-bottom: 0.25rem;">
+            Bienvenido, <span style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"> <%= @host.hostname %> </span>!
           </h1>
-          <p style="color: #d0d0e0; font-size: 1.1rem; margin: 0.25rem 0;">
-            <strong>Nombre:</strong> <%= @host.hostname %>
+          <p style="color: #bfc3e6; font-size: 1rem; margin: 0; font-weight: 600; opacity: 0.95;">
+            Perfil del Host
           </p>
           <p style="color: #d0d0e0; font-size: 1rem; margin: 0.25rem 0;">
             <strong>Email:</strong> <%= @host.email %>
