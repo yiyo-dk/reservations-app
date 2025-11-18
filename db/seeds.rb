@@ -21,7 +21,9 @@ hosts = []
 hosts << Host.create!(
   hostname: "Frutero",
   email: "testhost@g.cl",
-  password: "111111"
+  password: "111111",
+  profile_picture_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2eckpBrF3-1lKPtQhS0GTmx1WdvK0qDBllA&s"
+
 )
 
 hosts << Host.create!(
@@ -79,7 +81,8 @@ users = []
   users << User.create!(
     username: "Fruta",
     email: "testuser@g.cl",
-    password: "111111"
+    password: "111111",
+    profile_picture_url: "https://wallpapers.com/images/hd/sad-bart-simpsons-emojis-i2144o2065qhzyc2.jpg"
   )
 
 10.times do |i|
