@@ -19,7 +19,7 @@ puts "Creando hosts..."
 hosts = []
 
 hosts << Host.create!(
-  hostname: "testhost",
+  hostname: "Frutero",
   email: "testhost@g.cl",
   password: "111111"
 )
@@ -77,7 +77,7 @@ puts "Creando usuarios..."
 users = []
 
   users << User.create!(
-    username: "testuser",
+    username: "Fruta",
     email: "testuser@g.cl",
     password: "111111"
   )
